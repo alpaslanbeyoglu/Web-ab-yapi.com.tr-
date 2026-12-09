@@ -31,24 +31,23 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Page Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-500/30">
-          <Scale className="w-3.5 h-3.5" />
-          <span>6306 Sayılı Yasal Mevzuat & Rehber</span>
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-4">
+        <div className="text-xs font-medium text-amber-500">
+          6306 Sayılı Yasal Mevzuat & Rehber
         </div>
-        <h1 className="text-3xl md:text-5xl font-extrabold font-outfit tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
           Kentsel Dönüşüm Süreçleri ve Haklarınız
         </h1>
-        <p className="text-slate-300 text-sm md:text-base max-w-2xl leading-relaxed">
+        <p className="text-stone-300 text-sm md:text-base max-w-2xl leading-relaxed">
           Evini yenilemek isteyen kat maliklerinin bilmesi gereken yasal aşamalar, devlet destekleri, çoğunluk kararları ve teknik standartlar rehberi.
         </p>
 
         <div className="pt-2 flex flex-wrap gap-3">
           <button
             onClick={openAIConsultant}
-            className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-md text-xs flex items-center gap-2 transition-all"
+            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-2.5 rounded-lg text-xs flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <Bot className="w-4 h-4 text-slate-950" />
+            <Bot className="w-4 h-4" aria-hidden="true" />
             <span>AI Mevzuat Asistanına Soru Sor</span>
           </button>
         </div>

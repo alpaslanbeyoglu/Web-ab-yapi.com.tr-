@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import {
   Project,
   IstanbulConstructionStats,
@@ -25,6 +26,7 @@ import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { LiveCompassRadar } from './components/LiveCompassRadar';
 import { AIConsultantModal } from './components/AIConsultantModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 import { Home } from './pages/Home';
 import { Statistics } from './pages/Statistics';
@@ -159,15 +161,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased font-sans">
-      {/* Top Navbar */}
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        whatsappNumber={companyInfo.whatsapp}
-        phoneNumber={companyInfo.phone}
-        logoUrl={companyInfo.logoUrl}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-900 antialiased font-sans">
+        {/* Offline status notice when network is unavailable */}
+        <OfflineIndicator />
+
+        {/* Top Navbar */}
+        <Navbar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          whatsappNumber={companyInfo.whatsapp}
+          phoneNumber={companyInfo.phone}
+          logoUrl={companyInfo.logoUrl}
+        />
 
       {/* Main Page Router View */}
       <main className="flex-1">
@@ -254,6 +260,7 @@ export default function App() {
 
       {/* Corporate Footer */}
       <Footer companyInfo={companyInfo} setActiveTab={setActiveTab} />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

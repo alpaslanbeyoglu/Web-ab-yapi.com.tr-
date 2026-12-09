@@ -218,27 +218,21 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl relative overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-500/30">
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span>{activeTrans.badge}</span>
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
+        <div className="max-w-3xl space-y-3">
+          <div className="text-xs font-medium text-amber-500">
+            {activeTrans.badge}
           </div>
-          <h1 className="text-3xl md:text-5xl font-extrabold font-outfit tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
             {activeTrans.title}
           </h1>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+          <p className="text-stone-300 text-sm md:text-base leading-relaxed">
             {activeTrans.desc}
           </p>
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-teal-400 font-semibold">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5" />
-              <span>{activeTrans.lastUpdated} {stats.lastUpdated}</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-teal-900/50 px-2.5 py-1 rounded-lg border border-teal-700/50 text-teal-200">
-              <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span>{activeTrans.officialSource}</span>
-            </div>
+          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-stone-400 font-medium">
+            <span className="tabular-nums">{activeTrans.lastUpdated} {stats.lastUpdated}</span>
+            <span aria-hidden="true">·</span>
+            <span>{activeTrans.officialSource}</span>
           </div>
         </div>
       </div>

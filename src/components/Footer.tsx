@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Logo } from './Logo';
+import { PWAInstallButton } from './PWAInstallButton';
 import { CompanyInfo } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck, X, FileText, Lock } from 'lucide-react';
@@ -12,12 +13,12 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => {
   const formattedWhatsapp = companyInfo.whatsapp.replace(/[^0-9]/g, '');
   const [activeModal, setActiveModal] = useState<'privacy' | 'kvkk' | 'cookies' | null>(null);
-  const { language, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
 
   const footerTranslations = {
     tr: {
-      desc: 'AB Yapı; Fatih ve İstanbul genelinde kentsel dönüşüm, yüksek güvenlikli konut ve ticari projeler üreten kurumsal inşaat firmasıdır. 6306 sayılı kanun kapsamında güvene yükselen yapılar inşa ediyoruz.',
-      badge: '6306 Sayılı Kanun Uyumlu & Deprem Standartlarına Uygun Yapılar',
+      desc: 'AB Yapı; Fatih ve İstanbul genelinde 6306 Sayılı Kanun kapsamında kentsel dönüşüm, kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmetleri sunan kurumsal yapı firmasıdır.',
+      badge: '6306 Sayılı Kanun & TBDY 2018 Uyumlu Müteahhitlik',
       titleQuick: 'Hızlı Erişim',
       titleService: 'Mevzuat & Hizmet',
       titleContact: 'İletişim & Merkez',
@@ -27,8 +28,8 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       linkStats: 'İstanbul İstatistikleri',
       linkGuide: 'Kentsel Dönüşüm Rehberi',
       leg1: '6306 Sayılı Kanun %50+1 Çoğunluk',
-      leg2: 'Devlet Kira Yardımı ve Faiz Desteği',
-      leg3: 'Hakkımızda & Çalışma İlkelerimiz',
+      leg2: 'Yarısı Bizden Hibe & Kredi Rehberi',
+      leg3: 'Hakkımızda & Teknik Standartlar',
       leg4: 'Ücretsiz Bina Ön İnceleme Talebi',
       btnWhatsapp: 'WhatsApp İletişim Hattı',
       allRights: 'Tüm Hakları Saklıdır.',
@@ -39,8 +40,8 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       hours: companyInfo.workingHours,
     },
     en: {
-      desc: 'AB Yapi is a corporate construction company producing urban transformation, high-security residential and commercial projects across Fatih and Istanbul. We build safe structures that rise with confidence under Law No. 6306.',
-      badge: 'Law No. 6306 Compliant & Earthquake Standard Approved Buildings',
+      desc: 'AB Yapı is a corporate construction company offering urban transformation, land-share construction, and turnkey contracting under Law No. 6306 in Fatih and Istanbul.',
+      badge: 'Law No. 6306 & TBDY 2018 Compliant Contracting',
       titleQuick: 'Quick Access',
       titleService: 'Legislation & Service',
       titleContact: 'Contact & Location',
@@ -50,8 +51,8 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       linkStats: 'Istanbul Statistics',
       linkGuide: 'Urban Transformation Guide',
       leg1: 'Law No. 6306 50%+1 Majority',
-      leg2: 'State Rent & Interest Support',
-      leg3: 'About Us & Work Principles',
+      leg2: 'Half Is From Us Grant & Loan Guide',
+      leg3: 'About Us & Technical Standards',
       leg4: 'Free Building Inspection Request',
       btnWhatsapp: 'WhatsApp Support Line',
       allRights: 'All Rights Reserved.',
@@ -62,8 +63,8 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       hours: 'Monday - Saturday: 08:30 - 18:30',
     },
     ar: {
-      desc: 'إيه بي يابي (AB Yapı) هي شركة إنشاءات مؤسسية تنتج مشاريع التحول الحضري والمشاريع السكنية والتجارية عالية الأمان في الفاتح وإسطنبول. نقوم ببناء هياكل آمنة ترتفع بثقة بموجب القانون رقم 6306.',
-      badge: 'مبانٍ متوافقة مع القانون رقم 6306 ومعتمدة من معايير الزلازل',
+      desc: 'إيه بي يابي (AB Yapı) شركة إنشاءات مؤسسية تقدم خدمات التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 في الفاتح وإسطنبول.',
+      badge: 'مقاولات متوافقة مع القانون 6306 ومعايير الزلازل',
       titleQuick: 'وصول سريع',
       titleService: 'التشريعات والخدمات',
       titleContact: 'الاتصال والموقع',
@@ -73,13 +74,13 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       linkStats: 'إحصاءات إسطنبول',
       linkGuide: 'دليل التحول الحضري',
       leg1: 'أغلبية ٥٠٪+١ في القانون رقم 6306',
-      leg2: 'دعم الإيجار والفوائد الحكومية',
-      leg3: 'معلومات عنا ومبادئ العمل',
+      leg2: 'دليل منحة وقرض النصف علينا',
+      leg3: 'من نحن والمعايير الفنية',
       leg4: 'طلب فحص مجاني للمبنى',
       btnWhatsapp: 'خط دعم واتساب',
       allRights: 'جميع الحقوق محفوظة.',
       privacyTitle: 'سياسة الخصوصية',
-      kvkkTitle: 'نص قانون حماية البيانات الشخصية (KVKK)',
+      kvkkTitle: 'نص قانون حماية البيانات الشخصية',
       cookiesTitle: 'سياسة ملفات الارتباط',
       btnClose: 'موافق وإغلاق',
       hours: 'الاثنين - السبت: ٠٨:٣٠ - ١٨:٣٠',
@@ -95,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
 
 ١. البيانات التي يتم جمعها: يتم معالجة نماذج الاتصال، المكالمات الهاتفية، وطلبات الواتساب التي تشاركها عبر موقعنا الإلكتروني فقط لأغراض التحول الحضري والاستشارات الإنشائية.
 ٢. أطراف ثالثة: لا يتم مشاركة معلوماتك أو بيعها لأي جهة خارجية أو منظمات إعلانية تحت أي ظرف من الظروف.
-٣. الأمان: موقعنا محمي بروتوكولات تشفير SSL/TLS ومعايير أمان الويب الحديثة.` : language === 'en' ? `As AB Yapi (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}), we attach great importance to the privacy of our visitors and customers.
+٣. الأمان: موقعنا محمي بروتوكولات تشفير SSL/TLS ومعايير أمان الويب الحديثة.` : language === 'en' ? `As AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}), we attach great importance to the privacy of our visitors and customers.
 
 1. Collected Data: Contact forms, telephone and WhatsApp requests shared on our website are only processed for urban transformation and construction consultancy.
 2. Third Parties: Under no circumstances will your information be shared with or sold to third parties or advertising organizations.
@@ -119,7 +120,7 @@ Data Controller: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'}
 
 Your personal data (name, surname, telephone, address, building info) is processed to respond to your preliminary building inspection requests under Urban Transformation Law No. 6306, manage right ownership processes, and communicate directly with you.
 
-Your Rights: In accordance with Article 11 of the Law, you can apply to our company at any time to request the deletion or correction of your data, or to learn the purpose of processing.` : `6698 Sayılı Kişisel Verilerin Kurunması Kanunu (KVKK) Kapsamında Bilgilendirme:
+Your Rights: In accordance with Article 11 of the Law, you can apply to our company at any time to request the deletion or correction of your data, or to learn the purpose of processing.` : `6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Kapsamında Bilgilendirme:
 
 Veri Sorumlusu: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (Fatih / İstanbul)
 
@@ -153,64 +154,63 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
   return (
     <>
-      {/* Footer with generous bottom padding so floating widgets NEVER cover links */}
-      <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-28 sm:pb-32 relative z-20">
+      <footer className="bg-[#111315] text-stone-300 border-t border-stone-800 pt-14 pb-24 sm:pb-28 relative z-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-4">
               <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
-              <p className="text-xs text-slate-400 leading-relaxed max-w-sm mt-3">
+              <p className="text-xs text-stone-400 leading-relaxed max-w-sm mt-3">
                 {activeTrans.desc}
               </p>
-              <div className="pt-2 flex items-center gap-3 text-xs text-amber-400 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="pt-1 flex items-center gap-2 text-xs text-stone-200 font-medium">
+                <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
                 <span>{activeTrans.badge}</span>
               </div>
             </div>
 
             {/* Navigation Links */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">
+              <h3 className="font-semibold text-stone-100 text-xs tracking-wide border-b border-stone-800 pb-2">
                 {activeTrans.titleQuick}
               </h3>
-              <ul className="space-y-2 text-xs font-semibold text-slate-400">
+              <ul className="space-y-2 text-xs text-stone-400">
                 <li>
                   <button
-                    onClick={() => setActiveTab('home')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkHome}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('projects')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkProjects}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('map')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('map'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkMap}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('stats')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('stats'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkStats}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('guide')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkGuide}
                   </button>
@@ -220,38 +220,38 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
             {/* Legal & Guide Links */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">
+              <h3 className="font-semibold text-stone-100 text-xs tracking-wide border-b border-stone-800 pb-2">
                 {activeTrans.titleService}
               </h3>
-              <ul className="space-y-2 text-xs font-semibold text-slate-400">
+              <ul className="space-y-2 text-xs text-stone-400">
                 <li>
                   <button
-                    onClick={() => setActiveTab('guide')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.leg1}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('guide')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.leg2}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('about')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.leg3}
                   </button>
                 </li>
                 <li>
                   <button
-                    onClick={() => setActiveTab('contact')}
-                    className="hover:text-amber-400 transition-colors cursor-pointer text-left"
+                    onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.leg4}
                   </button>
@@ -261,69 +261,85 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
             {/* Contact Info Column */}
             <div className="lg:col-span-3 space-y-3">
-              <h3 className="font-bold text-white text-sm uppercase tracking-wider border-b border-slate-800 pb-2">
+              <h3 className="font-semibold text-stone-100 text-xs tracking-wide border-b border-stone-800 pb-2">
                 {activeTrans.titleContact}
               </h3>
-              <div className="space-y-2.5 text-xs text-slate-400">
+              <div className="space-y-2.5 text-xs text-stone-400">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{companyInfo.address}, {companyInfo.district} / {companyInfo.city}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                  <a href={`tel:${companyInfo.phone}`} className="hover:text-white font-semibold">
+                  <Phone className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+                  <a href={`tel:${companyInfo.phone}`} className="hover:text-stone-100 font-medium tabular-nums">
                     {companyInfo.phone}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                  <a href={`mailto:${companyInfo.email}`} className="hover:text-white">
+                  <Mail className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+                  <a href={`mailto:${companyInfo.email}`} className="hover:text-stone-100">
                     {companyInfo.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Clock className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
                   <span>{activeTrans.hours}</span>
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <a
                   href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-teal-800 hover:bg-teal-700 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 fill-white text-emerald-600" />
+                  <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{activeTrans.btnWhatsapp}</span>
                 </a>
+
+                <PWAInstallButton variant="footer" />
               </div>
             </div>
           </div>
 
-          {/* Bottom Bar: Cleanly centered & safely elevated above floating elements */}
-          <div className="border-t border-slate-800/80 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-            <div className="text-center md:text-left">
-              © {new Date().getFullYear()} {companyInfo.name} ({companyInfo.domain}). {activeTrans.allRights}
+          {/* Bottom Bar: Copyright, Language Selector, Legal Notices & Admin Entrance */}
+          <div className="border-t border-stone-800 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-4">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
+              <span>
+                © {new Date().getFullYear()} {companyInfo.name} ({companyInfo.domain}). {activeTrans.allRights}
+              </span>
+              <div className="flex items-center gap-1 border border-stone-800 rounded-md p-0.5">
+                {(['tr', 'en', 'ar'] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    onClick={() => setLanguage(lang)}
+                    className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors cursor-pointer ${
+                      language === lang ? 'bg-stone-800 text-stone-100' : 'text-stone-400 hover:text-stone-200'
+                    }`}
+                  >
+                    {lang === 'ar' ? 'العربية' : lang.toUpperCase()}
+                  </button>
+                ))}
+              </div>
             </div>
-            
-            {/* Interactive Functional Policy Buttons & Admin Entrance */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold">
+
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-medium">
               <button
                 onClick={() => setActiveModal('privacy')}
-                className="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer py-1 px-1.5 rounded"
+                className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.privacyTitle}
               </button>
               <button
                 onClick={() => setActiveModal('kvkk')}
-                className="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer py-1 px-1.5 rounded"
+                className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.kvkkTitle}
               </button>
               <button
                 onClick={() => setActiveModal('cookies')}
-                className="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer py-1 px-1.5 rounded"
+                className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.cookiesTitle}
               </button>
@@ -332,10 +348,10 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
                   setActiveTab('admin');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="text-slate-400 hover:text-amber-400 transition-colors cursor-pointer py-1 px-2 rounded-lg flex items-center gap-1.5 bg-slate-900 border border-slate-800 hover:border-amber-400/50"
+                className="text-stone-300 hover:text-white transition-colors cursor-pointer py-1.5 px-2.5 rounded-md flex items-center gap-1.5 bg-stone-900 border border-stone-800 hover:border-stone-600"
                 title="Yönetici Paneli Girişi"
               >
-                <Lock className="w-3 h-3 text-amber-400" />
+                <Lock className="w-3 h-3 text-amber-500" aria-hidden="true" />
                 <span>Yönetici Paneli</span>
               </button>
             </div>
@@ -345,41 +361,36 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
       {/* Interactive Policy Modal */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn select-none">
-          <div className="bg-slate-900 border border-slate-700 text-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[85vh]">
-            
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-stone-900 border border-stone-800 text-stone-100 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#111315]">
               <div className="flex items-center gap-2.5">
-                <FileText className="w-5 h-5 text-amber-400" />
-                <h3 className="font-bold text-base text-white">
+                <FileText className="w-4 h-4 text-amber-500" aria-hidden="true" />
+                <h3 className="font-semibold text-base text-white">
                   {policyContents[activeModal].title}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveModal(null)}
-                className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Kapat"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed custom-scrollbar whitespace-pre-line">
+            <div className="p-6 overflow-y-auto space-y-4 text-xs text-stone-300 leading-relaxed whitespace-pre-line">
               {policyContents[activeModal].content}
             </div>
 
-            {/* Modal Footer */}
-            <div className="p-4 bg-slate-950 border-t border-slate-800 flex justify-end">
+            <div className="p-4 bg-[#111315] border-t border-stone-800 flex justify-end">
               <button
                 onClick={() => setActiveModal(null)}
-                className="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
               >
                 {activeTrans.btnClose}
               </button>
             </div>
-
           </div>
         </div>
       )}

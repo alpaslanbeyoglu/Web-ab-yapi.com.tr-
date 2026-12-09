@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
 import {
-  Building2,
   MapPin,
-  Calendar,
-  CheckCircle2,
   Navigation,
   ExternalLink,
-  SlidersHorizontal,
-  X,
-  MessageSquare,
   Search,
   Copy,
   Check,
@@ -25,9 +19,6 @@ interface ProjectsProps {
 
 export const Projects: React.FC<ProjectsProps> = ({
   projects,
-  selectedProject,
-  setSelectedProject,
-  whatsappNumber,
   setActiveTab,
 }) => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'ongoing' | 'completed'>('all');
@@ -38,8 +29,7 @@ export const Projects: React.FC<ProjectsProps> = ({
   const districts = ['Tümü', ...Array.from(new Set(projects.map((p) => p.district)))];
 
   const filteredProjects = projects.filter((p) => {
-    const matchesStatus =
-      statusFilter === 'all' || p.status === statusFilter;
+    const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
     const matchesDistrict = districtFilter === 'Tümü' || p.district === districtFilter;
     const matchesSearch =
       searchQuery === '' ||
@@ -62,194 +52,180 @@ export const Projects: React.FC<ProjectsProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-10 space-y-8 select-none">
-      
-      {/* Page Title Header */}
-      <div className="bg-slate-950 text-white p-6 md:p-10 rounded-3xl shadow-xl relative overflow-hidden border border-slate-800">
-        <div className="max-w-2xl space-y-3 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-500/30">
-            <Building2 className="w-3.5 h-3.5 text-amber-400" />
-            <span>Fatih Yapılarımız & Lokasyonları</span>
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-8">
+      {/* Architectural Header */}
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
+        <div className="max-w-2xl space-y-3">
+          <div className="text-xs font-medium text-amber-500">
+            Fatih Suriçi · Tamamlanan ve Devam Eden Yapılar
           </div>
-          <h1 className="text-2xl md:text-4xl font-black font-outfit tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
             AB Yapı Proje & Lokasyon Rehberi
           </h1>
-          <p className="text-slate-300 text-xs md:text-sm leading-relaxed">
-            Fatih bölgesinde inşa ettiğimiz ve teslim ettiğimiz projelerimizin kesin sokak adresleri ve koordinatları.
+          <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
+            Fatih bölgesinde inşa ettiğimiz ve teslim ettiğimiz yapılarımızın kesin sokak adresleri ve coğrafi koordinatları.
           </p>
         </div>
       </div>
 
-      {/* Filter Control Bar */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-        {/* Featured Projects Highlight (Moved from Home Page) */}
-        <div className="w-full border-b border-slate-100 pb-6 mb-6">
-          <span className="text-[11px] font-black uppercase text-amber-600 tracking-wider">
-            Öne Çıkanlar
-          </span>
-          <h2 className="text-2xl font-black text-slate-900 font-outfit">
-            Fatih'te Tamamlanan Eserlerimiz
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-            {projects.slice(0, 3).map((proj) => (
-              <div key={proj.id} className="bg-slate-50 rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col transition-all">
-                <img src={proj.featuredImage} alt={proj.title} className="w-full h-40 object-cover" />
-                <div className="p-4">
-                  <h3 className="font-extrabold text-slate-900 text-sm">{proj.title}</h3>
-                  <p className="text-xs text-slate-500 mt-1">{proj.neighborhood}</p>
-                </div>
-              </div>
-            ))}
+      {/* Filter & District Controls */}
+      <div className="bg-white p-4 md:p-5 rounded-2xl border border-stone-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Segmented Status Filter */}
+          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs font-medium">
+            <button
+              onClick={() => setStatusFilter('all')}
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                statusFilter === 'all'
+                  ? 'bg-stone-950 text-white font-semibold'
+                  : 'text-stone-600 hover:text-stone-950'
+              }`}
+            >
+              Tümü ({projects.length})
+            </button>
+            <button
+              onClick={() => setStatusFilter('completed')}
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                statusFilter === 'completed'
+                  ? 'bg-teal-800 text-white font-semibold'
+                  : 'text-stone-600 hover:text-stone-950'
+              }`}
+            >
+              Tamamlanan ({projects.filter((p) => p.status === 'completed').length})
+            </button>
+            <button
+              onClick={() => setStatusFilter('ongoing')}
+              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                statusFilter === 'ongoing'
+                  ? 'bg-amber-600 text-white font-semibold'
+                  : 'text-stone-600 hover:text-stone-950'
+              }`}
+            >
+              Devam Eden ({projects.filter((p) => p.status === 'ongoing').length})
+            </button>
           </div>
-        </div>
 
-        {/* Status Filter */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-          <button
-            onClick={() => setStatusFilter('all')}
-            className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-              statusFilter === 'all'
-                ? 'bg-slate-900 text-white shadow-sm font-black'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Tümü ({projects.length})
-          </button>
-          <button
-            onClick={() => setStatusFilter('completed')}
-            className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-              statusFilter === 'completed'
-                ? 'bg-blue-600 text-white font-black shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Tamamlanan ({projects.filter((p) => p.status === 'completed').length})
-          </button>
-          <button
-            onClick={() => setStatusFilter('ongoing')}
-            className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-              statusFilter === 'ongoing'
-                ? 'bg-emerald-600 text-white font-black shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Devam Eden ({projects.filter((p) => p.status === 'ongoing').length})
-          </button>
+          {districts.length > 2 && (
+            <select
+              value={districtFilter}
+              onChange={(e) => setDistrictFilter(e.target.value)}
+              aria-label="İlçe Filtrele"
+              className="bg-[#FAF9F6] border border-stone-300 rounded-lg px-3 py-2 text-xs font-medium text-stone-800 focus:outline-hidden focus:border-teal-800"
+            >
+              {districts.map((d) => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+          )}
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        <div className="relative w-full lg:w-72">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true" />
           <input
             type="text"
             placeholder="Sokak veya mahalle ara..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-amber-500 font-medium"
+            className="w-full pl-9 pr-4 py-2 bg-[#FAF9F6] border border-stone-300 rounded-lg text-xs text-stone-900 focus:outline-hidden focus:border-teal-800 font-medium"
           />
         </div>
       </div>
 
-      {/* Projects Grid (Focused purely on location & navigation) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project) => (
-          <div
-            key={project.id}
-            className="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 overflow-hidden flex flex-col justify-between transition-all duration-300 group"
-          >
-            {/* Project Photo with Location Overlay */}
-            <div className="relative aspect-16/10 overflow-hidden bg-slate-100">
-              <img
-                src={project.featuredImage}
-                alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                {project.neighborhood || project.district}
+      {/* Projects Grid */}
+      {filteredProjects.length === 0 ? (
+        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center text-sm text-stone-500">
+          Arama kriterlerinize uygun proje bulunamadı.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
+            <article
+              key={project.id}
+              className="bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between transition-colors group"
+            >
+              <div className="relative aspect-16/10 overflow-hidden bg-stone-100 border-b border-stone-200">
+                <img
+                  src={project.featuredImage}
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+                />
               </div>
-              <div className="absolute top-3 right-3">
-                <span
-                  className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase shadow-md flex items-center gap-1 ${
-                    project.status === 'completed'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-emerald-600 text-white'
-                  }`}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
-                  {project.status === 'completed' ? 'Teslim Edildi' : 'Devam Eden Şantiye'}
-                </span>
-              </div>
-            </div>
 
-            {/* Location Information Body */}
-            <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
-              <div className="space-y-2">
-                <div className="text-[11px] font-extrabold text-blue-600 uppercase tracking-wider">
-                  {project.district} · {project.neighborhood}
-                </div>
-                <h3 className="font-extrabold text-slate-900 text-base leading-snug">
-                  {project.title}
-                </h3>
-                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-700 flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="flex-1">
-                    <span className="font-semibold block">{project.address}</span>
-                    <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">
-                      Koordinat: {project.lat.toFixed(5)}, {project.lng.toFixed(5)}
+              <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  {/* Unboxed Metadata Line */}
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
+                    <span className="font-medium text-stone-700">{project.district}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.neighborhood}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className={project.status === 'completed' ? 'text-teal-800 font-semibold' : 'text-amber-700 font-semibold'}>
+                      {project.status === 'completed' ? 'Teslim Edildi' : 'Devam Eden Şantiye'}
                     </span>
+                  </div>
+
+                  <h2 className="font-bold text-stone-950 text-lg font-outfit leading-snug">
+                    {project.title}
+                  </h2>
+
+                  <div className="pt-1 text-xs text-stone-600 space-y-1">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{project.address}</span>
+                    </div>
+                    <div className="text-[11px] text-stone-400 font-mono tabular-nums pl-5.5">
+                      {project.lat.toFixed(5)}, {project.lng.toFixed(5)}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="space-y-2 pt-3 border-t border-stone-100">
+                  <button
+                    onClick={() => openGoogleMaps(project)}
+                    className="w-full bg-stone-950 hover:bg-teal-900 text-white font-semibold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Google Haritalar&apos;da Yol Tarifi Al</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleCopy(project)}
+                      className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      {copiedId === project.id ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                          <span className="text-emerald-800">Kopyalandı</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
+                          <span>Adresi Kopyala</span>
+                        </>
+                      )}
+                    </button>
+
+                    {setActiveTab && (
+                      <button
+                        onClick={() => setActiveTab('map')}
+                        className="bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-800 font-medium py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                      >
+                        <MapPin className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+                        <span>Haritada Gör</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
-
-              {/* Location Action Buttons */}
-              <div className="space-y-2 pt-2 border-t border-slate-100">
-                {/* 1. Google Maps Navigation Button */}
-                <button
-                  onClick={() => openGoogleMaps(project)}
-                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
-                >
-                  <Navigation className="w-3.5 h-3.5" />
-                  <span>Google Haritalar'da Yol Tarifi Al</span>
-                  <ExternalLink className="w-3 h-3 opacity-80" />
-                </button>
-
-                {/* 2. Copy Address & Map Button */}
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handleCopy(project)}
-                    className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2 px-3 rounded-xl text-[11px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    {copiedId === project.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700">Adres Kopyalandı!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5 text-slate-500" />
-                        <span>Adresi Kopyala</span>
-                      </>
-                    )}
-                  </button>
-
-                  {setActiveTab && (
-                    <button
-                      onClick={() => setActiveTab('map')}
-                      className="bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-800 font-bold py-2 px-3 rounded-xl text-[11px] transition-colors flex items-center justify-center gap-1 cursor-pointer"
-                      title="Harita Sayfasında Gör"
-                    >
-                      <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                      <span>Haritada Gör</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-            </div>
-          </div>
-        ))}
-      </div>
-
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

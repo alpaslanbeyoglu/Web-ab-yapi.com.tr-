@@ -1,22 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Project, IstanbulConstructionStats, CompanyInfo } from '../types';
 import { KentselDonusumCalculator } from '../components/KentselDonusumCalculator';
+import { Architectural3DViewer, CameraPreset } from '../components/Architectural3DViewer';
 import { useLanguage } from '../context/LanguageContext';
 import {
   Building2,
-  ShieldCheck,
   MapPin,
   ArrowRight,
-  Sparkles,
+  ArrowUpRight,
   Bot,
-  FileText,
-  Phone,
-  CheckCircle2,
-  TrendingUp,
-  Award,
-  Compass,
   Layers,
-  Sparkle,
+  ShieldCheck,
+  Compass,
 } from 'lucide-react';
 
 interface HomeProps {
@@ -28,6 +24,13 @@ interface HomeProps {
   openAIConsultant: () => void;
 }
 
+const sectionReveal = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.12 as const },
+  transition: { duration: 0.35, ease: 'easeOut' as const },
+};
+
 export const Home: React.FC<HomeProps> = ({
   stats,
   projects,
@@ -38,353 +41,518 @@ export const Home: React.FC<HomeProps> = ({
 }) => {
   const featuredProjects = projects.slice(0, 3);
   const { t, language } = useLanguage();
+  const [heroImgError, setHeroImgError] = useState(false);
+  const [materialImgError, setMaterialImgError] = useState(false);
 
-  // 3D Gyroscope & Mouse Parallax Tilt State
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [hasGyro, setHasGyro] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
+  // 3D Architectural Viewer linked focus state
+  const [activeLayerFocus, setActiveLayerFocus] = useState<'foundation' | 'core' | 'facade'>('facade');
+  const [viewerPreset, setViewerPreset] = useState<CameraPreset>('facade');
+  const [viewerExploded, setViewerExploded] = useState<boolean>(false);
+  const [viewerXray, setViewerXray] = useState<boolean>(false);
 
-  // Gyroscope Device Orientation Tilt Listener (Mobile)
-  useEffect(() => {
-    let currentX = 0;
-    let currentY = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let animationFrameId: number;
-
-    const handleOrientation = (e: DeviceOrientationEvent) => {
-      if (e.gamma !== null && e.beta !== null) {
-        setHasGyro(true);
-        // Clamp angles: gamma (-35 to 45), beta (0 to 90)
-        const g = Math.max(-35, Math.min(35, e.gamma));
-        const b = Math.max(15, Math.min(75, e.beta)) - 45; // center around 45 deg tilt
-        targetX = (g / 35) * 16; // +/- 16px max shift
-        targetY = (b / 30) * 16;
-      }
-    };
-
-    // Desktop Mouse Move Fallback
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!heroRef.current) return;
-      const rect = heroRef.current.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      targetX = ((e.clientX - centerX) / (rect.width / 2)) * 14;
-      targetY = ((e.clientY - centerY) / (rect.height / 2)) * 14;
-    };
-
-    // Smooth Lerp loop for buttery 60fps 3D motion
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      setTilt({
-        x: Math.round(currentX * 100) / 100,
-        y: Math.round(currentY * 100) / 100,
-      });
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener('deviceorientation', handleOrientation, true);
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    animationFrameId = requestAnimationFrame(animate);
-
-    return () => {
-      window.removeEventListener('deviceorientation', handleOrientation, true);
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
+  const handleSelectStructuralLayer = (layer: 'foundation' | 'core' | 'facade') => {
+    setActiveLayerFocus(layer);
+    if (layer === 'foundation') {
+      setViewerPreset('foundation');
+      setViewerExploded(true);
+      setViewerXray(false);
+    } else if (layer === 'core') {
+      setViewerPreset('facade');
+      setViewerExploded(true);
+      setViewerXray(true);
+    } else {
+      setViewerPreset('facade');
+      setViewerExploded(false);
+      setViewerXray(false);
+    }
+  };
 
   return (
-    <div className="space-y-10 pb-10 select-none">
-      
-      {/* 1. HERO SECTION WITH 3D GYROSCOPIC SPATIAL PARALLAX */}
-      <section
-        ref={heroRef}
-        className="relative bg-slate-950 text-white min-h-[500px] md:min-h-[540px] flex items-center overflow-hidden perspective-[1200px]"
-      >
-        {/* Deep 3D Parallax Architectural Background Image */}
-        <div
-          className="absolute -inset-8 z-0 transition-transform duration-75 ease-out will-change-transform pointer-events-none"
-          style={{
-            transform: `translate3d(${-tilt.x * 1.8}px, ${-tilt.y * 1.8}px, 0) scale(1.08) rotateY(${-tilt.x * 0.25}deg) rotateX(${tilt.y * 0.25}deg)`,
-          }}
-        >
-          <img
-            src={projects[0]?.gallery[0] || '/src/assets/images/hero_istanbul_architecture_1790192956199.jpg'}
-            alt="AB Yapı Kentsel Dönüşüm Mimari"
-            className="w-full h-full object-cover object-center filter brightness-75 contrast-110 saturate-105"
-          />
-          {/* Spatial Vignette & Gradient Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-900/40" />
-          <div className="absolute inset-0 bg-radial from-transparent via-slate-950/40 to-slate-950/90" />
-        </div>
+    <div className="space-y-16 md:space-y-20 pb-16">
+      {/* 1. ARCHITECTURAL SPLIT HERO & PROOF STRIP (Immediate visibility, no initial opacity trap) */}
+      <section className="bg-[#111315] text-stone-100 border-b border-stone-800">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Editorial Proposition */}
+            <div className="lg:col-span-6 py-12 md:py-16 lg:py-20 lg:pr-12 flex flex-col justify-center space-y-6">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-stone-400 font-medium">
+                <span>Fatih, İstanbul</span>
+                <span aria-hidden="true">·</span>
+                <span>6306 Sayılı Kanun</span>
+                <span aria-hidden="true">·</span>
+                <span>1960&apos;tan Beri</span>
+              </div>
 
-        {/* Floating Ambient 3D Light Layer */}
-        <div
-          className="absolute -inset-10 z-1 pointer-events-none transition-transform duration-100 ease-out opacity-60"
-          style={{
-            transform: `translate3d(${tilt.x * 2.2}px, ${tilt.y * 2.2}px, 0)`,
-          }}
-        >
-          <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl"></div>
-        </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold font-outfit tracking-tight leading-[1.12] text-white max-w-xl">
+                {t('hero.title')}
+              </h1>
 
-        {/* Hero Foreground Content with Counter-Parallax */}
-        <div
-          className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16 w-full transition-transform duration-75 ease-out"
-          style={{
-            transform: `translate3d(${tilt.x * 0.6}px, ${tilt.y * 0.6}px, 0)`,
-          }}
-        >
-          <div className="max-w-2xl space-y-5">
-            
-            {/* Top Pill with 3D Depth */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-900/80 text-amber-400 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-500/40 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>{t('hero.badge')}</span>
+              <p className="text-sm md:text-base text-stone-300 leading-relaxed max-w-lg">
+                {t('hero.desc')}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <button
+                  onClick={() => {
+                    setActiveTab('projects');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-150 inline-flex items-center gap-2 text-sm cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>{t('hero.btnProjects')} ({projects.length})</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab('contact');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-stone-200 hover:text-white font-medium text-sm inline-flex items-center gap-1.5 border-b border-stone-700 hover:border-stone-300 pb-0.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>{language === 'tr' ? 'Ücretsiz Bina Ön İnceleme' : language === 'ar' ? 'فحص مبدئي مجاني' : 'Free Building Inspection'}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            {/* Hero Main Heading */}
-            <h1 className="text-3xl md:text-5xl lg:text-5.5xl font-black font-outfit tracking-tight leading-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              {t('hero.title')}
-            </h1>
-
-            {/* Hero Subtitle */}
-            <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-xl drop-shadow-sm">
-              {t('hero.desc')}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                onClick={() => setActiveTab('projects')}
-                className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-6 py-3.5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(245,158,11,0.5)] transition-all flex items-center gap-2 text-xs md:text-sm cursor-pointer active:scale-95"
-              >
-                <span>{t('hero.btnProjects')} ({projects.length})</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => setActiveTab('map')}
-                className="bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-slate-700/80 backdrop-blur-md font-bold px-5 py-3.5 rounded-2xl transition-all flex items-center gap-2 text-xs md:text-sm cursor-pointer shadow-lg active:scale-95"
-              >
-                <MapPin className="w-4 h-4 text-amber-400" />
-                <span>{t('hero.btnMap')}</span>
-              </button>
-
-              <button
-                onClick={openAIConsultant}
-                className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-bold px-4 py-3.5 rounded-2xl transition-all flex items-center gap-2 text-xs md:text-sm cursor-pointer active:scale-95"
-              >
-                <Bot className="w-4 h-4 text-amber-300" />
-                <span>{t('hero.btnAI')}</span>
-              </button>
+            {/* Right Architectural Visual */}
+            <div className="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] lg:min-h-full overflow-hidden border-t lg:border-t-0 lg:border-l border-stone-800">
+              {!heroImgError ? (
+                <img
+                  src="/src/assets/images/hero_fatih_architecture_1796823823481.jpg"
+                  alt="AB Yapı Fatih Kentsel Dönüşüm Modern Mimari Yapısı"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgError(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="w-full h-full bg-stone-900 flex items-center justify-center p-8 text-center">
+                  <div className="space-y-2">
+                    <Building2 className="w-10 h-10 text-amber-500 mx-auto" />
+                    <p className="text-sm font-medium text-stone-300">AB Yapı · Fatih Kentsel Dönüşüm Mimarisi</p>
+                  </div>
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#111315]/85 via-[#111315]/15 to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-stone-200">
+                <span>Fatih Suriçi · Depreme Dayanıklı Konut Mimarisi</span>
+                <button
+                  onClick={() => {
+                    setActiveTab('map');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-medium cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t('hero.btnMap')}</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 2. COMPACT OFFICIAL STATS & BENEFITS BAR (4 Sleek Cards) */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8" aria-labelledby="home-stats-heading">
-        <h2 id="home-stats-heading" className="sr-only">
-          {language === 'tr' ? 'Fatih Kentsel Dönüşüm Destekleri ve Güvence Özeti' : language === 'ar' ? 'ملخص دعم وضمانات التحول الحضري' : 'Fatih Urban Transformation Support and Assurance Summary'}
-        </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
-          
-          <div className="bg-white rounded-xl p-3 md:p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 font-black shrink-0">
-              ₺
-            </div>
-            <div>
-              <div className="text-sm md:text-md font-black text-slate-900 font-outfit">
+          {/* 4-Column Architectural Proof Strip */}
+          <div className="border-t border-stone-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-stone-800">
+            <div className="py-5 pr-4 lg:pr-6">
+              <div className="text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
                 ₺1.875.000
               </div>
-              <p className="text-[10px] font-semibold text-slate-500 leading-tight">
+              <p className="text-xs text-stone-400 mt-1">
                 {t('stats.halfUs')}
               </p>
             </div>
-          </div>
 
-          <div className="bg-white rounded-xl p-3 md:p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-600 shrink-0">
-              <Building2 className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-sm md:text-md font-black text-slate-900 font-outfit">
-                21+ Proje
+            <div className="py-5 px-4 lg:px-6">
+              <div className="text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
+                {projects.length}+ Yapı
               </div>
-              <p className="text-[10px] font-semibold text-slate-500 leading-tight">
+              <p className="text-xs text-stone-400 mt-1">
                 {t('stats.totalProjects')}
               </p>
             </div>
-          </div>
 
-          <div className="bg-white rounded-xl p-3 md:p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 shrink-0">
-              <TrendingUp className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-sm md:text-md font-black text-slate-900 font-outfit">
-                {language === 'tr' ? 'Resmi Destekler' : language === 'ar' ? 'الدعم الرسمي' : 'Official Support'}
+            <div className="py-5 pr-4 lg:px-6">
+              <div className="text-lg md:text-xl font-bold text-white font-outfit">
+                TBDY 2018
               </div>
-              <p className="text-[10px] font-semibold text-slate-500 leading-tight">
-                {t('stats.rentAssistance')}
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-3 md:p-4 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 shadow-inner">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-sm md:text-md font-black text-slate-900 font-outfit">
-                {t('stats.safetyTitle')}
-              </div>
-              <p className="text-[10px] font-semibold text-slate-500 leading-tight">
+              <p className="text-xs text-stone-400 mt-1">
                 {t('stats.safety')}
               </p>
             </div>
-          </div>
 
+            <div className="py-5 pl-4 lg:pl-6">
+              <div className="text-lg md:text-xl font-bold text-white font-outfit">
+                %50 + 1
+              </div>
+              <p className="text-xs text-stone-400 mt-1">
+                6306 Sayılı Kanun Salt Çoğunluk
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. SERVICES & TECHNICAL STANDARDS SUMMARY */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8" aria-labelledby="home-standards-heading">
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-100 pb-4">
-            <div className="space-y-1">
-              <span className="text-[11px] font-black uppercase tracking-wider text-teal-700">
-                {language === 'tr' ? 'Kurumsal Müteahhitlik & Mühendislik' : language === 'ar' ? 'المقاولات المؤسسية والهندسة' : 'Corporate Contracting & Engineering'}
-              </span>
-              <h2 id="home-standards-heading" className="text-xl md:text-2xl font-black text-slate-900 font-outfit">
-                {language === 'tr'
-                  ? 'Fatih Kentsel Dönüşüm Hizmetlerimiz ve Teknik Standartlarımız'
-                  : language === 'ar'
-                  ? 'خدمات التحول الحضري في الفاتح ومعاييرنا الفنية'
-                  : 'Fatih Urban Transformation Services & Technical Standards'}
-              </h2>
-            </div>
-            <button
-              onClick={() => setActiveTab('about')}
-              className="text-xs font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1 cursor-pointer shrink-0"
-            >
-              <span>{language === 'tr' ? 'Tüm Standartları İncele' : language === 'ar' ? 'عرض جميع المعايير' : 'View All Standards'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+      {/* 2. ASYMMETRIC CAPABILITIES & TECHNICAL STANDARDS */}
+      <motion.section
+        {...sectionReveal}
+        className="max-w-7xl mx-auto px-4 md:px-8 space-y-8"
+        aria-labelledby="home-standards-heading"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="text-xs font-medium text-teal-800">
+              {language === 'tr' ? 'Müteahhitlik & Mühendislik İlkeleri' : language === 'ar' ? 'مبادئ المقاولات والهندسة' : 'Contracting & Engineering Principles'}
+            </span>
+            <h2 id="home-standards-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
+              {language === 'tr'
+                ? 'Fatih Kentsel Dönüşüm Hizmetlerimiz ve Teknik Standartlarımız'
+                : language === 'ar'
+                ? 'خدمات التحول الحضري في الفاتح ومعاييرنا الفنية'
+                : 'Fatih Urban Transformation Services & Technical Standards'}
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <article className="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-teal-600/10 text-teal-700 flex items-center justify-center">
-                <FileText className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm md:text-base font-extrabold text-slate-900 font-outfit">
+          <button
+            onClick={() => {
+              setActiveTab('about');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-xs font-semibold text-stone-800 hover:text-teal-800 inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <span>{language === 'tr' ? 'Kurumsal Tarihçe ve Standartlar' : language === 'ar' ? 'التاريخ المؤسسي والمعايير' : 'Corporate Heritage & Standards'}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Marquee Feature Card */}
+          <article className="lg:col-span-7 bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between">
+            <div className="p-6 md:p-8 space-y-3">
+              <span className="text-xs font-mono text-stone-500 tabular-nums">01</span>
+              <h3 className="text-xl md:text-2xl font-bold text-stone-950 font-outfit">
                 {language === 'tr'
                   ? '6306 Sayılı Kanun & Kat Karşılığı İnşaat'
                   : language === 'ar'
                   ? 'القانون رقم 6306 والبناء بنظام الشراكة'
                   : 'Law No. 6306 & Land-Share Construction'}
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-sm text-stone-600 leading-relaxed max-w-xl">
                 {language === 'tr'
-                  ? 'Fatih genelinde %50+1 salt çoğunluk kararından riskli yapı tespitine kadar şeffaf kat paylaşım sözleşmeleriyle güvenli dönüşüm.'
+                  ? 'Fatih genelinde arsa payı sahiplerinin %50+1 salt çoğunluk kararından riskli yapı tespitine, Yarısı Bizden başvuru sürecinden noter onaylı şeffaf kat paylaşım sözleşmelerine kadar tüm aşamaları hukuki ve teknik güvenceyle yönetiyoruz.'
                   : language === 'ar'
-                  ? 'تحول آمن في الفاتح بعقود تقاسم واضحة بدءاً من قرار الأغلبية ٥٠٪+١ وحتى فحص المباني.'
-                  : 'Transparent land-share agreements across Fatih from 50%+1 majority decisions to licensed structural risk assessments.'}
+                  ? 'ندير جميع مراحل التحول الحضري في الفاتح بشفافية تامة من قرار الأغلبية ٥٠٪+١ إلى فحص المباني وعقود الشراكة الموثقة.'
+                  : 'We manage every stage across Fatih from 50%+1 majority resolutions and licensed risk assessments to transparent notarized land-share agreements.'}
               </p>
-            </article>
+            </div>
 
-            <article className="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center">
-                <Award className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm md:text-base font-extrabold text-slate-900 font-outfit">
+            <div className="aspect-4/3 max-h-[290px] w-full overflow-hidden border-t border-stone-200 bg-stone-100">
+              {!materialImgError ? (
+                <img
+                  src="/src/assets/images/engineering_material_studio_1796823824128.jpg"
+                  alt="AB Yapı statik proje çizimi ve beton karot örneği"
+                  referrerPolicy="no-referrer"
+                  onError={() => setMaterialImgError(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs text-stone-500 p-6">
+                  Statik Proje & Zemin Etüdü Mühendisliği
+                </div>
+              )}
+            </div>
+          </article>
+
+          {/* Right Editorial Numbered Stack */}
+          <div className="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 md:p-8 flex flex-col justify-between divide-y divide-stone-200">
+            <article className="pb-6 space-y-1.5">
+              <span className="text-xs font-mono text-stone-500 tabular-nums">02</span>
+              <h3 className="text-lg font-bold text-stone-950 font-outfit">
                 {language === 'tr'
                   ? 'Anahtar Teslim Müteahhitlik'
                   : language === 'ar'
                   ? 'مقاولات تسليم المفتاح'
                   : 'Turnkey General Contracting'}
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs md:text-sm text-stone-600 leading-relaxed">
                 {language === 'tr'
-                  ? 'Ruhsat, yıkım, kaba ve ince inşaat ile iskan süreçlerini kapsayan, sözleşme takvimine sadık zamanında teslim garantisi.'
+                  ? 'Ruhsat, yıkım, hafriyat, kaba ve ince inşaat ile iskan aşamalarının tamamını kapsayan, sözleşme takvimine sadık zamanında teslim garantisi.'
                   : language === 'ar'
                   ? 'إدارة كاملة للتراخيص والهدم والبناء حتى تسليم السكن في الموعد المحدد.'
-                  : 'End-to-end management covering permits, demolition, structural and finishing works with on-time delivery assurance.'}
+                  : 'End-to-end delivery covering permits, demolition, structural and finishing works with contracted schedule commitment.'}
               </p>
             </article>
 
-            <article className="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-700 flex items-center justify-center">
-                <Layers className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm md:text-base font-extrabold text-slate-900 font-outfit">
+            <article className="py-6 space-y-1.5">
+              <span className="text-xs font-mono text-stone-500 tabular-nums">03</span>
+              <h3 className="text-lg font-bold text-stone-950 font-outfit">
                 {language === 'tr'
-                  ? 'C30+ Beton, Radye Temel & 1. Sınıf Malzeme'
+                  ? 'C30+ Beton ve Radye Temel Mühendisliği'
                   : language === 'ar'
-                  ? 'خرسانة C30+ وأساس حصيري ومواد درجة أولى'
-                  : 'C30+ Concrete, Raft Foundation & 1st Class Material'}
+                  ? 'خرسانة C30+ وأساس حصيري'
+                  : 'C30+ Concrete & Raft Foundation'}
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs md:text-sm text-stone-600 leading-relaxed">
                 {language === 'tr'
-                  ? 'Zemin etüdü ve statik projeye uygun minimum C30 ve üzeri beton sınıfı, radye jeneral temel ve 1. sınıf malzeme taahhüdü.'
+                  ? 'Zemin etüdü ve onaylı statik hesaplara tam uyumlu minimum C30 ve projeye göre daha yüksek dayanımlı beton sınıfları, radye jeneral temel ve nervürlü çelik donatı.'
                   : language === 'ar'
-                  ? 'خرسانة C30 وما فوق حسب الدراسة الإنشائية، أساس حصيري مقاوم للزلازل، والتزام بمواد البناء من الدرجة الأولى.'
-                  : 'Project-specific C30 and higher concrete grades, raft foundation engineering under TBDY 2018, and 1st class certified materials.'}
+                  ? 'خرسانة C30 وما فوق حسب الدراسة الإنشائية وأساس حصيري مقاوم للزلازل.'
+                  : 'Project-specific C30 and higher concrete grades paired with raft foundation systems and ribbed structural steel under TBDY 2018.'}
+              </p>
+            </article>
+
+            <article className="pt-6 space-y-1.5">
+              <span className="text-xs font-mono text-stone-500 tabular-nums">04</span>
+              <h3 className="text-lg font-bold text-stone-950 font-outfit">
+                {language === 'tr'
+                  ? '1. Sınıf Malzeme & Yapı Denetim Taahhüdü'
+                  : language === 'ar'
+                  ? 'مواد بناء من الدرجة الأولى ورقابة هندسية'
+                  : '1st Class Material & Inspection Commitment'}
+              </h3>
+              <p className="text-xs md:text-sm text-stone-600 leading-relaxed">
+                {language === 'tr'
+                  ? 'Bağımsız yapı denetim gözetiminde TSE ve CE belgeli 1. sınıf yapı malzemeleri, ısı, ses ve su yalıtımı çözümleri ile kalıcı yapı kalitesi.'
+                  : language === 'ar'
+                  ? 'مواد معتمدة بمعايير TSE وCE تحت إشراف رقابة هندسية مستقلة.'
+                  : 'TSE and CE certified 1st class building materials, thermal and acoustic insulation verified under independent building inspection.'}
               </p>
             </article>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* 4. FAST URBAN TRANSFORMATION CALCULATOR */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8">
+      {/* 3. INTERACTIVE 3D ARCHITECTURAL & STRUCTURAL VIEWER (Three.js) */}
+      <motion.section
+        {...sectionReveal}
+        className="max-w-7xl mx-auto px-4 md:px-8 space-y-6"
+        aria-labelledby="home-3d-heading"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+          <div className="space-y-1 max-w-2xl">
+            <span className="text-xs font-medium text-teal-800">
+              {language === 'tr'
+                ? 'İnteraktif 3B Statik & Mimari İnceleme'
+                : language === 'ar'
+                ? 'معاينة هندسية ثلاثية الأبعاد تفاعلية'
+                : 'Interactive 3D Structural & Architectural Inspection'}
+            </span>
+            <h2 id="home-3d-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
+              {language === 'tr'
+                ? 'Depreme Dayanıklı Taşıyıcı Sistemi 3 Boyutlu İnceleyin'
+                : language === 'ar'
+                ? 'استكشف الهيكل الإنشائي المقاوم للزلازل ثلاثي الأبعاد'
+                : 'Inspect the Seismic Structural System in 3D'}
+            </h2>
+          </div>
+
+          <p className="text-xs text-stone-600 max-w-sm">
+            {language === 'tr'
+              ? 'Radye temel, perde beton çekirdek ve cephe katmanlarını parmak veya fare hareketiyle döndürün, kesiti açarak inceleyin.'
+              : language === 'ar'
+              ? 'قم بتدوير النموذج باللمس أو الماوس وافتح الطبقات لفحص الأساس الحصيري وجدران القص.'
+              : 'Orbit with touch or mouse and explode structural layers to inspect the raft foundation, shear core, and facade.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-8">
+            <Architectural3DViewer
+              externalPreset={viewerPreset}
+              externalExploded={viewerExploded}
+              externalXray={viewerXray}
+              language={language}
+            />
+          </div>
+
+          {/* Clickable 3D Layer Controls */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-3">
+            <button
+              onClick={() => handleSelectStructuralLayer('foundation')}
+              className={`text-left p-5 rounded-2xl border transition-colors cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 ${
+                activeLayerFocus === 'foundation'
+                  ? 'bg-[#111315] text-stone-100 border-stone-800'
+                  : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-amber-500">01 · ZEMİN & TEMEL</span>
+                <Layers className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+              </div>
+              <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'foundation' ? 'text-white' : 'text-stone-950'}`}>
+                {language === 'tr' ? 'Radye Jeneral Temel Sistemi' : language === 'ar' ? 'نظام الأساس الحصيري' : 'Raft Foundation System'}
+              </h3>
+              <p className={`text-xs leading-relaxed ${activeLayerFocus === 'foundation' ? 'text-stone-300' : 'text-stone-600'}`}>
+                {language === 'tr'
+                  ? 'Zemin etüdüne uygun donatılı radye temel plakası ile deprem yükleri tabana dengeli aktarılır.'
+                  : language === 'ar'
+                  ? 'توزيع متوازن لأحمال الزلازل عبر صفيحة الأساس الحصيري المسلحة.'
+                  : 'Reinforced continuous mat foundation engineered to distribute seismic loads uniformly.'}
+              </p>
+            </button>
+
+            <button
+              onClick={() => handleSelectStructuralLayer('core')}
+              className={`text-left p-5 rounded-2xl border transition-colors cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 ${
+                activeLayerFocus === 'core'
+                  ? 'bg-[#111315] text-stone-100 border-stone-800'
+                  : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-amber-500">02 · STATİK ÇEKİRDEK</span>
+                <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+              </div>
+              <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'core' ? 'text-white' : 'text-stone-950'}`}>
+                {language === 'tr' ? 'C30+ Beton & Perde Çekirdek' : language === 'ar' ? 'خرسانة C30+ وجدران القص' : 'C30+ Concrete & Shear Core'}
+              </h3>
+              <p className={`text-xs leading-relaxed ${activeLayerFocus === 'core' ? 'text-stone-300' : 'text-stone-600'}`}>
+                {language === 'tr'
+                  ? 'Statik projeye göre C30 ve üzeri hazır beton sınıfı, sürekli perde duvarlar ve sıklaştırılmış etriye düzeni.'
+                  : language === 'ar'
+                  ? 'خرسانة C30 وما فوق وجدران قص متصلة وفق الكود التركي للزلازل.'
+                  : 'Project-specified C30+ ready-mix concrete paired with continuous shear walls and ductile frames.'}
+              </p>
+            </button>
+
+            <button
+              onClick={() => handleSelectStructuralLayer('facade')}
+              className={`text-left p-5 rounded-2xl border transition-colors cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 ${
+                activeLayerFocus === 'facade'
+                  ? 'bg-[#111315] text-stone-100 border-stone-800'
+                  : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-amber-500">03 · CEPHE & YALITIM</span>
+                <Compass className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
+              </div>
+              <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'facade' ? 'text-white' : 'text-stone-950'}`}>
+                {language === 'tr' ? 'Doğal Taş & Isı Kontrollü Cephe' : language === 'ar' ? 'واجهة حجرية وعزل حراري' : 'Stone Cladding & Insulated Envelope'}
+              </h3>
+              <p className={`text-xs leading-relaxed ${activeLayerFocus === 'facade' ? 'text-stone-300' : 'text-stone-600'}`}>
+                {language === 'tr'
+                  ? 'Fatih dokusuyla uyumlu küfeki/traverten cephe kaplaması, ısıcamlı doğrama ve cam balkon korkulukları.'
+                  : language === 'ar'
+                  ? 'إكساء حجري متناسق مع طراز الفاتح وزجاج مزدوج عازل للحرارة.'
+                  : 'Fatih-compatible natural stone facade panels, thermally broken bronze frames, and safety glass balconies.'}
+              </p>
+            </button>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* 4. FEATURED FATIH PROJECTS (Proof Adjacent to Claims) */}
+      <motion.section
+        {...sectionReveal}
+        className="max-w-7xl mx-auto px-4 md:px-8 space-y-6"
+        aria-labelledby="home-projects-heading"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 pb-4">
+          <div className="space-y-1">
+            <span className="text-xs font-medium text-teal-800">Fatih Suriçi Referans Yapılar</span>
+            <h2 id="home-projects-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
+              {t('home.projectsSubtitle')}
+            </h2>
+          </div>
+          <button
+            onClick={() => {
+              setActiveTab('projects');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-xs font-semibold text-stone-800 hover:text-teal-800 inline-flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap"
+          >
+            <span>{t('home.viewAll')} ({projects.length})</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProjects.map((project) => (
+            <article
+              key={project.id}
+              onClick={() => onSelectProject(project)}
+              className="bg-white rounded-2xl border border-stone-200 overflow-hidden hover:border-stone-400 transition-colors cursor-pointer flex flex-col justify-between group"
+            >
+              <div className="aspect-16/10 bg-stone-100 overflow-hidden border-b border-stone-200">
+                <img
+                  src={project.featuredImage}
+                  alt={project.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+                />
+              </div>
+              <div className="p-5 space-y-2">
+                <div className="flex items-center gap-2 text-xs text-stone-500">
+                  <span>{project.district}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{project.neighborhood}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-teal-800 font-medium">
+                    {project.status === 'completed' ? t('home.completed') : 'Devam Ediyor'}
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-stone-950 font-outfit">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-stone-600 line-clamp-2">
+                  {project.address}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* 5. INTERACTIVE COST SIMULATOR */}
+      <motion.section {...sectionReveal} className="max-w-7xl mx-auto px-4 md:px-8">
         <KentselDonusumCalculator
           rentAssistanceTL={stats.rentAssistancePerMonthTL}
           whatsappNumber={companyInfo.whatsapp}
         />
-      </section>
+      </motion.section>
 
-      {/* 5. COMPACT AI CONSULTANT & DIRECT CONTACT PROMPT */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 rounded-3xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-500/30">
-          <div className="space-y-2 max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 text-amber-400 font-bold text-xs uppercase tracking-wider">
-              <Bot className="w-4 h-4" />
-              <span>{t('hero.btnAI')}</span>
-            </div>
-            <h2 className="text-xl md:text-2xl font-black font-outfit">
+      {/* 6. QUIET EDITORIAL CONSULTATION CTA */}
+      <motion.section {...sectionReveal} className="max-w-7xl mx-auto px-4 md:px-8">
+        <div className="bg-[#111315] text-stone-100 rounded-2xl p-8 md:p-10 border border-stone-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-xs font-medium text-amber-500">
+              6306 Sayılı Kanun · Mevzuat & Süreç Danışmanlığı
+            </span>
+            <h2 className="text-2xl md:text-3xl font-bold font-outfit text-white tracking-tight">
               {language === 'tr' ? 'Binanızın Kentsel Dönüşüm Şartlarını Öğrenin' : language === 'ar' ? 'تعرف على شروط التحول الحضري لمبناك' : 'Learn the Urban Transformation Conditions of Your Building'}
             </h2>
-            <p className="text-xs md:text-sm text-slate-300">
-              {language === 'tr' ? '%50+1 çoğunluk kararı, hibe ve kredi şartları ile resmi dönüşüm süreçleri hakkında anında bilgi alın.' : language === 'ar' ? 'احصل على معلومات فورية حول قرار الأغلبية ٥٠٪+١، وشروط المنح والقروض وإجراءات التحول الرسمية.' : 'Get instant information about the 50%+1 majority decision, grant and loan conditions, and official transformation procedures.'}
+            <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
+              {language === 'tr'
+                ? '%50+1 çoğunluk kararı, hibe ve geri ödemeli kredi şartları ile resmi dönüşüm süreçleri hakkında uzman danışmanımızdan anında bilgi alın.'
+                : language === 'ar'
+                ? 'احصل على معلومات فورية حول قرار الأغلبية ٥٠٪+١، وشروط المنح والقروض وإجراءات التحول الرسمية.'
+                : 'Get instant information about the 50%+1 majority decision, grant and loan conditions, and official transformation procedures.'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
             <button
               onClick={openAIConsultant}
-              className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black px-5 py-3 rounded-xl shadow-lg transition-transform active:scale-95 text-xs flex items-center gap-2 cursor-pointer"
+              className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-3 rounded-lg transition-colors text-xs md:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Sparkles className="w-4 h-4 text-slate-950" />
+              <Bot className="w-4 h-4" aria-hidden="true" />
               <span>{t('hero.btnAI')}</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('contact')}
-              className="bg-white/10 hover:bg-white/20 text-white font-bold px-4 py-3 rounded-xl border border-white/20 transition-colors text-xs flex items-center gap-1.5 cursor-pointer"
+              onClick={() => {
+                setActiveTab('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-stone-200 hover:text-white font-medium text-xs md:text-sm inline-flex items-center gap-1.5 border-b border-stone-700 hover:border-stone-300 pb-0.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>{t('nav.contact')}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
-      </section>
-
+      </motion.section>
     </div>
   );
 };

@@ -163,25 +163,22 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Corporate Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 border border-teal-800/80 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="space-y-4 max-w-2xl relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-500/30">
-            <Building2 className="w-4 h-4 text-teal-400" />
-            <span>{activeTrans.badge}</span>
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 border border-stone-800">
+        <div className="space-y-3 max-w-2xl">
+          <div className="text-xs font-medium text-amber-500">
+            {activeTrans.badge}
           </div>
-          <h1 className="text-3xl md:text-5xl font-extrabold font-outfit tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
             {activeTrans.title}
           </h1>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+          <p className="text-stone-300 text-sm md:text-base leading-relaxed">
             {activeTrans.desc}
           </p>
         </div>
 
-        {/* Corporate Brand Card */}
-        <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center shrink-0 space-y-3 relative z-10">
-          <Logo variant="light" size="xl" logoUrl={companyInfo.logoUrl} />
-          <div className="text-xs text-teal-300 font-semibold uppercase tracking-widest pt-1">
+        <div className="bg-stone-900/90 p-6 rounded-xl border border-stone-800 text-center shrink-0 space-y-2">
+          <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
+          <div className="text-[11px] text-stone-400 font-medium tracking-wider pt-1">
             Alpaslan Beyoğlu Yapı Ltd. Şti.
           </div>
         </div>
@@ -190,103 +187,69 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       {/* Main History & Mission/Vision Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Biz Kimiz? Şirket Tarihçemiz (7 cols) */}
-        <div className="lg:col-span-7 bg-white p-8 md:p-10 rounded-3xl shadow-md border border-slate-200/80 space-y-6 relative">
-          <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold shrink-0 shadow-sm">
-              <History className="w-6 h-6" />
-            </div>
-            <div>
-              <span className="text-xs font-extrabold uppercase text-teal-600 tracking-wider">
-                {activeTrans.historySub}
-              </span>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 font-outfit">
-                {activeTrans.historyTitle}
-              </h2>
-            </div>
+        <div className="lg:col-span-7 bg-white p-8 md:p-10 rounded-2xl border border-stone-200 space-y-6">
+          <div className="border-b border-stone-200 pb-5 space-y-1">
+            <span className="text-xs font-medium text-teal-800">
+              {activeTrans.historySub}
+            </span>
+            <h2 className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit">
+              {activeTrans.historyTitle}
+            </h2>
           </div>
 
-          <div className="space-y-5 text-slate-700 text-sm md:text-base leading-relaxed font-normal">
+          <div className="space-y-4 text-stone-700 text-sm md:text-base leading-relaxed">
             <p>{activeTrans.historyP1}</p>
             <p>{activeTrans.historyP2}</p>
 
-            <div className="p-4 bg-slate-900 text-white rounded-2xl border border-slate-800 space-y-1">
-              <p className="text-slate-200 text-sm italic font-medium leading-relaxed">
+            <blockquote className="p-5 bg-[#FAF9F6] text-stone-800 rounded-xl border border-stone-200">
+              <p className="text-sm italic font-medium leading-relaxed">
                 {activeTrans.historyQuote}
               </p>
-            </div>
+            </blockquote>
           </div>
 
-          {/* Focus Area Badges */}
-          <div className="pt-2 border-t border-slate-100 space-y-2">
-            <div className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-teal-600" />
-              <span>{activeTrans.focusRegions}</span>
+          {/* Focus Regions as Unboxed Clean Text */}
+          <div className="pt-3 border-t border-stone-200 space-y-1.5">
+            <div className="text-xs font-semibold text-stone-500">
+              {activeTrans.focusRegions}
             </div>
-            <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Laleli</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Fatih</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Kocamustafapaşa</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Silivrikapı</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Samatya</span>
-              <span className="px-3 py-1 bg-slate-100 rounded-lg">Yedikule</span>
-              <span className="px-3 py-1 bg-amber-50 text-amber-900 font-bold rounded-lg border border-amber-200/80">Cerrahpaşa</span>
-              <span className="px-3 py-1 bg-amber-50 text-amber-900 font-bold rounded-lg border border-amber-200/80">Aksaray</span>
-              <span className="px-3 py-1 bg-amber-50 text-amber-900 font-bold rounded-lg border border-amber-200/80">Haseki Sultan</span>
-              <span className="px-3 py-1 bg-amber-50 text-amber-900 font-bold rounded-lg border border-amber-200/80">Seyyid Ömer</span>
-              <span className="px-3 py-1 bg-amber-50 text-amber-900 font-bold rounded-lg border border-amber-200/80">Sümbül Efendi</span>
-            </div>
+            <p className="text-xs text-stone-700 leading-relaxed">
+              Laleli · Fatih · Kocamustafapaşa · Silivrikapı · Samatya · Yedikule · Cerrahpaşa · Aksaray · Haseki Sultan · Seyyid Ömer · Sümbül Efendi
+            </p>
           </div>
         </div>
 
-        {/* Right Column: Misyon, Vizyon, Yüksek Mühendislik (5 cols) */}
+        {/* Right Column: Misyon, Vizyon, Kalite Güvencesi (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Misyonumuz Card */}
-          <div className="bg-white p-7 rounded-3xl shadow-md border-2 border-purple-200/80 hover:border-purple-300 transition-all space-y-3 relative overflow-hidden group">
-            <div className="w-1.5 h-full bg-purple-600 absolute left-0 top-0 bottom-0" />
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                <Target className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">
-                {activeTrans.missionTitle}
-              </h3>
-            </div>
-            <p className="text-slate-700 text-sm leading-relaxed pl-1">
+          <div className="bg-white p-7 rounded-2xl border border-stone-200 space-y-2.5">
+            <span className="text-xs font-mono text-stone-400">01</span>
+            <h3 className="text-lg font-bold text-stone-950 font-outfit">
+              {activeTrans.missionTitle}
+            </h3>
+            <p className="text-stone-600 text-sm leading-relaxed">
               {activeTrans.missionText}
             </p>
           </div>
 
-          {/* Vizyonumuz Card */}
-          <div className="bg-white p-7 rounded-3xl shadow-md border-2 border-indigo-200/80 hover:border-indigo-300 transition-all space-y-3 relative overflow-hidden group">
-            <div className="w-1.5 h-full bg-indigo-600 absolute left-0 top-0 bottom-0" />
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                <Rocket className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-extrabold text-slate-900 font-outfit uppercase tracking-tight">
-                {activeTrans.visionTitle}
-              </h3>
-            </div>
-            <p className="text-slate-700 text-sm leading-relaxed pl-1">
+          <div className="bg-white p-7 rounded-2xl border border-stone-200 space-y-2.5">
+            <span className="text-xs font-mono text-stone-400">02</span>
+            <h3 className="text-lg font-bold text-stone-950 font-outfit">
+              {activeTrans.visionTitle}
+            </h3>
+            <p className="text-stone-600 text-sm leading-relaxed">
               {activeTrans.visionText}
             </p>
           </div>
 
-          {/* Yüksek Yapı Standartları & Kalite Güvencesi Card */}
-          <div className="bg-slate-50 p-7 rounded-3xl shadow-sm border border-slate-200 space-y-3 relative overflow-hidden">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                <Star className="w-5 h-5 fill-amber-500" />
-              </div>
-              <h3 className="text-base md:text-lg font-extrabold text-slate-900 font-outfit">
-                {activeTrans.qualityTitle}
-              </h3>
-            </div>
-            <p className="text-slate-600 text-xs md:text-sm leading-relaxed">
+          <div className="bg-[#111315] text-stone-100 p-7 rounded-2xl border border-stone-800 space-y-3">
+            <h3 className="text-base md:text-lg font-bold text-white font-outfit">
+              {activeTrans.qualityTitle}
+            </h3>
+            <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
               {activeTrans.qualityText}
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs font-semibold text-teal-800">
-              <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
+            <div className="pt-1 flex items-center gap-2 text-xs font-medium text-amber-400">
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{activeTrans.qualityCheck}</span>
             </div>
           </div>
@@ -399,54 +362,50 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       </section>
 
       {/* Core Engineering & Work Principles */}
-      <div className="bg-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl space-y-8">
-        <div className="text-center max-w-xl mx-auto space-y-2">
-          <span className="text-xs font-extrabold uppercase text-teal-400 tracking-wider">
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-8">
+        <div className="max-w-xl space-y-1.5">
+          <span className="text-xs font-medium text-amber-500">
             {activeTrans.standardsBadge}
           </span>
-          <h2 className="text-2xl md:text-3xl font-extrabold font-outfit">
+          <h2 className="text-2xl md:text-3xl font-bold font-outfit text-white">
             {activeTrans.standardsTitle}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/80 text-center space-y-3">
-            <div className="w-12 h-12 mx-auto rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center border border-teal-500/20">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <h3 className="font-extrabold text-lg">{activeTrans.standard1Title}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
+            <span className="text-xs font-mono text-stone-400">01</span>
+            <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard1Title}</h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard1Text}
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/80 text-center space-y-3">
-            <div className="w-12 h-12 mx-auto rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20">
-              <Award className="w-6 h-6" />
-            </div>
-            <h3 className="font-extrabold text-lg">{activeTrans.standard2Title}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
+            <span className="text-xs font-mono text-stone-400">02</span>
+            <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard2Title}</h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard2Text}
             </p>
           </div>
 
-          <div className="bg-slate-800/80 p-6 rounded-2xl border border-slate-700/80 text-center space-y-3">
-            <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20">
-              <Users className="w-6 h-6" />
-            </div>
-            <h3 className="font-extrabold text-lg">{activeTrans.standard3Title}</h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
+          <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
+            <span className="text-xs font-mono text-stone-400">03</span>
+            <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard3Title}</h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard3Text}
             </p>
           </div>
         </div>
 
-        <div className="text-center pt-2">
+        <div className="pt-2">
           <button
-            onClick={() => setActiveTab('contact')}
-            className="bg-teal-600 hover:bg-teal-500 text-white font-extrabold px-8 py-3.5 rounded-xl transition-all shadow-lg text-sm inline-flex items-center gap-2 cursor-pointer"
+            onClick={() => {
+              setActiveTab('contact');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors text-xs md:text-sm inline-flex items-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-teal-200" />
             <span>{activeTrans.btnContact}</span>
           </button>
         </div>

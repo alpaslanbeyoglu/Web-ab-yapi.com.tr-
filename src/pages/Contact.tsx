@@ -122,16 +122,15 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Header Banner */}
-      <div className="bg-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800">
+      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
         <div className="space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-teal-500/20 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-500/30">
-            <Phone className="w-3.5 h-3.5" />
-            <span>{activeTrans.badge}</span>
+          <div className="text-xs font-medium text-amber-500">
+            {activeTrans.badge}
           </div>
-          <h1 className="text-3xl md:text-5xl font-extrabold font-outfit tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
             {activeTrans.title}
           </h1>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+          <p className="text-stone-300 text-sm md:text-base leading-relaxed">
             {activeTrans.desc}
           </p>
         </div>
