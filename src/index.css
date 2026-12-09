@@ -59,7 +59,24 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Tactile press feedback (compositor transform only) */
+.press-feedback {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.press-feedback:active {
+  transform: scale(0.97);
+}
+
+/* Slow, refined image zoom inside interactive cards */
+.card-image-zoom {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .card-image-zoom,
+.group:focus-visible .card-image-zoom {
+  transform: scale(1.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,5 +85,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .press-feedback:active,
+  .group:hover .card-image-zoom,
+  .group:focus-visible .card-image-zoom {
+    transform: none !important;
   }
 }

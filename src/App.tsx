@@ -27,6 +27,7 @@ import { WhatsAppButton } from './components/WhatsAppButton';
 import { LiveCompassRadar } from './components/LiveCompassRadar';
 import { AIConsultantModal } from './components/AIConsultantModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { ScrollProgressBar } from './components/ScrollReveal';
 
 import { Home } from './pages/Home';
 import { Statistics } from './pages/Statistics';
@@ -98,6 +99,7 @@ export default function App() {
 
   const [isAIConsultantOpen, setIsAIConsultantOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [mapNeighborhood, setMapNeighborhood] = useState<string>('Tümü');
 
   // Admin authentication state
   const [isAdminAuth, setIsAdminAuth] = useState<boolean>(() => checkIsAdminAuthenticated());
@@ -163,6 +165,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-900 antialiased font-sans">
+        {/* Top Reading Progress Bar (scaleX GPU-composited) */}
+        <ScrollProgressBar />
+
         {/* Offline status notice when network is unavailable */}
         <OfflineIndicator />
 
@@ -210,6 +215,7 @@ export default function App() {
             projects={projects}
             setSelectedProject={setSelectedProject}
             setActiveTab={setActiveTab}
+            initialNeighborhood={mapNeighborhood}
           />
         ) : activeTab === 'guide' ? (
           <KentselDonusumGuide
@@ -247,8 +253,14 @@ export default function App() {
         onSelectProject={(proj) => {
           setSelectedProject(proj);
           setActiveTab('projects');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         setActiveTab={setActiveTab}
+        onOpenMapWithNeighborhood={(neighborhood) => {
+          setMapNeighborhood(neighborhood);
+          setActiveTab('map');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       {/* AI Kentsel Dönüşüm Consultant Modal */}

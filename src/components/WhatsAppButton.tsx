@@ -1,121 +1,43 @@
-import React, { useState } from 'react';
-import { MessageSquare, X, Send } from 'lucide-react';
+import React from 'react';
 import { trackWhatsAppClick } from '../utils/analytics';
 
+// WhatsApp telefon numarasını değiştirmek için yalnızca bu değişkeni güncelleyin (ülke kodu ile, boşluksuz):
+const WHATSAPP_PHONE_NUMBER = '905510102200';
+
+const WHATSAPP_DEFAULT_MESSAGE =
+  'Merhaba AB Yapı, kentsel dönüşüm ve ücretsiz bina ön inceleme hakkında bilgi almak istiyorum.';
+
 interface WhatsAppButtonProps {
-  whatsappNumber: string;
+  whatsappNumber?: string;
 }
 
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ whatsappNumber }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [customTopic, setCustomTopic] = useState('Kentsel Dönüşüm Detay Bilgisi');
-  const [userNote, setUserNote] = useState('');
-
-  const formattedWhatsapp = whatsappNumber.replace(/[^0-9]/g, '');
-
-  const topics = [
-    'Kentsel Dönüşüm Binası İnceleme Talebi',
-    'Devam Eden Projeler / Daire Fiyatları',
-    'Kat Karşılığı Müteahhitlik Teklifi',
-    '6306 Sayılı Kanun Danışmanlığı',
-  ];
-
-  const handleSend = () => {
-    trackWhatsAppClick('floating_widget_send', customTopic);
-    const text = `Merhaba AB Yapı Yetkilisi,\n\n${customTopic} hakkında bilgi almak istiyorum.\n\nNot: ${userNote || 'Binamız için ön görüşme talep ediyorum.'}`;
-    const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/${formattedWhatsapp}?text=${encoded}`, '_blank');
-    setIsOpen(false);
-  };
+  const digits = (whatsappNumber || WHATSAPP_PHONE_NUMBER).replace(/[^0-9]/g, '') || WHATSAPP_PHONE_NUMBER;
+  const whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
 
   return (
-    <div className="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end select-none">
-      {/* Pop-up Chat Box */}
-      {isOpen && (
-        <div className="mb-4 w-80 sm:w-96 bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5),0_0_30px_rgba(16,185,129,0.3)] border border-emerald-500/30 overflow-hidden animate-fadeIn transform origin-bottom-right">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-800 text-white p-4 sm:p-5 flex items-center justify-between border-b border-emerald-400/20 shadow-inner">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center font-black text-lg shadow-inner">
-                AB
-              </div>
-              <div>
-                <p className="font-extrabold text-sm tracking-tight text-white drop-shadow-xs">AB Yapı WhatsApp Hattı</p>
-                <p className="text-[11px] text-emerald-100 flex items-center gap-1.5 font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                  Çevrimiçi · Müşteri Danışmanı
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="text-emerald-100 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Body */}
-          <div className="p-4 sm:p-5 bg-slate-50/90 space-y-3.5 text-xs">
-            <div className="bg-white p-3 rounded-2xl border border-slate-200 text-slate-700 shadow-sm leading-relaxed">
-              👋 Merhaba! AB Yapı kentsel dönüşüm uzmanlarımızla doğrudan iletişim kurmak için konuyu seçip mesaja tıklayın.
-            </div>
-
-            <div>
-              <label className="block text-slate-700 font-bold mb-1">Görüşme Konusu:</label>
-              <select
-                value={customTopic}
-                onChange={(e) => setCustomTopic(e.target.value)}
-                className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 font-medium focus:outline-hidden focus:border-emerald-600 cursor-pointer shadow-2xs"
-              >
-                {topics.map((t, idx) => (
-                  <option key={idx} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-slate-700 font-bold mb-1">Notunuz (İsteğe Bağlı):</label>
-              <textarea
-                value={userNote}
-                onChange={(e) => setUserNote(e.target.value)}
-                placeholder="Örn: Fatih Cerrahpaşa'da binamız var, dönüşüm şartlarını öğrenmek istiyorum..."
-                rows={2}
-                className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-hidden focus:border-emerald-600 shadow-2xs resize-none"
-              />
-            </div>
-
-            <button
-              onClick={handleSend}
-              className="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 text-xs transition-transform active:scale-95 cursor-pointer"
-            >
-              <Send className="w-4 h-4" />
-              <span>WhatsApp Sohbeti Başlat</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* 3D Elevated Holographic Floating Trigger Button */}
-      <button
-        onClick={() => {
-          if (!isOpen) trackWhatsAppClick('floating_widget_open');
-          setIsOpen(!isOpen);
-        }}
-        className="group relative flex items-center gap-2.5 bg-gradient-to-tr from-emerald-700 via-emerald-600 to-teal-500 hover:from-emerald-600 hover:to-teal-400 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_15px_35px_-5px_rgba(5,150,105,0.6),0_0_20px_rgba(16,185,129,0.4)] border-t border-emerald-300/40 ring-1 ring-white/20 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer animate-float-slow"
-        aria-label="WhatsApp Canlı Danışma"
+    <div className="fixed bottom-5 right-4 sm:right-6 z-50 select-none">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick('floating_whatsapp_direct', 'direct_chat')}
+        aria-label="WhatsApp ile AB Yapı'ya Yazın"
+        title="WhatsApp ile Yazışın"
+        className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] active:scale-95 text-white min-w-[56px] min-h-[56px] sm:px-5 rounded-full shadow-[0_10px_28px_rgba(37,211,102,0.42)] border border-white/20 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
       >
-        <span className="absolute -top-1 -right-1 flex h-4 w-4">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-80"></span>
-          <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-2 border-emerald-600 shadow-xs"></span>
+        {/* Official WhatsApp SVG Icon */}
+        <svg
+          viewBox="0 0 32 32"
+          className="w-7 h-7 fill-current shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M16.002 3.2C8.94 3.2 3.2 8.94 3.2 16c0 2.26.59 4.46 1.71 6.4L3.1 28.9l6.67-1.75a12.74 12.74 0 0 0 6.23 1.62h.01c7.06 0 12.8-5.74 12.8-12.78 0-3.42-1.33-6.63-3.75-9.04A12.7 12.7 0 0 0 16.002 3.2Zm0 23.4h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.56 10.56 0 0 1-1.63-5.67c0-5.85 4.76-10.61 10.6-10.61 2.83 0 5.49 1.1 7.49 3.11a10.54 10.54 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6Zm5.81-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1.01 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.84-1.59-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.56 1.14 3.07 1.3 3.29.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z" />
+        </svg>
+        <span className="hidden sm:inline font-bold text-sm tracking-tight whitespace-nowrap">
+          WhatsApp
         </span>
-        <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-emerald-600 drop-shadow-xs" />
-        <span className="hidden sm:inline font-extrabold text-xs sm:text-sm tracking-wide drop-shadow-xs">
-          WhatsApp Hattı
-        </span>
-      </button>
+      </a>
     </div>
   );
 };

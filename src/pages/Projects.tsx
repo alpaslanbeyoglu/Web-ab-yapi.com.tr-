@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
+import { Reveal } from '../components/ScrollReveal';
 import {
   MapPin,
   Navigation,
@@ -139,19 +140,21 @@ export const Projects: React.FC<ProjectsProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className="bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between transition-colors group"
-            >
-              <div className="relative aspect-16/10 overflow-hidden bg-stone-100 border-b border-stone-200">
-                <img
-                  src={project.featuredImage}
-                  alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
-                />
-              </div>
+          {filteredProjects.map((project, idx) => (
+            <Reveal key={project.id} delay={(idx % 3) * 90} duration={580} yOffset={28}>
+              <article
+                className="h-full bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between group press-feedback"
+              >
+                <div className="relative aspect-16/10 overflow-hidden bg-stone-100 border-b border-stone-200">
+                  <img
+                    src={project.featuredImage}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover card-image-zoom"
+                  />
+                </div>
 
               <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
@@ -185,7 +188,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                 <div className="space-y-2 pt-3 border-t border-stone-100">
                   <button
                     onClick={() => openGoogleMaps(project)}
-                    className="w-full bg-stone-950 hover:bg-teal-900 text-white font-semibold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full bg-stone-950 hover:bg-teal-900 text-white font-semibold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center gap-2 cursor-pointer press-feedback"
                   >
                     <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Google Haritalar&apos;da Yol Tarifi Al</span>
@@ -195,7 +198,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleCopy(project)}
-                      className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 cursor-pointer press-feedback"
                     >
                       {copiedId === project.id ? (
                         <>
@@ -213,7 +216,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                     {setActiveTab && (
                       <button
                         onClick={() => setActiveTab('map')}
-                        className="bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-800 font-medium py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1 cursor-pointer"
+                        className="bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-800 font-medium py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1 cursor-pointer press-feedback"
                       >
                         <MapPin className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
                         <span>Haritada Gör</span>
@@ -222,7 +225,8 @@ export const Projects: React.FC<ProjectsProps> = ({
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       )}

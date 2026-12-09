@@ -8,12 +8,9 @@ interface LogoProps {
 }
 
 /**
- * AB YAPI Official Logo
- * - Embedded original high-resolution transparent asset from corporate branding
- * - Features the 3 iconic architectural towers:
- *   Left (Charcoal/Slate), Center (Tall Petroleum Teal), Right (Warm Amber Gold)
- * - Typography: "AB YAPI" + "GÜVENE YÜKSELEN YAPILAR"
- * - 100% transparent background, tightly cropped, enlarged for commanding visibility
+ * AB YAPI Official Transparent Brand Logo
+ * - Transparent vector emblem (3 architectural towers) + crisp brand typography
+ * - Never wrapped in a white box; adapts cleanly to dark (#111315) and light (#FAF9F6) surfaces
  */
 export const Logo: React.FC<LogoProps> = ({
   variant = 'full',
@@ -23,80 +20,100 @@ export const Logo: React.FC<LogoProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
 
+  // Ignore legacy white-background raster paths so the transparent vector logo is always used
+  const legacyRasterPaths = ['/logo.png', '/logo-light.png', '/logo-horizontal.png', '/logo-horizontal-light.png', '/logo-horizontal-light.svg'];
+  const hasCustomUploadedLogo = Boolean(
+    logoUrl && !legacyRasterPaths.includes(logoUrl.trim())
+  );
+
   useEffect(() => {
     setImageError(false);
   }, [logoUrl]);
 
-  // Enlarged size classes (as requested: "Logoyu daha da büyüt")
-  const sizeClasses = {
-    sm: 'h-11 md:h-13',
-    md: 'h-15 md:h-19 lg:h-22',
-    lg: 'h-20 md:h-28 lg:h-32',
-    xl: 'h-32 md:h-44 lg:h-52',
-  };
-
   const isLight = variant === 'light';
 
-  // Determine the exact image source based on variant
-  let imageSrc = isLight ? '/logo-horizontal-light.png' : '/logo-horizontal.png';
-  if (variant === 'vertical') {
-    imageSrc = isLight ? '/logo-light.png' : '/logo.png';
-  } else if (variant === 'icon') {
-    imageSrc = '/favicon.svg';
-  }
+  const emblemSizes = {
+    sm: 'h-9 sm:h-10',
+    md: 'h-12 md:h-14',
+    lg: 'h-14 md:h-16',
+    xl: 'h-20 md:h-24',
+  };
 
-  // If a custom logoUrl is provided and not errored
-  if (logoUrl && !imageError) {
-    imageSrc = logoUrl;
+  const titleSizes = {
+    sm: 'text-lg sm:text-xl',
+    md: 'text-2xl md:text-3xl',
+    lg: 'text-2xl md:text-3xl',
+    xl: 'text-3xl md:text-4xl',
+  };
+
+  const sloganSizes = {
+    sm: 'text-[8px] sm:text-[9px] tracking-[0.18em]',
+    md: 'text-[10px] tracking-[0.2em]',
+    lg: 'text-[10px] sm:text-[11px] tracking-[0.22em]',
+    xl: 'text-xs tracking-[0.24em]',
+  };
+
+  if (hasCustomUploadedLogo && !imageError && logoUrl) {
+    return (
+      <div className={`inline-flex items-center select-none ${className}`}>
+        <img
+          src={logoUrl}
+          alt="AB YAPI - Güvene Yükselen Yapılar"
+          className={`${emblemSizes[size]} w-auto max-w-full object-contain shrink-0 bg-transparent`}
+          draggable={false}
+          onError={() => setImageError(true)}
+        />
+      </div>
+    );
   }
 
   return (
     <div
-      className={`inline-flex items-center select-none ${className}`}
-      style={{ userSelect: 'none' }}
+      className={`inline-flex ${variant === 'vertical' ? 'flex-col text-center' : 'flex-row'} items-center gap-2.5 sm:gap-3 select-none bg-transparent ${className}`}
     >
-      {!imageError ? (
-        <img
-          src={imageSrc}
-          alt="AB YAPI - Güvene Yükselen Yapılar"
-          className={`${sizeClasses[size]} w-auto max-w-full object-contain shrink-0 transition-transform duration-200 hover:scale-[1.02] drop-shadow-xs`}
-          draggable={false}
-          onError={() => setImageError(true)}
-        />
-      ) : (
-        /* Resilient Vector Fallback in case of image load delay */
-        <div className={`flex items-center gap-3 ${sizeClasses[size]}`}>
-          <svg
-            viewBox="0 0 196 206"
-            className="h-full w-auto shrink-0"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+      {/* Transparent Vector 3-Tower Emblem */}
+      <svg
+        viewBox="0 0 196 206"
+        className={`${emblemSizes[size]} w-auto shrink-0`}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        {/* Left Tower: Brightened Steel Slate on dark surfaces, Deep Charcoal on light */}
+        <polygon points="0,74 28,52 28,82" fill={isLight ? '#94A3B8' : '#374751'} />
+        <polygon points="28,52 56,74 28,82" fill={isLight ? '#CBD5E1' : '#51646F'} />
+        <polygon points="0,74 28,82 28,196 0,182" fill={isLight ? '#64748B' : '#222F37'} />
+        <polygon points="28,82 56,74 56,182 28,196" fill={isLight ? '#94A3B8' : '#435560'} />
+
+        {/* Center Tower: Petroleum Teal */}
+        <polygon points="64,26 98,0 98,36" fill={isLight ? '#2DD4BF' : '#15727F'} />
+        <polygon points="98,0 132,26 98,36" fill={isLight ? '#5EEAD4' : '#2DAABB'} />
+        <polygon points="64,26 98,36 98,206 64,190" fill={isLight ? '#0F766E' : '#0F5A65'} />
+        <polygon points="98,36 132,26 132,190 98,206" fill={isLight ? '#14B8A6' : '#2397A7'} />
+
+        {/* Right Tower: Warm Architectural Amber Gold */}
+        <polygon points="140,62 168,38 168,70" fill="#E7951F" />
+        <polygon points="168,38 196,62 168,70" fill="#FFB83C" />
+        <polygon points="140,62 168,70 168,196 140,182" fill="#D78416" />
+        <polygon points="168,70 196,62 196,182 168,196" fill="#F4A52B" />
+      </svg>
+
+      {variant !== 'icon' && (
+        <div className="flex flex-col leading-none">
+          <span
+            className={`font-black tracking-wide uppercase font-outfit leading-none ${titleSizes[size]} ${
+              isLight ? 'text-white' : 'text-stone-950'
+            }`}
           >
-            <polygon points="0,74 28,52 28,196 0,182" fill="#222F37" />
-            <polygon points="28,52 56,74 56,182 28,196" fill="#435560" />
-            <polygon points="64,26 98,0 98,206 64,190" fill="#146F7C" />
-            <polygon points="98,0 132,26 132,190 98,206" fill="#2397A7" />
-            <polygon points="140,62 168,38 168,196 140,182" fill="#D78416" />
-            <polygon points="168,38 196,62 196,182 168,196" fill="#F4A52B" />
-          </svg>
-          {variant !== 'icon' && (
-            <div className="flex flex-col">
-              <span
-                className={`font-black tracking-wider uppercase font-outfit leading-none text-2xl md:text-3xl ${
-                  isLight ? 'text-white' : 'text-slate-900'
-                }`}
-              >
-                AB YAPI
-              </span>
-              <span
-                className={`font-bold tracking-[0.22em] uppercase leading-tight mt-1 text-[11px] md:text-xs ${
-                  isLight ? 'text-teal-200' : 'text-teal-800'
-                }`}
-              >
-                GÜVENE YÜKSELEN YAPILAR
-              </span>
-            </div>
-          )}
+            AB YAPI
+          </span>
+          <span
+            className={`font-bold uppercase leading-tight mt-0.5 ${sloganSizes[size]} ${
+              isLight ? 'text-amber-400/95' : 'text-teal-800'
+            }`}
+          >
+            GÜVENE YÜKSELEN YAPILAR
+          </span>
         </div>
       )}
     </div>

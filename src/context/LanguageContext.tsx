@@ -24,12 +24,14 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.admin': 'Yönetici Paneli',
     'nav.consult': 'Bize Danışın',
     'nav.whatsapp': 'WhatsApp Danışma',
+    'nav.callNow': 'Hemen Ara',
     'nav.title': 'İstanbul Kentsel Dönüşüm Uzmanlığı',
 
     // Hero / Header
     'hero.badge': 'Fatih Kentsel Dönüşüm & İnşaat',
     'hero.title': 'AB Yapı - Fatih Kentsel Dönüşüm ve Güvenli Yapı Çözümleri',
-    'hero.desc': '6306 sayılı kanun kapsamında Fatih bölgesinde kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmetleriyle depreme dayanıklı, modern yaşam alanları inşa ediyoruz.',
+    'hero.desc': '6306 sayılı kanun kapsamında Fatih\'te kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmeti veriyoruz.',
+    'hero.highlight': 'Kendi mahallenizde yaptığımız işleri görün.',
     'hero.btnProjects': 'Projelerimiz',
     'hero.btnMap': 'İnteraktif Proje Haritası',
     'hero.btnAI': 'AI Dönüşüm Danışmanı',
@@ -78,12 +80,14 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.admin': 'Admin Panel',
     'nav.consult': 'Consult Us',
     'nav.whatsapp': 'WhatsApp Consultant',
+    'nav.callNow': 'Call Now',
     'nav.title': 'Istanbul Urban Transformation Expertise',
 
     // Hero / Header
     'hero.badge': 'Fatih Urban Transformation & Construction',
     'hero.title': 'AB Yapı - Fatih Urban Transformation & Safe Building Solutions',
-    'hero.desc': 'Under Law No. 6306, we provide land-share construction and turnkey contracting in Fatih, building earthquake-resistant, modern living spaces.',
+    'hero.desc': 'Under Law No. 6306, we provide land-share construction and turnkey contracting across Fatih.',
+    'hero.highlight': 'See the buildings we have completed in your neighborhood.',
     'hero.btnProjects': 'Our Projects',
     'hero.btnMap': 'Interactive Project Map',
     'hero.btnAI': 'AI Transformation Advisor',
@@ -132,12 +136,14 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.admin': 'لوحة التحكم',
     'nav.consult': 'استشرنا',
     'nav.whatsapp': 'استشارة واتساب',
+    'nav.callNow': 'اتصل الآن',
     'nav.title': 'خبرة التحول الحضري في إسطنبول',
 
     // Hero / Header
     'hero.badge': 'الفاتح للتحول الحضري والبناء',
     'hero.title': 'AB Yapı - التحول الحضري في الفاتح وحلول البناء الآمنة',
-    'hero.desc': 'بموجب القانون رقم 6306، نقدم خدمات البناء بنظام الشراكة والمقاولات تسليم المفتاح في الفاتح لتشييد مساكن حديثة ومقاومة للزلازل.',
+    'hero.desc': 'نقدم خدمات البناء بنظام الشراكة والمقاولات تسليم المفتاح في الفاتح وفق القانون رقم 6306.',
+    'hero.highlight': 'شاهد المشاريع التي أنجزناها في حيّك.',
     'hero.btnProjects': 'مشاريعنا',
     'hero.btnMap': 'خريطة تفاعلية للمشاريع',
     'hero.btnAI': 'مستشار التحول بالذكاء الاصطناعي',

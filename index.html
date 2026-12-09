@@ -5,11 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       // Suppress Vite HMR WebSocket disconnect errors in sandboxed environments (per guidelines)
+      (function() {
+        var origConsoleError = console.error;
+        console.error = function() {
+          try {
+            var text = Array.prototype.slice.call(arguments).map(function(arg) {
+              if (!arg) return '';
+              if (typeof arg === 'string') return arg;
+              return (arg.message || '') + ' ' + (arg.stack || '');
+            }).join(' ');
+            if (
+              text.indexOf('WebSocket closed without opened') !== -1 ||
+              text.indexOf('[vite] failed to connect to websocket') !== -1 ||
+              (text.indexOf('[vite]') !== -1 && text.indexOf('WebSocket') !== -1)
+            ) {
+              return;
+            }
+          } catch (_) {}
+          return origConsoleError.apply(console, arguments);
+        };
+      })();
+
       window.addEventListener('unhandledrejection', function(event) {
         if (
           event &&
           event.reason &&
           (
+            (typeof event.reason === 'string' && event.reason.includes('WebSocket')) ||
             (typeof event.reason.message === 'string' && (
               event.reason.message.includes('WebSocket') ||
               event.reason.message.includes('vite') ||

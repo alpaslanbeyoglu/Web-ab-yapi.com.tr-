@@ -1,29 +1,31 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Compass,
   Navigation,
   MapPin,
-  Maximize2,
-  Minimize2,
   X,
   ExternalLink,
-  Building2,
   Footprints,
   Car,
-  RefreshCw,
   ShieldCheck,
-  Radio,
-  ChevronRight,
-  Sparkles,
+  ArrowRight,
+  List,
+  Map as MapIcon,
+  RefreshCw,
 } from 'lucide-react';
 import { Project, CompanyInfo } from '../types';
+import { IstanbulMap } from './IstanbulMap';
 
 interface LiveCompassRadarProps {
   projects: Project[];
   companyInfo: CompanyInfo;
   onSelectProject?: (project: Project) => void;
   setActiveTab?: (tab: string) => void;
+  onOpenMapWithNeighborhood?: (neighborhood: string) => void;
 }
+
+type PermissionStatus = 'idle' | 'requesting' | 'granted' | 'denied';
 
 interface LocationPoint {
   id: string;
@@ -36,16 +38,18 @@ interface LocationPoint {
   lng: number;
   image?: string;
   status?: string;
+  projectRef?: Project;
 }
 
-// Great-circle Haversine formula (distance in meters)
+const FAR_DISTANCE_METERS = 10000; // 10 km threshold for outside Fatih
+
 function calculateHaversineDistance(
   lat1: number,
   lon1: number,
   lat2: number,
   lon2: number
 ): number {
-  const R = 6371e3; // Earth radius in meters
+  const R = 6371e3;
   const phi1 = (lat1 * Math.PI) / 180;
   const phi2 = (lat2 * Math.PI) / 180;
   const deltaPhi = ((lat2 - lat1) * Math.PI) / 180;
@@ -59,7 +63,6 @@ function calculateHaversineDistance(
   return R * c;
 }
 
-// Great-circle initial bearing in degrees (0° - 360°)
 function calculateBearing(
   lat1: number,
   lon1: number,
@@ -75,11 +78,10 @@ function calculateBearing(
     Math.cos(phi1) * Math.sin(phi2) -
     Math.sin(phi1) * Math.cos(phi2) * Math.cos(deltaLambda);
 
-  let brng = (Math.atan2(y, x) * 180) / Math.PI;
+  const brng = (Math.atan2(y, x) * 180) / Math.PI;
   return (brng + 360) % 360;
 }
 
-// Cardinal direction helper in Turkish
 function getCardinalDirectionTR(bearing: number): string {
   const directions = [
     { label: 'Kuzey', min: 337.5, max: 360 },
@@ -108,17 +110,18 @@ function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`;
 }
 
-// Estimated walking and driving times
 function getEstimatedTimes(meters: number): { walking: string; driving: string } {
   const walkingMin = Math.max(1, Math.round(meters / 80));
-  const walkingStr = walkingMin > 60
-    ? `${Math.floor(walkingMin / 60)} sa ${walkingMin % 60} dk`
-    : `${walkingMin} dk yürüme`;
+  const walkingStr =
+    walkingMin > 60
+      ? `${Math.floor(walkingMin / 60)} sa ${walkingMin % 60} dk`
+      : `${walkingMin} dk yürüme`;
 
   const drivingMin = Math.max(1, Math.round(meters / 416));
-  const drivingStr = drivingMin > 60
-    ? `${Math.floor(drivingMin / 60)} sa ${drivingMin % 60} dk`
-    : `${drivingMin} dk araçla`;
+  const drivingStr =
+    drivingMin > 60
+      ? `${Math.floor(drivingMin / 60)} sa ${drivingMin % 60} dk`
+      : `${drivingMin} dk araçla`;
 
   return { walking: walkingStr, driving: drivingStr };
 }
@@ -128,84 +131,107 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
   companyInfo,
   onSelectProject,
   setActiveTab,
+  onOpenMapWithNeighborhood,
 }) => {
-  // Modal & View states
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isMinimized, setIsMinimized] = useState<boolean>(true);
+  const [permissionStatus, setPermissionStatus] = useState<PermissionStatus>('idle');
+  const [showPrePrompt, setShowPrePrompt] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [showLabel, setShowLabel] = useState<boolean>(true);
   const [selectedTargetId, setSelectedTargetId] = useState<string>('auto');
+  const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('Tümü');
+  const [fallbackTab, setFallbackTab] = useState<'list' | 'map'>('list');
 
-  // Automatic GPS Location State
   const [userLocation, setUserLocation] = useState<{
     lat: number;
     lng: number;
     accuracy?: number;
   } | null>(null);
 
-  // Automatic Compass Orientation State
   const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
 
-  // Default fallback center (Fatih / Cerrahpaşa)
-  const fallbackLocation = useMemo(
-    () => ({
-      lat: 41.004813,
-      lng: 28.933724,
-      accuracy: 15,
-    }),
-    []
+  const watchIdRef = useRef<number | null>(null);
+  const labelTimerRef = useRef<number | null>(null);
+
+  const scheduleLabelHide = useCallback((durationMs: number = 5000) => {
+    if (labelTimerRef.current !== null) {
+      window.clearTimeout(labelTimerRef.current);
+    }
+    setShowLabel(true);
+    labelTimerRef.current = window.setTimeout(() => {
+      setShowLabel(false);
+      labelTimerRef.current = null;
+    }, durationMs);
+  }, []);
+
+  // Show label on initial load, fade smoothly after 5 seconds
+  useEffect(() => {
+    scheduleLabelHide(5000);
+    return () => {
+      if (labelTimerRef.current !== null) {
+        window.clearTimeout(labelTimerRef.current);
+      }
+      if (watchIdRef.current !== null && 'geolocation' in navigator) {
+        navigator.geolocation.clearWatch(watchIdRef.current);
+      }
+    };
+  }, [scheduleLabelHide]);
+
+  // Neighborhood list derived from projects
+  const neighborhoods = useMemo(
+    () => ['Tümü', ...Array.from(new Set(projects.map((p) => p.neighborhood).filter(Boolean)))],
+    [projects]
   );
 
-  // Build full list of destinations (Central Office + Projects)
-  const allDestinations: LocationPoint[] = useMemo(() => {
-    const list: LocationPoint[] = [];
+  const filteredProjects = useMemo(() => {
+    if (selectedNeighborhood === 'Tümü') return projects;
+    return projects.filter((p) => p.neighborhood === selectedNeighborhood);
+  }, [projects, selectedNeighborhood]);
 
-    // 1. AB Yapı Office
+  // Build project destinations + office
+  const allDestinations: LocationPoint[] = useMemo(() => {
+    const list: LocationPoint[] = projects.map((proj) => ({
+      id: proj.id,
+      name: proj.title,
+      type: 'project',
+      address: proj.address,
+      district: proj.district,
+      neighborhood: proj.neighborhood,
+      lat: proj.lat,
+      lng: proj.lng,
+      image: proj.featuredImage,
+      status: proj.status === 'completed' ? 'Tamamlandı' : 'Devam Ediyor',
+      projectRef: proj,
+    }));
+
     list.push({
       id: 'office',
       name: `${companyInfo.name} Cerrahpaşa Ofisi`,
       type: 'office',
       address: companyInfo.address,
       district: companyInfo.district,
+      neighborhood: 'Cerrahpaşa Mah.',
       lat: 41.004813,
       lng: 28.933724,
       status: 'Ofisimiz',
-      image: '/logo.svg',
-    });
-
-    // 2. All projects
-    projects.forEach((proj) => {
-      list.push({
-        id: proj.id,
-        name: proj.title,
-        type: 'project',
-        address: proj.address,
-        district: proj.district,
-        neighborhood: proj.neighborhood,
-        lat: proj.lat,
-        lng: proj.lng,
-        image: proj.featuredImage,
-        status: proj.status === 'completed' ? 'Tamamlandı' : 'Devam Ediyor',
-      });
     });
 
     return list;
   }, [projects, companyInfo]);
 
-  // Current active GPS position
-  const activePosition = userLocation || fallbackLocation;
-
-  // Compute live distances and bearings for all destinations automatically
+  // Compute live distances only when real user location is active
   const computedTargets = useMemo(() => {
+    if (!userLocation) return [];
     return allDestinations
       .map((dest) => {
         const distance = calculateHaversineDistance(
-          activePosition.lat,
-          activePosition.lng,
+          userLocation.lat,
+          userLocation.lng,
           dest.lat,
           dest.lng
         );
         const bearing = calculateBearing(
-          activePosition.lat,
-          activePosition.lng,
+          userLocation.lat,
+          userLocation.lng,
           dest.lat,
           dest.lng
         );
@@ -219,19 +245,26 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
         };
       })
       .sort((a, b) => a.distance - b.distance);
-  }, [allDestinations, activePosition]);
+  }, [allDestinations, userLocation]);
 
-  // Current active destination (automatic closest or user chosen)
+  // Nearest actual project (for headline & >10km check)
+  const nearestProject = useMemo(() => {
+    return computedTargets.find((t) => t.type === 'project') || null;
+  }, [computedTargets]);
+
+  const isOutsideFatihFar = Boolean(
+    nearestProject && nearestProject.distance > FAR_DISTANCE_METERS
+  );
+
+  // Current active target for compass needle
   const currentTarget = useMemo(() => {
+    if (computedTargets.length === 0) return null;
     if (selectedTargetId === 'auto') {
-      return computedTargets[0] || computedTargets.find((t) => t.type === 'office');
+      return nearestProject || computedTargets[0];
     }
-    const found = computedTargets.find((t) => t.id === selectedTargetId);
-    return found || computedTargets[0];
-  }, [computedTargets, selectedTargetId]);
+    return computedTargets.find((t) => t.id === selectedTargetId) || nearestProject || computedTargets[0];
+  }, [computedTargets, selectedTargetId, nearestProject]);
 
-  // Needle rotation calculation:
-  // Points directly at target in physical 3D space: (bearing - deviceHeading)
   const needleRotation = useMemo(() => {
     if (!currentTarget) return 0;
     if (deviceHeading !== null) {
@@ -240,60 +273,14 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
     return currentTarget.bearing;
   }, [currentTarget, deviceHeading]);
 
-  // Target lock indicator (within +/- 15 degrees)
-  const isAligned = useMemo(() => {
-    if (deviceHeading === null) return false;
-    const diff = Math.abs(needleRotation);
-    return diff <= 15 || diff >= 345;
-  }, [needleRotation, deviceHeading]);
-
-  // Request & Auto-watch GPS position
-  useEffect(() => {
-    if (!('geolocation' in navigator)) return;
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setUserLocation({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: pos.coords.accuracy,
-        });
-      },
-      (err) => {
-        console.warn('GPS position init error:', err);
-      },
-      { enableHighAccuracy: true, timeout: 8000 }
-    );
-
-    const watchId = navigator.geolocation.watchPosition(
-      (pos) => {
-        setUserLocation({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: pos.coords.accuracy,
-        });
-      },
-      (err) => {
-        console.warn('GPS continuous error:', err);
-      },
-      { enableHighAccuracy: true, maximumAge: 3000 }
-    );
-
-    return () => {
-      navigator.geolocation.clearWatch(watchId);
-    };
-  }, []);
-
-  // Handle device compass heading
+  // Handle compass orientation events only after user triggers permission flow
   const handleOrientation = useCallback((event: DeviceOrientationEvent) => {
     let heading: number | null = null;
     const anyEvent = event as unknown as { webkitCompassHeading?: number };
 
-    // iOS Safari
     if (typeof anyEvent.webkitCompassHeading === 'number' && !isNaN(anyEvent.webkitCompassHeading)) {
       heading = anyEvent.webkitCompassHeading;
     } else if (typeof event.alpha === 'number' && !isNaN(event.alpha)) {
-      // Android / Chrome
       heading = (360 - event.alpha) % 360;
     }
 
@@ -302,353 +289,608 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
     }
   }, []);
 
-  // Request Compass Sensor & Listen
-  const enableSensors = async () => {
+  const enableCompassSensors = useCallback(async () => {
     try {
       const DeviceOrientationEventAny = DeviceOrientationEvent as unknown as {
         requestPermission?: () => Promise<'granted' | 'denied'>;
       };
-
-      if (typeof DeviceOrientationEventAny.requestPermission === 'function') {
-        const response = await DeviceOrientationEventAny.requestPermission();
-        if (response === 'granted') {
+      if (typeof DeviceOrientationEventAny?.requestPermission === 'function') {
+        const res = await DeviceOrientationEventAny.requestPermission();
+        if (res === 'granted') {
           window.addEventListener('deviceorientation', handleOrientation, true);
         }
       } else {
-        window.addEventListener('deviceorientationabsolute' as unknown as keyof WindowEventMap, handleOrientation as unknown as EventListener, true);
+        window.addEventListener(
+          'deviceorientationabsolute' as unknown as keyof WindowEventMap,
+          handleOrientation as unknown as EventListener,
+          true
+        );
         window.addEventListener('deviceorientation', handleOrientation, true);
       }
     } catch {
-      // silent fallback
+      // Orientation sensors optional
     }
-  };
+  }, [handleOrientation]);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.addEventListener('deviceorientationabsolute' as unknown as keyof WindowEventMap, handleOrientation as unknown as EventListener, true);
-    window.addEventListener('deviceorientation', handleOrientation, true);
-
     return () => {
-      window.removeEventListener('deviceorientationabsolute' as unknown as keyof WindowEventMap, handleOrientation as unknown as EventListener, true);
+      if (typeof window === 'undefined') return;
+      window.removeEventListener(
+        'deviceorientationabsolute' as unknown as keyof WindowEventMap,
+        handleOrientation as unknown as EventListener,
+        true
+      );
       window.removeEventListener('deviceorientation', handleOrientation, true);
     };
   }, [handleOrientation]);
 
-  // Open Google Maps directions
-  const openDirections = (dest: LocationPoint) => {
-    const originParam = userLocation
-      ? `&origin=${userLocation.lat},${userLocation.lng}`
-      : '';
-    const url = `https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lng}${originParam}`;
-    window.open(url, '_blank');
+  // Explicit user-initiated location request (NEVER called on page load!)
+  const requestUserLocation = useCallback(() => {
+    setShowPrePrompt(false);
+
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+      setPermissionStatus('denied');
+      setIsModalOpen(true);
+      return;
+    }
+
+    setPermissionStatus('requesting');
+    enableCompassSensors();
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUserLocation({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy,
+        });
+        setPermissionStatus('granted');
+        setIsModalOpen(true);
+        scheduleLabelHide(5000);
+
+        // Start continuous watch only after user explicitly granted access
+        if (watchIdRef.current !== null) {
+          navigator.geolocation.clearWatch(watchIdRef.current);
+        }
+        watchIdRef.current = navigator.geolocation.watchPosition(
+          (watchPos) => {
+            setUserLocation({
+              lat: watchPos.coords.latitude,
+              lng: watchPos.coords.longitude,
+              accuracy: watchPos.coords.accuracy,
+            });
+          },
+          () => {
+            // Keep last known position quietly
+          },
+          { enableHighAccuracy: true, maximumAge: 5000 }
+        );
+      },
+      () => {
+        setUserLocation(null);
+        setPermissionStatus('denied');
+        setIsModalOpen(true);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }, [enableCompassSensors, scheduleLabelHide]);
+
+  const handleCompassButtonClick = () => {
+    if (permissionStatus === 'idle') {
+      setShowPrePrompt(true);
+      return;
+    }
+    setIsModalOpen(true);
   };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    if (permissionStatus === 'granted' && nearestProject) {
+      scheduleLabelHide(5000);
+    }
+  };
+
+  const handleOpenProjectDetail = (proj: Project) => {
+    setIsModalOpen(false);
+    onSelectProject?.(proj);
+  };
+
+  const handleOpenFullMap = (neighborhood: string) => {
+    setIsModalOpen(false);
+    if (onOpenMapWithNeighborhood) {
+      onOpenMapWithNeighborhood(neighborhood);
+    } else if (setActiveTab) {
+      setActiveTab('map');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // Compute floating single-line label text
+  const labelText = useMemo(() => {
+    if (permissionStatus === 'granted' && nearestProject) {
+      if (isOutsideFatihFar) {
+        return `Fatih'te ${projects.length} projemiz var`;
+      }
+      return `Sana En Yakın Projemiz · ${nearestProject.formattedDistance}`;
+    }
+    return 'Sana En Yakın Projemiz';
+  }, [permissionStatus, nearestProject, isOutsideFatihFar, projects.length]);
+
+  const isLocationActive = permissionStatus === 'granted' && userLocation !== null;
 
   return (
     <>
-      {/* 1. FLOATING MINIMAL COMPASS PILL (Bottom Left with 3D Holographic Elevation) */}
-      <div className="fixed bottom-6 left-4 sm:left-6 z-40 select-none animate-float-slow">
-        {isMinimized ? (
-          <button
-            onClick={() => {
-              setIsMinimized(false);
-              enableSensors();
-            }}
-            aria-label="Pusulayı Aç"
-            className="group relative flex items-center justify-center w-13 h-13 rounded-full bg-slate-950/95 text-amber-400 shadow-[0_15px_35px_-5px_rgba(0,0,0,0.7),0_0_25px_rgba(245,158,11,0.45)] border-t border-amber-300/50 border-b border-amber-600/30 ring-1 ring-amber-500/30 backdrop-blur-xl hover:scale-105 transition-all active:scale-95 cursor-pointer"
-            title="Size En Yakın AB Yapı Projesi (Pusulayı Aç)"
-          >
-            <span className="absolute -inset-1 rounded-full bg-amber-500/25 animate-ping pointer-events-none opacity-60"></span>
-            <Compass className="w-6 h-6 text-amber-400 group-hover:rotate-45 transition-transform drop-shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
-            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-slate-950 rounded-full shadow-xs"></span>
-          </button>
-        ) : (
-          <div
-            className="flex items-center gap-2.5 bg-gradient-to-br from-slate-900/95 via-slate-950/95 to-slate-950/95 text-white p-2.5 pl-3 pr-4 rounded-3xl shadow-[0_20px_40px_-8px_rgba(0,0,0,0.8),0_0_30px_rgba(245,158,11,0.35)] border-t border-amber-300/40 border-b border-amber-600/20 ring-1 ring-amber-500/30 backdrop-blur-2xl transition-all duration-300 hover:border-amber-400/80 hover:shadow-[0_25px_45px_-8px_rgba(0,0,0,0.85),0_0_35px_rgba(245,158,11,0.5)] max-w-[calc(100vw-5.5rem)] sm:max-w-md cursor-pointer group transform hover:-translate-y-0.5"
-            onClick={() => {
-              setIsOpen(true);
-              enableSensors();
-            }}
-          >
-            {/* Automatic Rotating Compass Rose Needle */}
-            <div
-              className="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/25 via-slate-900 to-slate-950 border border-amber-400/60 shrink-0 shadow-[inset_0_2px_6px_rgba(255,255,255,0.2),0_4px_12px_rgba(0,0,0,0.5)] overflow-hidden group-hover:scale-105 transition-transform"
-              title="Pusulayı Aç"
+      {/* 1. FLOATING BOTTOM-LEFT COMPASS BUTTON + AUTO-HIDING SINGLE-LINE LABEL */}
+      <div className="fixed bottom-5 left-4 sm:left-6 z-40 flex items-center gap-2 pointer-events-none select-none">
+        <button
+          onClick={handleCompassButtonClick}
+          aria-label="Sana En Yakın Projemiz - Konum Pusulası"
+          title={labelText}
+          className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111315] text-amber-400 shadow-[0_12px_28px_rgba(0,0,0,0.45)] border border-stone-700 hover:border-amber-500/80 transition-all duration-150 active:scale-95 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        >
+          <Compass
+            className={`w-6 h-6 text-amber-400 transition-transform duration-300 group-hover:rotate-45 ${
+              permissionStatus === 'requesting' ? 'animate-spin' : ''
+            }`}
+            aria-hidden="true"
+          />
+          {/* Location Status Indicator Dot: Green when active, Gray when inactive/denied */}
+          <span
+            aria-label={isLocationActive ? 'Konum aktif' : 'Konum kapalı'}
+            className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[#111315] transition-colors duration-200 ${
+              isLocationActive ? 'bg-emerald-500' : 'bg-stone-400'
+            }`}
+          />
+        </button>
+
+        {/* Single-line label that smoothly fades away after 5 seconds; never overlaps right-side WhatsApp button */}
+        <AnimatePresence>
+          {showLabel && !isModalOpen && !showPrePrompt && (
+            <motion.button
+              type="button"
+              onClick={handleCompassButtonClick}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -10 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="pointer-events-auto bg-[#111315]/95 hover:bg-stone-900 text-stone-100 border border-stone-700/90 px-3.5 min-h-[40px] rounded-full shadow-xl text-xs font-semibold whitespace-nowrap truncate max-w-[calc(100vw-10.75rem)] sm:max-w-[290px] cursor-pointer text-left"
             >
-              {/* Dial tick marks */}
-              <div className="absolute inset-0.5 rounded-2xl border border-dashed border-amber-400/40"></div>
-
-              {/* LIVE NEEDLE */}
-              <div
-                className="w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
-                style={{ transform: `rotate(${needleRotation}deg)` }}
-              >
-                <div className="flex flex-col items-center justify-center">
-                  {/* Pointing Head */}
-                  <div className="w-0 h-0 border-l-[5.5px] border-l-transparent border-r-[5.5px] border-r-transparent border-b-[15px] border-b-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,1)]"></div>
-                  {/* Pivot Pin */}
-                  <div className="w-2.5 h-2.5 rounded-full bg-white -my-0.5 border border-slate-950 z-10 shadow-[0_0_6px_rgba(255,255,255,0.8)]"></div>
-                  {/* Tail */}
-                  <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[10px] border-t-slate-500 opacity-75"></div>
-                </div>
-              </div>
-
-              {/* Pulsing ring if aligned */}
-              {isAligned && (
-                <span className="absolute inset-0 rounded-2xl bg-emerald-400/30 animate-ping"></span>
-              )}
-            </div>
-
-            {/* Target Details Text & Call to Action */}
-            <div className="overflow-hidden text-left flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black tracking-wider text-amber-400 uppercase flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  Size En Yakın AB Yapı Projesi
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 truncate">
-                <span className="text-xs font-bold text-slate-100 truncate">
-                  {currentTarget?.name}
-                </span>
-                <span className="text-[11px] font-black text-amber-400 font-mono shrink-0 drop-shadow-xs">
-                  · {currentTarget?.formattedDistance}
-                </span>
-              </div>
-              <p className="text-[10px] text-slate-400 group-hover:text-amber-300 transition-colors flex items-center gap-1">
-                <span>Pusulayı açmak ve yön bulmak için tıklayın</span>
-                <ChevronRight className="w-3 h-3 text-amber-400 shrink-0" />
-              </p>
-            </div>
-
-            {/* Minimize Control */}
-            <div className="flex items-center shrink-0 border-l border-slate-800/80 pl-1.5 ml-0.5">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsMinimized(true);
-                }}
-                className="p-1 text-slate-400 hover:text-slate-200 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
-                title="Küçült"
-                aria-label="Küçült"
-              >
-                <Minimize2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        )}
+              {labelText}
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* 2. ELEGANT SADELEŞTİRİLMİŞ RADAR & COMPASS MODAL */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fadeIn select-none">
-          <div className="relative w-full max-w-md bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 border border-amber-500/30 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner">
-                  <Compass className="w-5 h-5 animate-spin-slow" />
+      {/* 2. PRE-PERMISSION INFO BOX (Shown BEFORE browser geolocation prompt) */}
+      <AnimatePresence>
+        {showPrePrompt && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/75 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="compass-preprompt-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2 }}
+              className="w-full max-w-sm bg-[#111315] border border-stone-700/90 text-stone-100 rounded-2xl shadow-2xl p-6 space-y-5"
+            >
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+                  <Compass className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-100 text-base sm:text-lg tracking-tight flex items-center gap-2">
-                    AB Yapı Canlı Pusula
+                <div className="space-y-1">
+                  <h3 id="compass-preprompt-title" className="text-base font-bold font-outfit text-white">
+                    Sana En Yakın Projemiz
                   </h3>
-                  <p className="text-xs text-slate-400 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Otomatik En Yakın Proje Tespiti
+                  <p className="text-sm text-stone-300 leading-relaxed">
+                    Sana en yakın projemizi göstermek için konumuna ihtiyacımız var.
                   </p>
                 </div>
               </div>
 
-              <button
-                onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Kapat"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <button
+                  onClick={requestUserLocation}
+                  className="flex-1 min-h-[48px] px-4 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
+                >
+                  Devam
+                </button>
+                <button
+                  onClick={() => setShowPrePrompt(false)}
+                  className="flex-1 min-h-[48px] px-4 py-2.5 bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold text-sm rounded-xl border border-stone-700 transition-colors cursor-pointer"
+                >
+                  Vazgeç
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            {/* Scrollable Body */}
-            <div className="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 custom-scrollbar">
-
-              {/* A. AUTOMATIC 360° PUSULA KADRANI */}
-              <div className="relative flex flex-col items-center justify-center py-2">
-                <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full border-2 border-amber-500/30 bg-radial from-slate-900 via-slate-950 to-slate-950 flex items-center justify-center shadow-2xl">
-                  
-                  {/* Concentric Ticks */}
-                  <div className="absolute inset-1.5 rounded-full border border-amber-400/20 border-dashed"></div>
-                  <div className="absolute inset-6 rounded-full border border-slate-800"></div>
-
-                  {/* Cardinal Directions */}
-                  <div className="absolute top-2 font-black text-amber-400 text-xs tracking-widest">K (N)</div>
-                  <div className="absolute bottom-2 font-black text-slate-500 text-xs tracking-widest">G (S)</div>
-                  <div className="absolute right-3 font-black text-slate-500 text-xs tracking-widest">D (E)</div>
-                  <div className="absolute left-3 font-black text-slate-500 text-xs tracking-widest">B (W)</div>
-
-                  {/* LIVE ROTATING NEEDLE */}
-                  <div
-                    className="absolute inset-0 flex items-center justify-center transition-transform duration-200 ease-out pointer-events-none"
-                    style={{ transform: `rotate(${needleRotation}deg)` }}
-                  >
-                    <div className="relative flex flex-col items-center justify-center h-44 sm:h-48">
-                      {/* Top Needle Target Arrow */}
-                      <div className="relative flex flex-col items-center">
-                        <div className="w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-slate-950 shadow-[0_0_12px_rgba(251,191,36,1)] flex items-center justify-center -mb-1 z-20 animate-bounce">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        </div>
-                        <div className="w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-b-[38px] border-b-amber-400 drop-shadow-[0_0_10px_rgba(251,191,36,0.9)]"></div>
-                      </div>
-
-                      {/* Pivot Center Pin */}
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-amber-200 border-2 border-slate-900 shadow-xl z-20 flex items-center justify-center -my-3">
-                        <div className="w-2.5 h-2.5 rounded-full bg-slate-950"></div>
-                      </div>
-
-                      {/* Tail */}
-                      <div className="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-t-[26px] border-t-slate-600 opacity-60"></div>
-                    </div>
+      {/* 3. MAIN COMPASS MODAL (Granted View OR Denied Fallback with List + Map + Mahalle Seç) */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-stone-950/80 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Sana En Yakın AB Yapı Projeleri"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              className="relative w-full max-w-lg bg-[#111315] border border-stone-700/90 text-stone-100 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            >
+              {/* Modal Header */}
+              <div className="p-4 sm:p-5 border-b border-stone-800 flex items-center justify-between gap-3 bg-stone-900/60">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 shrink-0">
+                    <Compass className="w-5 h-5" aria-hidden="true" />
                   </div>
-
-                  {/* Aligned glow */}
-                  {isAligned && (
-                    <div className="absolute inset-0 rounded-full border-2 border-emerald-400/60 animate-ping pointer-events-none"></div>
-                  )}
-                </div>
-
-                {/* Distance & Heading Info */}
-                <div className="mt-3 flex items-center justify-center gap-3 text-center">
-                  <div className="bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block">Kuş Uçuşu Mesafe</span>
-                    <span className="text-sm font-mono font-bold text-amber-400">
-                      {currentTarget?.formattedDistance}
-                    </span>
-                  </div>
-
-                  <div className="bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block">Yön Açısı</span>
-                    <span className="text-sm font-mono font-bold text-slate-200">
-                      {Math.round(currentTarget?.bearing || 0)}° ({currentTarget?.cardinal})
-                    </span>
+                  <div className="min-w-0">
+                    <h3 className="font-bold font-outfit text-white text-base leading-tight truncate">
+                      Sana En Yakın Projemiz
+                    </h3>
+                    <p className="text-xs text-stone-400 flex items-center gap-1.5 mt-0.5">
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 ${
+                          isLocationActive ? 'bg-emerald-500' : 'bg-stone-400'
+                        }`}
+                      />
+                      <span className="truncate">
+                        {isLocationActive
+                          ? isOutsideFatihFar
+                            ? `Fatih'te ${projects.length} projemiz var`
+                            : 'Canlı konum aktif'
+                          : 'Konum izni kapalı · Manuel inceleme'}
+                      </span>
+                    </p>
                   </div>
                 </div>
+
+                <button
+                  onClick={handleCloseModal}
+                  className="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  aria-label="Kapat"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
 
-              {/* B. CURRENT ACTIVE TARGET CARD */}
-              {currentTarget && (
-                <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                          {currentTarget.type === 'office' ? 'AB YAPI OFİSİ' : 'TAMAMLANAN PROJE'}
+              {/* Scrollable Body */}
+              <div className="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                {isLocationActive && nearestProject ? (
+                  <>
+                    {/* Top Highlight Banner: Exact User-Requested Message */}
+                    <div className="bg-stone-900 border border-amber-500/40 rounded-2xl p-4 space-y-2">
+                      {isOutsideFatihFar ? (
+                        <>
+                          <p className="text-base font-bold font-outfit text-white">
+                            Fatih&apos;te {projects.length} projemiz var
+                          </p>
+                          <p className="text-xs text-stone-300 leading-relaxed">
+                            Şu an Fatih bölgesinin dışındasınız. Tamamlanan tüm yapılarımızı harita üzerinde veya mahalle seçerek inceleyebilirsiniz.
+                          </p>
+                          <div className="pt-1 flex flex-wrap gap-2">
+                            <button
+                              onClick={() => handleOpenFullMap('Tümü')}
+                              className="min-h-[42px] px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                            >
+                              <MapIcon className="w-4 h-4" aria-hidden="true" />
+                              <span>Fatih Haritasında Gör</span>
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-sm sm:text-base font-bold font-outfit text-white">
+                            Sana en yakın proje:{' '}
+                            <span className="text-amber-400">
+                              {nearestProject.name}, {nearestProject.formattedDistance}
+                            </span>
+                          </p>
+                          <p className="text-xs text-stone-400">
+                            {nearestProject.address}
+                          </p>
+                        </>
+                      )}
+                    </div>
+
+                    {/* Interactive Compass Dial & Selected Target Card (When within 10km) */}
+                    {!isOutsideFatihFar && currentTarget && (
+                      <>
+                        <div className="flex flex-col items-center py-1">
+                          <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-2 border-amber-500/35 bg-stone-950 flex items-center justify-center shadow-xl">
+                            <div className="absolute inset-2 rounded-full border border-dashed border-amber-500/20" />
+                            <span className="absolute top-2 text-[10px] font-bold text-amber-400">K</span>
+                            <span className="absolute bottom-2 text-[10px] font-bold text-stone-500">G</span>
+                            <span className="absolute right-2.5 text-[10px] font-bold text-stone-500">D</span>
+                            <span className="absolute left-2.5 text-[10px] font-bold text-stone-500">B</span>
+
+                            <div
+                              className="absolute inset-0 flex items-center justify-center transition-transform duration-200 ease-out pointer-events-none"
+                              style={{ transform: `rotate(${needleRotation}deg)` }}
+                            >
+                              <div className="flex flex-col items-center justify-center">
+                                <div className="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[34px] border-b-amber-500" />
+                                <div className="w-5 h-5 rounded-full bg-amber-400 border-2 border-stone-950 -my-2 z-10" />
+                                <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[24px] border-t-stone-600" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-3 flex items-center gap-2.5 text-center">
+                            <div className="bg-stone-900 px-3 py-1.5 rounded-xl border border-stone-800">
+                              <span className="text-[10px] text-stone-400 block">Mesafe</span>
+                              <span className="text-xs font-mono font-bold text-amber-400">
+                                {currentTarget.formattedDistance}
+                              </span>
+                            </div>
+                            <div className="bg-stone-900 px-3 py-1.5 rounded-xl border border-stone-800">
+                              <span className="text-[10px] text-stone-400 block">Yön</span>
+                              <span className="text-xs font-mono font-bold text-stone-200">
+                                {Math.round(currentTarget.bearing)}° ({currentTarget.cardinal})
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 space-y-3">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="space-y-1 min-w-0">
+                              <span className="text-[11px] font-semibold text-amber-400">
+                                {currentTarget.neighborhood || currentTarget.district}
+                              </span>
+                              <h4 className="text-base font-bold text-white leading-tight">
+                                {currentTarget.name}
+                              </h4>
+                              <p className="text-xs text-stone-400 flex items-start gap-1">
+                                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+                                <span>{currentTarget.address}</span>
+                              </p>
+                            </div>
+                            <span className="text-sm font-mono font-bold text-amber-400 bg-stone-950 px-2.5 py-1.5 rounded-xl border border-stone-800 shrink-0">
+                              {currentTarget.formattedDistance}
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div className="flex items-center gap-2 bg-stone-950 p-2 rounded-xl text-stone-300">
+                              <Footprints className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                              <span>{currentTarget.times.walking}</span>
+                            </div>
+                            <div className="flex items-center gap-2 bg-stone-950 p-2 rounded-xl text-stone-300">
+                              <Car className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+                              <span>{currentTarget.times.driving}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            {currentTarget.projectRef && (
+                              <button
+                                onClick={() => handleOpenProjectDetail(currentTarget.projectRef!)}
+                                className="flex-1 min-h-[44px] px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <span>Detay</span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                            <a
+                              href={`https://www.google.com/maps/dir/?api=1&destination=${currentTarget.lat},${currentTarget.lng}&origin=${userLocation.lat},${userLocation.lng}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex-1 min-h-[44px] px-4 py-2 bg-stone-800 hover:bg-stone-700 text-stone-100 font-semibold text-xs rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors"
+                            >
+                              <Navigation className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+                              <span>Yol Tarifi</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {/* Nearby / Fatih Projects Quick List */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs text-stone-400 font-medium">
+                        <span>
+                          {isOutsideFatihFar ? 'Fatih Projelerimiz:' : 'Yakınınızdaki Diğer Yapılar:'}
                         </span>
-                        <span className="text-xs text-slate-400 font-medium">
-                          {currentTarget.district}
-                        </span>
+                        <button
+                          onClick={() => handleOpenFullMap('Tümü')}
+                          className="text-amber-400 hover:text-amber-300 font-semibold cursor-pointer"
+                        >
+                          Haritada Gör
+                        </button>
                       </div>
-                      <h4 className="text-base font-bold text-white leading-tight">
-                        {currentTarget.name}
-                      </h4>
-                      <p className="text-xs text-slate-400 flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                        {currentTarget.address}
+
+                      <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                        {computedTargets
+                          .filter((item) => item.type === 'project')
+                          .slice(0, 8)
+                          .map((item) => (
+                            <button
+                              key={item.id}
+                              onClick={() => {
+                                if (isOutsideFatihFar && item.projectRef) {
+                                  handleOpenProjectDetail(item.projectRef);
+                                } else {
+                                  setSelectedTargetId(item.id);
+                                }
+                              }}
+                              className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                                !isOutsideFatihFar && currentTarget?.id === item.id
+                                  ? 'bg-amber-500/15 border-amber-500/50 text-white'
+                                  : 'bg-stone-900/70 border-stone-800 text-stone-300 hover:border-stone-700'
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold truncate">{item.name}</div>
+                                <div className="text-[11px] text-stone-400 truncate">
+                                  {item.neighborhood || item.district}
+                                </div>
+                              </div>
+                              <div className="text-right shrink-0">
+                                {!isOutsideFatihFar ? (
+                                  <span className="text-xs font-mono font-bold text-amber-400">
+                                    {item.formattedDistance}
+                                  </span>
+                                ) : (
+                                  <span className="text-[11px] font-semibold text-amber-400">
+                                    Detay
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  /* DENIED / NO-LOCATION GRACEFUL FALLBACK: Mahalle Seç + Liste + Harita */
+                  <div className="space-y-4">
+                    <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4 space-y-3">
+                      <p className="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                        Konum izni olmadan da Fatih&apos;teki tüm <strong>{projects.length} projemizi</strong> mahalle seçerek liste veya harita üzerinde inceleyebilirsiniz.
                       </p>
-                    </div>
 
-                    <div className="text-right shrink-0 bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 shadow-inner">
-                      <div className="text-lg font-black text-amber-400 font-mono">
-                        {currentTarget.formattedDistance}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Travel Times */}
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-xs">
-                    <div className="flex items-center gap-2 bg-slate-950/50 p-2 rounded-xl text-slate-300">
-                      <Footprints className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <div>
-                        <span className="text-[10px] text-slate-500 block">Yaya</span>
-                        <span className="font-semibold text-slate-200">{currentTarget.times.walking}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 bg-slate-950/50 p-2 rounded-xl text-slate-300">
-                      <Car className="w-4 h-4 text-blue-400 shrink-0" />
-                      <div>
-                        <span className="text-[10px] text-slate-500 block">Araçla</span>
-                        <span className="font-semibold text-slate-200">{currentTarget.times.driving}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <button
-                    onClick={() => openDirections(currentTarget)}
-                    className="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
-                  >
-                    <Navigation className="w-4 h-4" />
-                    Google Haritalar'da Yol Tarifi Al
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-
-              {/* C. EN YAKIN DİĞER PROJELER LİSTESİ */}
-              <div className="space-y-2 pt-2">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-medium">
-                  <span>Size En Yakın Diğer AB Yapı Noktaları:</span>
-                  <button
-                    onClick={() => setSelectedTargetId('auto')}
-                    className={`text-[11px] hover:text-amber-400 transition-colors ${
-                      selectedTargetId === 'auto' ? 'text-amber-400 font-bold' : 'text-slate-500'
-                    }`}
-                  >
-                    Otomatik En Yakın
-                  </button>
-                </div>
-
-                <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                  {computedTargets.slice(0, 6).map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => setSelectedTargetId(item.id)}
-                      className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
-                        currentTarget?.id === item.id
-                          ? 'bg-amber-500/15 border-amber-500/50 text-white'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-850 hover:border-slate-700'
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold truncate">{item.name}</span>
-                          {item.type === 'office' && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300">Ofis</span>
-                          )}
+                      {/* Mahalle Seç Control */}
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <div className="flex-1">
+                          <label htmlFor="compass-neighborhood-select" className="sr-only">
+                            Mahalle seç
+                          </label>
+                          <select
+                            id="compass-neighborhood-select"
+                            value={selectedNeighborhood}
+                            onChange={(e) => setSelectedNeighborhood(e.target.value)}
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 text-xs font-semibold focus:outline-2 focus:outline-amber-500 cursor-pointer"
+                          >
+                            {neighborhoods.map((n) => (
+                              <option key={n} value={n}>
+                                {n === 'Tümü' ? 'Mahalle seç (Tümü)' : n}
+                              </option>
+                            ))}
+                          </select>
                         </div>
-                        <p className="text-[11px] text-slate-400 truncate">{item.neighborhood || item.district}</p>
+
+                        <button
+                          onClick={requestUserLocation}
+                          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 border border-stone-700 transition-colors cursor-pointer shrink-0"
+                        >
+                          <RefreshCw className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+                          <span>Konumu Tekrar Dene</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Liste / Harita Switcher */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1 bg-stone-900 p-1 rounded-xl border border-stone-800">
+                        <button
+                          onClick={() => setFallbackTab('list')}
+                          className={`px-3.5 min-h-[38px] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                            fallbackTab === 'list'
+                              ? 'bg-amber-600 text-white'
+                              : 'text-stone-400 hover:text-white'
+                          }`}
+                        >
+                          <List className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Liste ({filteredProjects.length})</span>
+                        </button>
+                        <button
+                          onClick={() => setFallbackTab('map')}
+                          className={`px-3.5 min-h-[38px] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                            fallbackTab === 'map'
+                              ? 'bg-amber-600 text-white'
+                              : 'text-stone-400 hover:text-white'
+                          }`}
+                        >
+                          <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Harita</span>
+                        </button>
                       </div>
 
-                      <div className="text-right shrink-0 ml-2">
-                        <span className="text-xs font-mono font-bold text-amber-400">{item.formattedDistance}</span>
-                        <span className="text-[10px] text-slate-500 block">{item.cardinal}</span>
+                      <button
+                        onClick={() => handleOpenFullMap(selectedNeighborhood)}
+                        className="text-xs font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                      >
+                        Tam Haritaya Git
+                      </button>
+                    </div>
+
+                    {fallbackTab === 'list' ? (
+                      <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                        {filteredProjects.map((proj) => (
+                          <div
+                            key={proj.id}
+                            className="p-3 rounded-xl bg-stone-900/90 border border-stone-800 flex items-center gap-3 hover:border-stone-700 transition-colors"
+                          >
+                            <img
+                              src={proj.featuredImage}
+                              alt={proj.title}
+                              loading="lazy"
+                              className="w-14 h-14 rounded-lg object-cover shrink-0 border border-stone-700 bg-stone-800"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[11px] font-semibold text-amber-400 block truncate">
+                                {proj.neighborhood}
+                              </span>
+                              <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+                                {proj.title}
+                              </h4>
+                              <p className="text-[11px] text-stone-400 truncate">
+                                {proj.deliveryDate
+                                  ? proj.deliveryDate.slice(0, 4)
+                                  : proj.status === 'completed'
+                                  ? 'Teslim Edildi'
+                                  : 'Devam Ediyor'}
+                                {proj.totalUnits ? ` · ${proj.totalUnits} Daire` : ''}
+                              </p>
+                            </div>
+                            <button
+                              onClick={() => handleOpenProjectDetail(proj)}
+                              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+                            >
+                              Detay
+                            </button>
+                          </div>
+                        ))}
                       </div>
-                    </button>
-                  ))}
-                </div>
+                    ) : (
+                      <IstanbulMap
+                        projects={projects}
+                        selectedNeighborhood={selectedNeighborhood}
+                        onSelectProject={handleOpenProjectDetail}
+                        compact
+                      />
+                    )}
+                  </div>
+                )}
               </div>
 
-            </div>
-
-            {/* Footer */}
-            <div className="p-3 bg-slate-950 border-t border-slate-900 text-center text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
-              <span>Telefonunuzu çevirdikçe ibre hedef yapıyı gerçek zamanlı gösterir.</span>
-            </div>
-
-          </div>
-        </div>
-      )}
+              {/* Footer */}
+              <div className="p-3 bg-stone-950 border-t border-stone-800 text-center text-[11px] text-stone-400 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-500 shrink-0" aria-hidden="true" />
+                <span>Konum bilginiz yalnızca cihazınızda hesaplanır, sunucuya kaydedilmez.</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
