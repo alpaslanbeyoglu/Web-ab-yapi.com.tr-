@@ -15,6 +15,7 @@ const translations: Record<Language, Record<string, string>> = {
   tr: {
     // Nav Links
     'nav.home': 'Anasayfa',
+    'nav.techniques': 'İnşaat Teknikleri',
     'nav.guide': 'Kentsel Dönüşüm',
     'nav.stats': 'İstatistikler',
     'nav.projects': 'Projelerimiz',
@@ -71,6 +72,7 @@ const translations: Record<Language, Record<string, string>> = {
   en: {
     // Nav Links
     'nav.home': 'Home',
+    'nav.techniques': 'Construction Guide',
     'nav.guide': 'Urban Transformation',
     'nav.stats': 'Statistics',
     'nav.projects': 'Our Projects',
@@ -127,6 +129,7 @@ const translations: Record<Language, Record<string, string>> = {
   ar: {
     // Nav Links
     'nav.home': 'الصفحة الرئيسية',
+    'nav.techniques': 'تقنيات البناء',
     'nav.guide': 'التحول الحضري',
     'nav.stats': 'الإحصائيات',
     'nav.projects': 'مشاريعنا',

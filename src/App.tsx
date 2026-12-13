@@ -34,20 +34,66 @@ import { Statistics } from './pages/Statistics';
 import { Projects } from './pages/Projects';
 import { MapView } from './pages/MapView';
 import { KentselDonusumGuide } from './pages/KentselDonusumGuide';
+import { ConstructionTechniques } from './pages/ConstructionTechniques';
 import { AboutUs } from './pages/AboutUs';
 import { Contact } from './pages/Contact';
 import { AdminPage } from './pages/AdminPage';
 import { trackPageView, trackInquirySubmit } from './utils/analytics';
 
-const TAB_METADATA: Record<string, { path: string; title: string }> = {
-  home: { path: '/', title: 'AB Yapı - Fatih Kentsel Dönüşüm ve Güvenli Yapı Çözümleri' },
-  guide: { path: '/kentsel-donusum-rehberi', title: 'AB Yapı | Kentsel Dönüşüm Rehberi & 6306 Kanun' },
-  stats: { path: '/istatistikler', title: 'AB Yapı | İstanbul İnşaat & Dönüşüm İstatistikleri' },
-  projects: { path: '/projelerimiz', title: 'AB Yapı | Projelerimiz' },
-  map: { path: '/proje-haritasi', title: 'AB Yapı | İnteraktif Proje Haritası' },
-  about: { path: '/hakkimizda', title: 'AB Yapı | Hakkımızda & Vizyonumuz' },
-  contact: { path: '/iletisim', title: 'AB Yapı | İletişim & Teklif Talebi' },
-  admin: { path: '/admin', title: 'AB Yapı | Yönetici Paneli & İçerik Yönetimi' },
+const TAB_METADATA: Record<string, { path: string; title: string; description: string }> = {
+  home: {
+    path: '/',
+    title: 'AB Yapı - Fatih Kentsel Dönüşüm ve Güvenli Yapı Çözümleri',
+    description:
+      'Fatih Kentsel Dönüşüm, 6306 Sayılı Kanun, Kat Karşılığı İnşaat ve Anahtar Teslim Müteahhitlik için AB Yapı güvencesiyle güvenli yapı çözümleri.',
+  },
+  techniques: {
+    path: '/insaat-teknikleri',
+    title: 'İnşaat Teknikleri: Kaba & İnce İnşaat, İksa, Temel & Sözlük | AB Yapı',
+    description:
+      'İksa, fore kazık, kuyu temel, radye temel, kalıp söküm, gazbeton-tuğla, kara sıva-şap ve A-Z mühendislik terimleri sözlüğü ile kapsamlı inşaat rehberi.',
+  },
+  guide: {
+    path: '/kentsel-donusum-rehberi',
+    title: 'AB Yapı | Kentsel Dönüşüm Rehberi & 6306 Kanun',
+    description:
+      '6306 Sayılı Kentsel Dönüşüm Kanunu, %50+1 salt çoğunluk, Yarısı Bizden kampanyası, riskli yapı tespiti ve ruhsat süreçleri rehberi.',
+  },
+  stats: {
+    path: '/istatistikler',
+    title: 'AB Yapı | İstanbul İnşaat & Dönüşüm İstatistikleri',
+    description:
+      'İstanbul ve Fatih kentsel dönüşüm verileri, yapı güvenliği istatistikleri ve güncel dönüşüm göstergeleri.',
+  },
+  projects: {
+    path: '/projelerimiz',
+    title: 'AB Yapı | Projelerimiz',
+    description:
+      'AB Yapı tarafından Fatih ve İstanbul genelinde tamamlanan ve devam eden depreme dayanıklı konut ve iş yeri projeleri.',
+  },
+  map: {
+    path: '/proje-haritasi',
+    title: 'AB Yapı | İnteraktif Proje Haritası',
+    description:
+      'Fatih mahallelerindeki tamamlanan AB Yapı projelerini harita üzerinde konum ve mesafeye göre inceleyin.',
+  },
+  about: {
+    path: '/hakkimizda',
+    title: 'AB Yapı | Hakkımızda & Vizyonumuz',
+    description:
+      '1960’tan gelen tecrübeyle Alpaslan Beyoğlu Yapı Ltd. Şti. kurumsal kimliği, teknik standartları ve kalite taahhüdü.',
+  },
+  contact: {
+    path: '/iletisim',
+    title: 'AB Yapı | İletişim & Teklif Talebi',
+    description:
+      'Ücretsiz bina ön inceleme, kat karşılığı teklif ve teknik zemin değerlendirmesi için AB Yapı Kocamustafapaşa ofisiyle iletişime geçin.',
+  },
+  admin: {
+    path: '/admin',
+    title: 'AB Yapı | Yönetici Paneli & İçerik Yönetimi',
+    description: 'AB Yapı içerik ve proje yönetim paneli.',
+  },
 };
 
 export default function App() {
@@ -55,6 +101,7 @@ export default function App() {
     try {
       const pathToTabMap: Record<string, string> = {
         '/': 'home',
+        '/insaat-teknikleri': 'techniques',
         '/projelerimiz': 'projects',
         '/kentsel-donusum-rehberi': 'guide',
         '/istatistikler': 'stats',
@@ -62,6 +109,7 @@ export default function App() {
         '/hakkimizda': 'about',
         '/iletisim': 'contact',
         '/admin': 'admin',
+        'insaat-teknikleri': 'techniques',
         'projelerimiz': 'projects',
         'kentsel-donusum-rehberi': 'guide',
         'istatistikler': 'stats',
@@ -70,6 +118,7 @@ export default function App() {
         'iletisim': 'contact',
         'admin': 'admin',
         'home': 'home',
+        'techniques': 'techniques',
         'stats': 'stats',
         'projects': 'projects',
         'map': 'map',
@@ -132,16 +181,34 @@ export default function App() {
     saveInquiries(inquiries);
   }, [inquiries]);
 
-  // Google Analytics 4 page view tracking & URL history sync
+  // Google Analytics 4 page view tracking, URL history & dynamic SEO metadata sync
   useEffect(() => {
     const meta = TAB_METADATA[activeTab] || {
       path: `/${activeTab}`,
       title: `AB Yapı - ${activeTab}`,
+      description:
+        'AB Yapı Fatih Kentsel Dönüşüm, iksa, fore kazık, kuyu temel ve radye temel mühendislik çözümleri.',
     };
     trackPageView(meta.path, meta.title);
     try {
       window.history.pushState(null, meta.title, meta.path);
       document.title = meta.title;
+
+      const canonicalUrl = `https://ab-yapi.com.tr${meta.path === '/' ? '/' : meta.path}`;
+      const setMetaContent = (selector: string, content: string) => {
+        const el = document.querySelector<HTMLMetaElement>(selector);
+        if (el) el.setAttribute('content', content);
+      };
+
+      setMetaContent('meta[name="description"]', meta.description);
+      setMetaContent('meta[property="og:title"]', meta.title);
+      setMetaContent('meta[property="og:description"]', meta.description);
+      setMetaContent('meta[property="og:url"]', canonicalUrl);
+      setMetaContent('meta[name="twitter:title"]', meta.title);
+      setMetaContent('meta[name="twitter:description"]', meta.description);
+
+      const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.setAttribute('href', canonicalUrl);
     } catch {
       // ignore
     }
@@ -209,6 +276,7 @@ export default function App() {
             selectedProject={selectedProject}
             setSelectedProject={setSelectedProject}
             whatsappNumber={companyInfo.whatsapp}
+            setActiveTab={setActiveTab}
           />
         ) : activeTab === 'map' ? (
           <MapView
@@ -216,6 +284,11 @@ export default function App() {
             setSelectedProject={setSelectedProject}
             setActiveTab={setActiveTab}
             initialNeighborhood={mapNeighborhood}
+          />
+        ) : activeTab === 'techniques' ? (
+          <ConstructionTechniques
+            companyInfo={companyInfo}
+            setActiveTab={setActiveTab}
           />
         ) : activeTab === 'guide' ? (
           <KentselDonusumGuide

@@ -256,16 +256,35 @@ export const Home: React.FC<HomeProps> = ({
               </h2>
             </div>
 
-            <button
-              onClick={() => {
-                setActiveTab('about');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="text-xs font-semibold text-stone-800 hover:text-teal-800 inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap press-feedback"
-            >
-              <span>{language === 'tr' ? 'Kurumsal Tarihçe ve Standartlar' : language === 'ar' ? 'التاريخ المؤسسي والمعايير' : 'Corporate Heritage & Standards'}</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <button
+                onClick={() => {
+                  setActiveTab('techniques');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="text-xs font-semibold text-amber-700 hover:text-amber-600 inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap press-feedback"
+              >
+                <span>
+                  {language === 'tr'
+                    ? 'İksa, Fore Kazık & Kuyu Temel Rehberi'
+                    : language === 'ar'
+                    ? 'دليل التدعيم والأساسات'
+                    : 'Shoring, Piles & Foundation Guide'}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveTab('about');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="text-xs font-semibold text-stone-800 hover:text-teal-800 inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap press-feedback"
+              >
+                <span>{language === 'tr' ? 'Kurumsal Tarihçe ve Standartlar' : language === 'ar' ? 'التاريخ المؤسسي والمعايير' : 'Corporate Heritage & Standards'}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </Reveal>
 

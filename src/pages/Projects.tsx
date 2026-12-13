@@ -8,6 +8,9 @@ import {
   Search,
   Copy,
   Check,
+  Layers,
+  ArrowRight,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface ProjectsProps {
@@ -173,13 +176,22 @@ export const Projects: React.FC<ProjectsProps> = ({
                     {project.title}
                   </h2>
 
-                  <div className="pt-1 text-xs text-stone-600 space-y-1">
+                  <div className="pt-1 text-xs text-stone-600 space-y-1.5">
                     <div className="flex items-start gap-2">
                       <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{project.address}</span>
                     </div>
                     <div className="text-[11px] text-stone-400 font-mono tabular-nums pl-5.5">
                       {project.lat.toFixed(5)}, {project.lng.toFixed(5)}
+                    </div>
+                    <div className="pt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-stone-500">
+                      <span className="font-medium text-teal-800">Radye Temel</span>
+                      <span aria-hidden="true">·</span>
+                      <span>C30/C35+ Beton</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Bohçalama Yalıtım</span>
+                      <span aria-hidden="true">·</span>
+                      <span>TBDY 2018</span>
                     </div>
                   </div>
                 </div>
@@ -230,6 +242,78 @@ export const Projects: React.FC<ProjectsProps> = ({
           ))}
         </div>
       )}
+
+      {/* Structural Engineering & Construction Standards Bridge */}
+      <Reveal duration={600} yOffset={24}>
+        <section
+          aria-labelledby="projects-engineering-bridge"
+          className="bg-[#111315] text-stone-100 rounded-2xl border border-stone-800 p-7 md:p-9 space-y-6"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-500">
+                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Projelerimizde Uygulanan Mühendislik Standartları</span>
+              </div>
+              <h2
+                id="projects-engineering-bridge"
+                className="text-xl md:text-2xl font-bold font-outfit text-white tracking-tight"
+              >
+                Bu Yapılarda Hangi Temel, Kaba ve İnce İnşaat Teknikleri Kullanıldı?
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                Bitişik nizam parsel koşullarına göre kuyu temel veya fore kazık iksa ile başlayan yapılarımız; çift kat bohçalama su yalıtımı, C30/C35+ hazır beton, kirişli plak döşeme ve akustik şap detaylarıyla inşa edilmektedir.
+              </p>
+            </div>
+
+            {setActiveTab && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('techniques');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
+              >
+                <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>İnşaat Teknikleri &amp; Sözlüğü İncele</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-stone-800 text-xs">
+            <div className="space-y-1">
+              <div className="font-mono text-amber-500 font-semibold">01 · ZEMİN &amp; İKSA</div>
+              <div className="font-semibold text-white">Kuyu Temel &amp; Fore Kazık</div>
+              <p className="text-stone-400 leading-relaxed">
+                Komşu binaları sarsmadan emniyete alan geoteknik onaylı iksa sistemleri.
+              </p>
+            </div>
+            <div className="space-y-1">
+              <div className="font-mono text-amber-500 font-semibold">02 · TAŞIYICI SİSTEM</div>
+              <div className="font-semibold text-white">Radye Temel &amp; C30/C35+</div>
+              <p className="text-stone-400 leading-relaxed">
+                B420C nervürlü demir, 135° sık etriye ve Yapı Denetim şahit numuneli beton.
+              </p>
+            </div>
+            <div className="space-y-1">
+              <div className="font-mono text-amber-500 font-semibold">03 · KABA &amp; DUVAR</div>
+              <div className="font-semibold text-white">Kirişli Plak &amp; Gazbeton</div>
+              <p className="text-stone-400 leading-relaxed">
+                TBDY 2018 rijit çerçeve döşeme, hafif duvar ve kürlenmiş betonarme karkas.
+              </p>
+            </div>
+            <div className="space-y-1">
+              <div className="font-mono text-amber-500 font-semibold">04 · İNCE &amp; YALITIM</div>
+              <div className="font-semibold text-white">Bohçalama, Şap &amp; İskan</div>
+              <p className="text-stone-400 leading-relaxed">
+                Çift kat temel membranı, banyo pah bandı, akustik şilteli şap ve iskan teslimi.
+              </p>
+            </div>
+          </div>
+        </section>
+      </Reveal>
     </div>
   );
 };

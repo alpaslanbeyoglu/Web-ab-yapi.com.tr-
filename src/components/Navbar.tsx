@@ -35,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { id: 'home', label: t('nav.home') },
+    { id: 'techniques', label: t('nav.techniques') },
     { id: 'guide', label: t('nav.guide') },
     { id: 'projects', label: t('nav.projects') },
     { id: 'map', label: t('nav.map') },
@@ -71,14 +72,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Clean Typographic Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Ana Navigasyon">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6" aria-label="Ana Navigasyon">
           {navLinks.map((link) => {
             const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => handleNavClick(link.id)}
-                className={`relative py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-500 rounded-sm press-feedback ${
+                className={`relative py-2 text-[13px] xl:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-500 rounded-sm press-feedback ${
                   isActive
                     ? 'text-white font-semibold'
                     : 'text-stone-400 hover:text-stone-100'

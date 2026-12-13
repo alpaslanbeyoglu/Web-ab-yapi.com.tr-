@@ -23,6 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       titleService: 'Mevzuat & Hizmet',
       titleContact: 'İletişim & Merkez',
       linkHome: 'Anasayfa',
+      linkTechniques: 'İnşaat Teknikleri & SSS',
       linkProjects: 'Projelerimiz',
       linkMap: 'Proje Haritası',
       linkStats: 'İstanbul İstatistikleri',
@@ -46,6 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       titleService: 'Legislation & Service',
       titleContact: 'Contact & Location',
       linkHome: 'Home',
+      linkTechniques: 'Construction Guide & FAQ',
       linkProjects: 'Our Projects',
       linkMap: 'Project Map',
       linkStats: 'Istanbul Statistics',
@@ -69,6 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       titleService: 'التشريعات والخدمات',
       titleContact: 'الاتصال والموقع',
       linkHome: 'الصفحة الرئيسية',
+      linkTechniques: 'تقنيات البناء والأسئلة الشائعة',
       linkProjects: 'مشاريعنا',
       linkMap: 'خريطة المشاريع',
       linkStats: 'إحصاءات إسطنبول',
@@ -205,6 +208,14 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
                     className="hover:text-stone-100 transition-colors cursor-pointer text-left"
                   >
                     {activeTrans.linkStats}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setActiveTab('techniques'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="hover:text-stone-100 transition-colors cursor-pointer text-left"
+                  >
+                    {activeTrans.linkTechniques}
                   </button>
                 </li>
                 <li>
