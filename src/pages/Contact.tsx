@@ -12,7 +12,7 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) => {
   const { language } = useLanguage();
-  
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -40,18 +40,18 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
     tr: {
       badge: 'Merkez Ofis ve İletişim',
       title: 'Bizimle İletişime Geçin',
-      desc: 'İstanbul\'daki binanızın kentsel dönüşüm süreçleri, mimari kat planı ve yerinde teknik inceleme talepleriniz için uzman ekibimiz hizmetinizdedir.',
+      desc: 'İstanbul’daki binanızın kentsel dönüşüm süreçleri, mimari kat planı ve yerinde teknik inceleme talepleriniz için uzman ekibimiz hizmetinizdedir.',
       infoTitle: 'Ofis Bilgilerimiz',
-      addressLabel: 'Ofis Adresi:',
-      phoneLabel: 'Telefon Hattı:',
-      whatsappLabel: 'Hızlı WhatsApp Danışma:',
-      emailLabel: 'E-Posta Adresi:',
-      hoursLabel: 'Mesai Saatleri:',
-      btnWhatsapp: 'Doğrudan WhatsApp Sohbeti Başlat',
+      addressLabel: 'Ofis Adresi',
+      phoneLabel: 'Telefon Hattı',
+      whatsappLabel: 'Hızlı WhatsApp Danışma',
+      emailLabel: 'E-Posta Adresi',
+      hoursLabel: 'Çalışma Saatleri',
+      btnWhatsapp: 'Doğrudan WhatsApp Görüşmesi Başlat',
       formTitle: 'Bina İnceleme ve Teklif Formu',
-      formDesc: 'Formu doldurun, harita & harita analiz uzmanlarımız binanızı yerinde incelesin.',
-      successTitle: 'Talebiniz Başarıyla Alındı!',
-      successDesc: 'Müşteri danışmanlarımız 24 saat içerisinde tarafınızla iletişime geçerek kentsel dönüşüm ön raporunuzu sunacaktır.',
+      formDesc: 'Formu doldurun, teknik ve mimari analiz uzmanlarımız binanızı yerinde incelesin.',
+      successTitle: 'Talebiniz Başarıyla Alındı',
+      successDesc: 'Müşteri danışmanlarımız 24 saat içerisinde tarafınızla iletişime geçerek kentsel dönüşüm ön değerlendirme raporunuzu sunacaktır.',
       newForm: 'Yeni Bir Form Doldur',
       labelName: 'Adınız Soyadınız *',
       labelPhone: 'Telefon Numarası *',
@@ -60,67 +60,67 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
       labelCount: 'Daire Sayısı',
       labelMessage: 'Mesajınız / Sorunuz',
       placeholderMessage: 'Binanızın durumu veya kentsel dönüşüm hakkında belirtmek istediğiniz detaylar...',
-      btnSubmit: 'Formu Gönder ve Ücretsiz İnceleme İsteyin',
-      mapLabel: 'AB Yapı Ofis Konumu',
+      btnSubmit: 'Formu Gönder ve Ücretsiz İnceleme Talep Et',
+      mapLabel: 'AB Yapı Merkez Ofis Konumu',
     },
     en: {
       badge: 'Head Office & Contact',
-      title: 'Get In Touch With Us',
-      desc: 'Our expert team is at your service for urban transformation processes, architectural floor plans, and on-site technical inspection requests for your building in Istanbul.',
+      title: 'Get in Touch With Us',
+      desc: 'Our engineering and architectural team is at your service for urban transformation processes, floor plan proposals, and on-site technical inspections in Istanbul.',
       infoTitle: 'Office Information',
-      addressLabel: 'Office Address:',
-      phoneLabel: 'Phone Hotline:',
-      whatsappLabel: 'Fast WhatsApp Support:',
-      emailLabel: 'Email Address:',
-      hoursLabel: 'Working Hours:',
-      btnWhatsapp: 'Start Direct WhatsApp Chat',
+      addressLabel: 'Office Address',
+      phoneLabel: 'Phone Hotline',
+      whatsappLabel: 'Direct WhatsApp Advisory',
+      emailLabel: 'Email Address',
+      hoursLabel: 'Working Hours',
+      btnWhatsapp: 'Start Direct WhatsApp Conversation',
       formTitle: 'Building Inspection & Proposal Form',
-      formDesc: 'Fill out the form, and our analysis experts will inspect your building on-site.',
-      successTitle: 'Your Request Has Been Received Successfully!',
-      successDesc: 'Our client advisors will contact you within 24 hours to present your urban transformation preliminary report.',
-      newForm: 'Fill Out Another Form',
-      labelName: 'Your Full Name *',
+      formDesc: 'Complete the form and our technical analysis experts will inspect your building on-site.',
+      successTitle: 'Your Request Has Been Received',
+      successDesc: 'Our client advisors will contact you within 24 hours to present your preliminary urban transformation assessment.',
+      newForm: 'Submit Another Request',
+      labelName: 'Full Name *',
       labelPhone: 'Phone Number *',
       labelEmail: 'Email Address',
       labelDistrict: 'District (European Side)',
       labelCount: 'Number of Apartments',
       labelMessage: 'Your Message / Question',
-      placeholderMessage: 'Details you want to specify about the condition of your building or urban transformation...',
-      btnSubmit: 'Submit Form and Request Free Inspection',
-      mapLabel: 'AB Yapi Office Location',
+      placeholderMessage: 'Details regarding your building condition or urban transformation goals...',
+      btnSubmit: 'Submit Form & Request Free Inspection',
+      mapLabel: 'AB Yapı Head Office Location',
     },
     ar: {
-      badge: 'المكتب الرئيسي والاتصال',
+      badge: 'المكتب الرئيسي والتواصل',
       title: 'تواصل معنا',
-      desc: 'فريق الخبراء لدينا في خدمتكم لعمليات التحول الحضري، المخططات المعمارية، وطلبات الفحص الفني الموقعي لمبناكم في إسطنبول.',
-      infoTitle: 'معلومات المكتب',
-      addressLabel: 'عنوان المكتب:',
-      phoneLabel: 'خط الهاتف:',
-      whatsappLabel: 'استشارة واتساب سريعة:',
-      emailLabel: 'البريد الإلكتروني:',
-      hoursLabel: 'ساعات العمل:',
-      btnWhatsapp: 'بدء دردشة واتساب مباشرة',
+      desc: 'فريقنا الهندسي والمعماري في خدمتكم لإجراءات التحول الحضري والمخططات المعمارية وطلبات الفحص الفني الميداني لمبناكم في إسطنبول.',
+      infoTitle: 'بيانات المكتب',
+      addressLabel: 'عنوان المكتب',
+      phoneLabel: 'خط الهاتف',
+      whatsappLabel: 'استشارة واتساب مباشرة',
+      emailLabel: 'البريد الإلكتروني',
+      hoursLabel: 'ساعات العمل',
+      btnWhatsapp: 'بدء محادثة واتساب مباشرة',
       formTitle: 'نموذج فحص المبنى وطلب العرض',
-      formDesc: 'املأ النموذج، وسيقوم خبراء التحليل والخرائط بفحص مبناك في الموقع.',
-      successTitle: 'تم استلام طلبك بنجاح!',
-      successDesc: 'سيتصل بك مستشارو العملاء لدينا في غضون ٢٤ ساعة لتقديم تقريرك الأولي للتحول الحضري.',
-      newForm: 'تعبئة نموذج جديد',
+      formDesc: 'أكمل النموذج ليقوم خبراؤنا في التحليل الفني والمعماري بفحص مبناك في الموقع.',
+      successTitle: 'تم استلام طلبك بنجاح',
+      successDesc: 'سيتواصل معك مستشارو العملاء لدينا خلال 24 ساعة لتقديم التقييم الأولي للتحول الحضري.',
+      newForm: 'إرسال طلب جديد',
       labelName: 'الاسم الكامل *',
       labelPhone: 'رقم الهاتف *',
       labelEmail: 'البريد الإلكتروني',
       labelDistrict: 'المنطقة (الجانب الأوروبي)',
       labelCount: 'عدد الشقق',
-      labelMessage: 'رسالتك / سؤالك',
-      placeholderMessage: 'التفاصيل التي تود تحديدها حول حالة مبناك أو التحول الحضري...',
+      labelMessage: 'رسالتك / استفسارك',
+      placeholderMessage: 'التفاصيل التي تود ذكرها حول حالة المبنى أو التحول الحضري...',
       btnSubmit: 'إرسال النموذج وطلب فحص مجاني',
-      mapLabel: 'موقع مكتب إيه بي يابي',
+      mapLabel: 'موقع المكتب الرئيسي لشركة AB Yapı',
     },
   };
 
   const activeTrans = translations[language] || translations['tr'];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
       {/* Header Banner */}
       <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
         <div className="space-y-3 max-w-2xl">
@@ -135,39 +135,44 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
           </p>
         </div>
 
-        <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
+        <div className="bg-stone-900/90 p-5 rounded-xl border border-stone-800 text-center shrink-0 space-y-1.5">
+          <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
+          <div className="text-[11px] text-stone-400 font-medium tracking-wide">
+            {companyInfo.fullName}
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Contact Info Cards */}
+        {/* Contact Info Card */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-200 space-y-6">
-            <h2 className="font-extrabold text-slate-900 text-xl font-outfit border-b border-slate-100 pb-3">
+          <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 space-y-6">
+            <h2 className="font-bold text-stone-950 text-xl font-outfit tracking-tight border-b border-stone-200 pb-3">
               {activeTrans.infoTitle}
             </h2>
 
             <div className="space-y-4 text-xs md:text-sm">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-teal-800 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{activeTrans.addressLabel}</div>
-                  <div className="text-slate-600 mt-0.5">{companyInfo.address}</div>
-                  <div className="text-slate-500 font-semibold">{companyInfo.district} / {companyInfo.city}</div>
+                  <div className="font-semibold text-stone-900">{activeTrans.addressLabel}</div>
+                  <div className="text-stone-600 mt-0.5">{companyInfo.address}</div>
+                  <div className="text-stone-500 font-medium">{companyInfo.district} / {companyInfo.city}</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-teal-800 flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{activeTrans.phoneLabel}</div>
+                  <div className="font-semibold text-stone-900">{activeTrans.phoneLabel}</div>
                   <a
                     href={`tel:${companyInfo.phone}`}
                     onClick={() => trackPhoneClick('contact_page_phone')}
-                    className="text-teal-700 font-extrabold text-base hover:underline"
+                    className="text-teal-800 font-bold text-base hover:underline tabular-nums"
                   >
                     {companyInfo.phone}
                   </a>
@@ -175,17 +180,17 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{activeTrans.whatsappLabel}</div>
+                  <div className="font-semibold text-stone-900">{activeTrans.whatsappLabel}</div>
                   <a
                     href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%20ile%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyorum.`}
                     onClick={() => trackWhatsAppClick('contact_page_link')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-600 font-extrabold text-base hover:underline"
+                    className="text-emerald-700 font-bold text-base hover:underline tabular-nums"
                   >
                     {companyInfo.whatsapp}
                   </a>
@@ -193,39 +198,43 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{activeTrans.emailLabel}</div>
-                  <a href={`mailto:${companyInfo.email}`} className="text-slate-700 hover:underline">
+                  <div className="font-semibold text-stone-900">{activeTrans.emailLabel}</div>
+                  <a href={`mailto:${companyInfo.email}`} className="text-stone-700 hover:text-teal-800 hover:underline">
                     {companyInfo.email}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+                  <Clock className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">{activeTrans.hoursLabel}</div>
-                  <div className="text-slate-600">
-                    {language === 'ar' ? 'الاثنين - السبت: ٠٨:٣٠ - ١٨:٣٠' : language === 'en' ? 'Monday - Saturday: 08:30 - 18:30' : companyInfo.workingHours}
+                  <div className="font-semibold text-stone-900">{activeTrans.hoursLabel}</div>
+                  <div className="text-stone-600 tabular-nums">
+                    {language === 'ar'
+                      ? 'الاثنين - السبت: 08:30 - 18:30'
+                      : language === 'en'
+                      ? 'Monday - Saturday: 08:30 - 18:30'
+                      : companyInfo.workingHours}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Direct WhatsApp Action Box */}
+            {/* Direct WhatsApp Action */}
             <a
               href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%20kentsel%20d%C3%B6n%C3%BC%C5%9F%C3%BCm%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
               onClick={() => trackWhatsAppClick('contact_page_cta_box')}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold p-4 rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
+              className="w-full min-h-[48px] bg-teal-800 hover:bg-teal-700 text-white font-semibold p-3.5 rounded-xl flex items-center justify-center gap-2 text-sm transition-colors cursor-pointer press-feedback"
             >
-              <MessageSquare className="w-5 h-5 fill-white text-emerald-600" />
+              <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{activeTrans.btnWhatsapp}</span>
             </a>
           </div>
@@ -233,26 +242,26 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
 
         {/* Contact Form & Location Map */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-200 space-y-5">
-            <div className="border-b border-slate-100 pb-3">
-              <h2 className="font-extrabold text-slate-900 text-xl font-outfit">
+          <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 space-y-5">
+            <div className="border-b border-stone-200 pb-3 space-y-1">
+              <h2 className="font-bold text-stone-950 text-xl font-outfit tracking-tight">
                 {activeTrans.formTitle}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 {activeTrans.formDesc}
               </p>
             </div>
 
             {submitted ? (
-              <div className="p-6 bg-emerald-50 rounded-2xl border border-emerald-200 text-center space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-                <h3 className="font-extrabold text-emerald-900 text-lg">{activeTrans.successTitle}</h3>
-                <p className="text-xs text-emerald-800 max-w-md mx-auto">
+              <div className="p-6 bg-[#FAF9F6] rounded-xl border border-stone-200 text-center space-y-3">
+                <CheckCircle2 className="w-10 h-10 text-teal-800 mx-auto" aria-hidden="true" />
+                <h3 className="font-bold text-stone-950 text-lg font-outfit">{activeTrans.successTitle}</h3>
+                <p className="text-xs text-stone-600 max-w-md mx-auto leading-relaxed">
                   {activeTrans.successDesc}
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="text-xs font-bold text-emerald-900 underline pt-2 cursor-pointer"
+                  className="text-xs font-semibold text-teal-800 hover:underline pt-2 cursor-pointer"
                 >
                   {activeTrans.newForm}
                 </button>
@@ -261,46 +270,46 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelName}</label>
+                    <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelName}</label>
                     <input
                       type="text"
                       required
                       placeholder="Ahmet Yılmaz"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelPhone}</label>
+                    <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelPhone}</label>
                     <input
                       type="tel"
                       required
                       placeholder="0532 123 45 67"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelEmail}</label>
+                    <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelEmail}</label>
                     <input
                       type="email"
                       placeholder="ornek@domain.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelDistrict}</label>
+                    <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelDistrict}</label>
                     <select
                       value={formData.district}
                       onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     >
                       <option value="Fatih">Fatih</option>
                       <option value="Zeytinburnu">Zeytinburnu</option>
@@ -318,32 +327,32 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelCount}</label>
+                    <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelCount}</label>
                     <input
                       type="number"
                       value={formData.apartmentCount}
                       onChange={(e) => setFormData({ ...formData, apartmentCount: Number(e.target.value) })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">{activeTrans.labelMessage}</label>
+                  <label className="block font-semibold text-stone-700 mb-1.5">{activeTrans.labelMessage}</label>
                   <textarea
                     rows={3}
                     placeholder={activeTrans.placeholderMessage}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-800 font-medium focus:outline-none focus:border-teal-600"
+                    className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
+                  className="w-full min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm transition-colors cursor-pointer press-feedback"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{activeTrans.btnSubmit}</span>
                 </button>
               </form>
@@ -351,15 +360,15 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
           </div>
 
           {/* Map Preview Box */}
-          <div className="bg-white p-4 rounded-2xl shadow-md border border-slate-200 overflow-hidden space-y-2">
-            <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-teal-700" />
-              <span>{activeTrans.mapLabel} ({companyInfo.district})</span>
+          <div className="bg-white p-4 rounded-2xl border border-stone-200 overflow-hidden space-y-2.5">
+            <div className="text-xs font-semibold text-stone-800 flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
+              <span>{activeTrans.mapLabel} · {companyInfo.district}</span>
             </div>
             <iframe
               title="AB Yapı Merkez Konum"
               src={companyInfo.mapEmbedUrl}
-              className="w-full h-56 rounded-xl border-0"
+              className="w-full h-56 rounded-xl border border-stone-200"
               loading="lazy"
             />
           </div>

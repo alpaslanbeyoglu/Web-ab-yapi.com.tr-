@@ -5,13 +5,10 @@ import {
   Building2,
   Phone,
   MessageSquare,
-  ShieldCheck,
   CheckCircle2,
   ChevronRight,
-  Sparkles,
-  Award,
   ArrowRight,
-  HelpCircle,
+  Handshake,
 } from 'lucide-react';
 import { CompanyInfo, Project } from '../types';
 
@@ -25,14 +22,11 @@ interface MobileQuickGuideProps {
 
 export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
   companyInfo,
-  projects,
-  rentAssistanceTL,
   setActiveTab,
-  onSelectProject,
 }) => {
   const [activeTab, setActiveTabTab] = useState<'maliyet' | 'devlet' | 'muteahhit' | 'iletisim'>('maliyet');
 
-  const [usdRate, setUsdRate] = useState<number>(42.50);
+  const [usdRate, setUsdRate] = useState<number>(42.5);
   const [isLiveRate, setIsLiveRate] = useState<boolean>(false);
 
   useEffect(() => {
@@ -55,7 +49,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
   }, [usdRate]);
 
   const totalCost = grossSqM * unitCost;
-  const totalGovtIncentive = 1750000; // 875k hibe + 875k kredi
+  const totalGovtIncentive = 1750000; // 875.000 TL hibe + 875.000 TL kredi
   const netOutOfPocket = Math.max(0, totalCost - totalGovtIncentive);
 
   const formattedWhatsapp = companyInfo.whatsapp.replace(/[^0-9]/g, '');
@@ -63,89 +57,88 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
   const inquiryText = `Merhaba AB Yapı,\n\nMobil siteden ${grossSqM} m² dairem için hesaplama yaptım.\nTahmini ödeme farkı: ₺${netOutOfPocket.toLocaleString('tr-TR')}.\nÜcretsiz yerinde inceleme ve detaylı bilgi rica ediyorum.`;
 
   return (
-    <div className="block md:hidden bg-slate-900 text-white rounded-3xl p-5 shadow-xl border border-slate-800 space-y-5">
-      {/* Mobile Top Header Banner */}
-      <div className="text-center space-y-1.5 border-b border-slate-800 pb-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-[11px] font-extrabold uppercase tracking-wider border border-amber-500/30">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Mobil Hızlı Dönüşüm Rehberi</span>
-        </div>
-        <h2 className="text-xl font-extrabold font-outfit text-white">
-          Sıkça Sorulan 4 Ana Detay
+    <div className="block md:hidden bg-[#111315] text-white rounded-2xl p-5 border border-stone-800 space-y-5">
+      {/* Mobile Header */}
+      <div className="text-center space-y-1.5 border-b border-stone-800 pb-4">
+        <p className="text-xs font-semibold text-amber-400">
+          Mobil Hızlı Dönüşüm Rehberi
+        </p>
+        <h2 className="text-xl font-bold font-outfit text-white">
+          Sıkça Sorulan 4 Temel Başlık
         </h2>
-        <p className="text-xs text-slate-300">
-          Aşağıdaki butonlara tıklayarak doğrudan merak ettiğiniz konuya ulaşın:
+        <p className="text-xs text-stone-300">
+          İlgili başlığı seçerek merak ettiğiniz teknik ve mali bilgilere doğrudan ulaşın.
         </p>
       </div>
 
-      {/* 4 Quick Tab Buttons for Mobile Users */}
-      <div className="grid grid-cols-2 gap-2 text-xs font-bold">
+      {/* 4 Quick Tab Buttons */}
+      <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
         <button
           onClick={() => setActiveTabTab('maliyet')}
-          className={`p-3 rounded-2xl border flex items-center justify-center gap-2 transition-all ${
+          className={`p-3 rounded-xl border flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'maliyet'
-              ? 'bg-teal-600 border-teal-400 text-white shadow-lg'
-              : 'bg-slate-800 border-slate-700 text-slate-300'
+              ? 'bg-teal-700 border-teal-500 text-white'
+              : 'bg-stone-900 border-stone-800 text-stone-300'
           }`}
         >
-          <Calculator className="w-4 h-4 text-teal-300" />
-          <span>1. Evim Ne Kadara Mal Olur?</span>
+          <Calculator className="w-4 h-4 text-teal-300 shrink-0" />
+          <span>1. Maliyet Hesabı</span>
         </button>
 
         <button
           onClick={() => setActiveTabTab('devlet')}
-          className={`p-3 rounded-2xl border flex items-center justify-center gap-2 transition-all ${
+          className={`p-3 rounded-xl border flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'devlet'
-              ? 'bg-amber-600 border-amber-400 text-white shadow-lg'
-              : 'bg-slate-800 border-slate-700 text-slate-300'
+              ? 'bg-amber-600 border-amber-500 text-white'
+              : 'bg-stone-900 border-stone-800 text-stone-300'
           }`}
         >
-          <Gift className="w-4 h-4 text-amber-300" />
+          <Gift className="w-4 h-4 text-amber-300 shrink-0" />
           <span>2. Devlet Destekleri</span>
         </button>
 
         <button
           onClick={() => setActiveTabTab('muteahhit')}
-          className={`p-3 rounded-2xl border flex items-center justify-center gap-2 transition-all ${
+          className={`p-3 rounded-xl border flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'muteahhit'
-              ? 'bg-blue-600 border-blue-400 text-white shadow-lg'
-              : 'bg-slate-800 border-slate-700 text-slate-300'
+              ? 'bg-stone-700 border-stone-500 text-white'
+              : 'bg-stone-900 border-stone-800 text-stone-300'
           }`}
         >
-          <Building2 className="w-4 h-4 text-blue-300" />
+          <Building2 className="w-4 h-4 text-amber-300 shrink-0" />
           <span>3. Firma Özeti</span>
         </button>
 
         <button
           onClick={() => setActiveTabTab('iletisim')}
-          className={`p-3 rounded-2xl border flex items-center justify-center gap-2 transition-all ${
+          className={`p-3 rounded-xl border flex items-center justify-center gap-2 transition-colors cursor-pointer ${
             activeTab === 'iletisim'
-              ? 'bg-emerald-600 border-emerald-400 text-white shadow-lg'
-              : 'bg-slate-800 border-slate-700 text-slate-300'
+              ? 'bg-teal-800 border-teal-600 text-white'
+              : 'bg-stone-900 border-stone-800 text-stone-300'
           }`}
         >
-          <Phone className="w-4 h-4 text-emerald-300" />
+          <Phone className="w-4 h-4 text-teal-300 shrink-0" />
           <span>4. Bize Danışın</span>
         </button>
       </div>
 
-      {/* TAB 1: MALIYET HESAPLAYICI (MOBIL OZET) */}
+      {/* TAB 1: MALIYET HESAPLAYICI */}
       {activeTab === 'maliyet' && (
-        <div className="bg-slate-950 p-4 rounded-2xl border border-teal-500/30 space-y-4 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <span className="text-xs font-extrabold text-teal-400 uppercase tracking-wide">
-              Maliyet & Net Özkaynak İhtiyacı
+        <div className="bg-stone-900/70 p-4 rounded-xl border border-stone-800 space-y-4">
+          <div className="flex items-center justify-between gap-2 border-b border-stone-800 pb-2.5">
+            <span className="text-xs font-bold text-teal-400 font-outfit">
+              Maliyet ve Net Özkaynak İhtiyacı
             </span>
-            <span className="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-md font-bold">
-              Yarısı Bizden Düşülmüş
+            <span className="text-[11px] text-stone-400 font-medium">
+              Yarısı Bizden Dahil
             </span>
           </div>
 
           <div className="space-y-3 text-xs">
             <div>
-              <div className="flex justify-between font-bold text-slate-300 mb-1">
+              <div className="flex justify-between font-semibold text-stone-300 mb-1">
                 <span>Daire Brüt Alanı:</span>
-                <span className="text-teal-400">{grossSqM} m²</span>
+                <span className="text-teal-400 tabular-nums">{grossSqM} m²</span>
               </div>
               <input
                 type="range"
@@ -154,16 +147,16 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
                 step="5"
                 value={grossSqM}
                 onChange={(e) => setGrossSqM(Number(e.target.value))}
-                className="w-full accent-teal-500 h-2 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-teal-500 h-2 bg-stone-800 rounded-lg cursor-pointer"
               />
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="font-bold text-slate-300">
+                <label className="font-semibold text-stone-300">
                   Birim m² İnşaat Maliyeti (₺)
                 </label>
-                <span className="text-[11px] font-bold text-amber-400">
+                <span className="text-[11px] font-semibold text-amber-400 tabular-nums">
                   ~ ${(unitCost / usdRate).toFixed(0)} USD / m²
                 </span>
               </div>
@@ -172,25 +165,33 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
                 step="1000"
                 value={unitCost}
                 onChange={(e) => setUnitCost(Number(e.target.value))}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs font-bold text-amber-300"
+                className="w-full bg-[#111315] border border-stone-700 rounded-xl p-2.5 text-xs font-semibold text-amber-300 tabular-nums"
               />
-              <p className="text-[10px] text-slate-400 mt-1">
-                *Öntanımlı gelen birim maliyet <strong>$800 USD / m²</strong> karşılığı <strong>₺{unitCost.toLocaleString('tr-TR')} / m²</strong> olarak hesaplanmıştır ({isLiveRate ? 'Canlı Kur (Piyasa)' : 'Referans Kur'}: 1 USD = ₺{usdRate.toFixed(2)}).
+              <p className="text-[11px] text-stone-400 mt-1.5 leading-relaxed">
+                Öntanımlı birim maliyet <strong className="text-stone-200">$800 USD / m²</strong> karşılığı{' '}
+                <strong className="text-stone-200 tabular-nums">
+                  ₺{unitCost.toLocaleString('tr-TR')} / m²
+                </strong>{' '}
+                olarak hesaplanmıştır ({isLiveRate ? 'Canlı Kur' : 'Referans Kur'}: 1 USD = ₺{usdRate.toFixed(2)}).
               </p>
             </div>
 
-            <div className="p-3 bg-slate-900 rounded-xl space-y-1.5 border border-slate-800">
-              <div className="flex justify-between text-slate-400">
+            <div className="p-3 bg-[#111315] rounded-xl space-y-1.5 border border-stone-800">
+              <div className="flex justify-between text-stone-400">
                 <span>Toplam Maliyet:</span>
-                <span className="font-bold text-white">₺{totalCost.toLocaleString('tr-TR')}</span>
+                <span className="font-semibold text-white tabular-nums">
+                  ₺{totalCost.toLocaleString('tr-TR')}
+                </span>
               </div>
-              <div className="flex justify-between text-slate-400">
-                <span>Devlet Desteği (Hibe+Kredi):</span>
-                <span className="font-bold text-emerald-400">- ₺1.750.000</span>
+              <div className="flex justify-between text-stone-400">
+                <span>Devlet Desteği (Hibe + Kredi):</span>
+                <span className="font-semibold text-teal-400 tabular-nums">- ₺1.750.000</span>
               </div>
-              <div className="pt-2 border-t border-slate-800 flex justify-between items-center">
-                <span className="font-extrabold text-amber-400 text-xs">Tahmini Net Özkaynak / Ödenecek Tutar:</span>
-                <span className="font-black text-amber-400 text-base">
+              <div className="pt-2 border-t border-stone-800 flex justify-between items-center">
+                <span className="font-semibold text-amber-400 text-xs">
+                  Tahmini Net Özkaynak Tutarı:
+                </span>
+                <span className="font-bold text-amber-400 text-base font-outfit tabular-nums">
                   ₺{netOutOfPocket.toLocaleString('tr-TR')}
                 </span>
               </div>
@@ -200,107 +201,128 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               href={`https://wa.me/${formattedWhatsapp}?text=${encodeURIComponent(inquiryText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition-all shadow-md"
+              className="w-full bg-teal-700 hover:bg-teal-600 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors"
             >
-              <MessageSquare className="w-4 h-4 fill-white text-emerald-600" />
+              <MessageSquare className="w-4 h-4" />
               <span>Bu Maliyet İçin Bize Danışın</span>
             </a>
           </div>
         </div>
       )}
 
-      {/* TAB 2: DEVLET DESTEKLERI (MOBIL OZET) */}
+      {/* TAB 2: DEVLET DESTEKLERI */}
       {activeTab === 'devlet' && (
-        <div className="bg-slate-950 p-4 rounded-2xl border border-amber-500/30 space-y-3 animate-fadeIn text-xs">
-          <div className="flex items-center gap-2 text-amber-400 font-extrabold border-b border-slate-800 pb-2">
+        <div className="bg-stone-900/70 p-4 rounded-xl border border-stone-800 space-y-3 text-xs">
+          <div className="flex items-center gap-2 text-amber-400 font-bold font-outfit border-b border-stone-800 pb-2">
             <Gift className="w-4 h-4" />
-            <span>Resmi Yarısı Bizden & Devlet Teşvikleri</span>
+            <span>Resmi Yarısı Bizden ve Devlet Teşvikleri</span>
           </div>
 
           <div className="space-y-2">
-            <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-emerald-400 block">875.000 ₺ Karşılıksız Hibe</strong>
-                <span className="text-[11px] text-slate-300">Geri ödemesiz devlet tarafından doğrudan sağlanan nakit destek.</span>
-              </div>
-            </div>
-
-            <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-teal-300 block">875.000 ₺ Uygun Kredi (10 Yıl Vadeli)</strong>
-                <span className="text-[11px] text-slate-300">İlk yıl ödemesiz, düşük faizli uzun vadeli konut yapım kredisi.</span>
+                <strong className="text-teal-300 block tabular-nums">
+                  875.000 ₺ Karşılıksız Hibe
+                </strong>
+                <span className="text-[11px] text-stone-300">
+                  Geri ödemesiz devlet tarafından sağlanan yapım desteği.
+                </span>
               </div>
             </div>
 
-            <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-white block tabular-nums">
+                  875.000 ₺ Uzun Vadeli Kredi (10 Yıl Vadeli)
+                </strong>
+                <span className="text-[11px] text-stone-300">
+                  Hak sahibi tarafından geri ödenen, uzun vadeli resmi konut yapım kredisi.
+                </span>
+              </div>
+            </div>
+
+            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-amber-300 block">100.000 ₺ Taşınma & Kira Desteği</strong>
-                <span className="text-[11px] text-slate-300">İnşaat süresince hak sahiplerine verilen taşınma ve aylık destek.</span>
+                <strong className="text-amber-300 block">Taşınma ve Kira Destekleri</strong>
+                <span className="text-[11px] text-stone-300">
+                  Çevre, Şehircilik ve İklim Değişikliği Bakanlığı güncel uygulama esaslarına göre belirlenen tahliye ve kira destekleri.
+                </span>
               </div>
             </div>
 
-            <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
+            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-stone-300 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-white block">%1 KDV & Sıfır Harç / Damga Vergisi</strong>
-                <span className="text-[11px] text-slate-300">6306 sayılı kanun kapsamında tüm tapu ve harç muafiyetleri.</span>
+                <strong className="text-white block">%1 KDV ve Harç / Damga Vergisi Muafiyeti</strong>
+                <span className="text-[11px] text-stone-300">
+                  6306 Sayılı Kanun kapsamında tapu, noter ve belediye harç muafiyetleri.
+                </span>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 3: FIRMA OZETI & AB YAPI (MOBIL OZET) */}
+      {/* TAB 3: FIRMA OZETI */}
       {activeTab === 'muteahhit' && (
-        <div className="bg-slate-950 p-4 rounded-2xl border border-amber-500/30 space-y-3 animate-fadeIn text-xs">
-          <div className="flex items-center gap-2 text-amber-400 font-extrabold border-b border-slate-800 pb-2">
+        <div className="bg-stone-900/70 p-4 rounded-xl border border-stone-800 space-y-3 text-xs">
+          <div className="flex items-center gap-2 text-amber-400 font-bold font-outfit border-b border-stone-800 pb-2">
             <Building2 className="w-4 h-4" />
-            <span>Firma Özeti & AB Yapı Güvencesi</span>
+            <span>Firma Özeti ve AB Yapı Güvencesi</span>
           </div>
 
-          <p className="text-slate-300 leading-relaxed text-[11px]">
-            AB Yapı, İstanbul Suriçi / Fatih başta olmak üzere tarihi ve merkezi dokuda kentsel dönüşüm alanında uzmanlaşmış köklü bir inşaat firmasıdır.
+          <p className="text-stone-300 leading-relaxed text-[11px]">
+            1960&apos;tan bu yana 65 yılı aşan köklü tecrübesiyle AB Yapı, İstanbul Fatih ve tarihi yarımada çevresinde kentsel dönüşüm ve mühendislik uygulamalarında güvenilir çözüm ortağınızdır.
           </p>
 
           <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-              <div className="text-lg font-black text-amber-400">21 Proje</div>
-              <div className="text-[10px] text-slate-400">Teslim Edilmiş Eser</div>
+            <div className="bg-[#111315] p-3 rounded-xl border border-stone-800">
+              <div className="text-lg font-bold text-amber-400 font-outfit tabular-nums">
+                65+ Yıl
+              </div>
+              <div className="text-[11px] text-stone-400">Köklü Tecrübe</div>
             </div>
-            <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-              <div className="text-lg font-black text-teal-300">%100</div>
-              <div className="text-[10px] text-slate-400">Zamanında Teslimat</div>
+            <div className="bg-[#111315] p-3 rounded-xl border border-stone-800">
+              <div className="text-lg font-bold text-teal-400 font-outfit tabular-nums">
+                120+
+              </div>
+              <div className="text-[11px] text-stone-400">Konut ve İş Yeri</div>
             </div>
           </div>
 
-          <div className="p-2.5 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[11px] text-amber-200 space-y-1">
-            <strong className="block text-white">🤝 Ödeme Kolaylığı:</strong>
-            Özkaynak / fark ödemelerinde cazip vadeler ve ödeme kolaylıkları sunuyoruz. (Vadeler sözleşmede belirlenir.)
+          <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/20 text-[11px] text-stone-200 space-y-1">
+            <strong className="flex items-center gap-1.5 text-white font-semibold">
+              <Handshake className="w-3.5 h-3.5 text-amber-400" />
+              Ödeme Kolaylığı
+            </strong>
+            <p className="text-stone-300">
+              Özkaynak ve fark ödemelerinde sözleşme kapsamında planlı vade seçenekleri sunuyoruz.
+            </p>
           </div>
 
           <button
             onClick={() => setActiveTab('projects')}
-            className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs border border-slate-700"
+            className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors cursor-pointer"
           >
-            <span>21 Tamamlanan Projeyi İncele</span>
+            <span>Tamamlanan Projeleri İncele</span>
             <ChevronRight className="w-4 h-4 text-teal-400" />
           </button>
         </div>
       )}
 
-      {/* TAB 4: ILETISIM & BIZE DANISIN (MOBIL OZET) */}
+      {/* TAB 4: ILETISIM */}
       {activeTab === 'iletisim' && (
-        <div className="bg-slate-950 p-4 rounded-2xl border border-teal-500/30 space-y-3 animate-fadeIn text-xs">
-          <div className="flex items-center gap-2 text-teal-400 font-extrabold border-b border-slate-800 pb-2">
+        <div className="bg-stone-900/70 p-4 rounded-xl border border-stone-800 space-y-3 text-xs">
+          <div className="flex items-center gap-2 text-teal-400 font-bold font-outfit border-b border-stone-800 pb-2">
             <Phone className="w-4 h-4" />
-            <span>Bizimle Doğrudan İletişime Geçin & Danışın</span>
+            <span>Doğrudan İletişime Geçin</span>
           </div>
 
-          <p className="text-slate-300 text-[11px]">
-            Binanızın durumu veya kentsel dönüşüm şartları hakkında uzman teknik ekibimiz ve danışmanlarımızla doğrudan görüşün:
+          <p className="text-stone-300 text-[11px] leading-relaxed">
+            Binanızın durumu veya kentsel dönüşüm şartları hakkında teknik ekibimiz ve danışmanlarımızla doğrudan görüşün:
           </p>
 
           <div className="space-y-2 pt-1">
@@ -308,23 +330,23 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%27dan%20binam%C4%B1z%20i%C3%A7in%20dan%C4%B1%C5%9Fmanl%C4%B1k%20ve%20bilgi%20almak%20istiyorum.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-gradient-to-r from-teal-600 via-teal-700 to-slate-900 hover:from-teal-500 hover:to-slate-800 text-white font-extrabold p-3 rounded-xl flex items-center justify-center gap-2 text-xs shadow-md border border-teal-500/30"
+              className="w-full bg-teal-700 hover:bg-teal-600 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors"
             >
-              <MessageSquare className="w-4 h-4 fill-amber-400 text-slate-900" />
-              <span>WhatsApp İle Bize Danışın</span>
+              <MessageSquare className="w-4 h-4" />
+              <span>WhatsApp ile Bize Danışın</span>
             </a>
 
             <a
               href={`tel:${companyInfo.phone}`}
-              className="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-slate-700"
+              className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4 text-teal-400" />
-              <span>Direkt Telefon Et: {companyInfo.phone}</span>
+              <span>Telefon: {companyInfo.phone}</span>
             </a>
 
             <button
               onClick={() => setActiveTab('contact')}
-              className="w-full bg-teal-700/50 hover:bg-teal-700 text-teal-200 font-bold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-teal-500/30"
+              className="w-full bg-[#111315] hover:bg-stone-800 text-teal-300 font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-teal-700/40 transition-colors cursor-pointer"
             >
               <span>Ücretsiz Yerinde Teknik İnceleme İste</span>
               <ArrowRight className="w-4 h-4" />

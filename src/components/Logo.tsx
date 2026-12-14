@@ -101,7 +101,7 @@ export const Logo: React.FC<LogoProps> = ({
       {variant !== 'icon' && (
         <div className="flex flex-col leading-none">
           <span
-            className={`font-black tracking-wide uppercase font-outfit leading-none ${titleSizes[size]} ${
+            className={`font-extrabold tracking-wide uppercase font-outfit leading-none ${titleSizes[size]} ${
               isLight ? 'text-white' : 'text-stone-950'
             }`}
           >

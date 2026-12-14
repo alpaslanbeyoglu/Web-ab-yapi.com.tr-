@@ -3,19 +3,18 @@ import { CompanyInfo } from '../types';
 import { Logo } from '../components/Logo';
 import { HISTORICAL_PROJECTS, HistoricalProject } from '../data/historicalProjects';
 import { useLanguage } from '../context/LanguageContext';
+import { Reveal } from '../components/ScrollReveal';
+import constructionSectorImg from '../assets/images/hero_fatih_architecture_1796823823481.jpg';
+import optichouseSectorImg from '../assets/images/corp_optichouse_boutique_1797278163809.jpg';
+import agricultureSectorImg from '../assets/images/corp_blacksea_agriculture_1797278162682.jpg';
 import {
   Building2,
-  History,
-  Target,
-  Rocket,
-  Star,
   ShieldCheck,
-  Award,
-  Users,
   MapPin,
-  Sparkles,
   CheckCircle2,
   Search,
+  Eye,
+  Sprout,
 } from 'lucide-react';
 
 interface AboutProps {
@@ -27,6 +26,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
   const [selectedNeighborhood, setSelectedNeighborhood] = useState<string>('Tümü');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [sectorImgErrors, setSectorImgErrors] = useState<Record<string, boolean>>({});
   const { language } = useLanguage();
 
   const neighborhoods = ['Tümü', ...Array.from(new Set(HISTORICAL_PROJECTS.map((p) => p.neighborhood)))];
@@ -34,9 +34,9 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
   const filteredProjects = HISTORICAL_PROJECTS.filter((proj) => {
     const matchesNeighborhood = selectedNeighborhood === 'Tümü' || proj.neighborhood === selectedNeighborhood;
     const matchesSearch =
-      proj.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      proj.street.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      proj.neighborhood.toLowerCase().includes(searchQuery.toLowerCase());
+      proj.address.toLocaleLowerCase('tr-TR').includes(searchQuery.toLocaleLowerCase('tr-TR')) ||
+      proj.street.toLocaleLowerCase('tr-TR').includes(searchQuery.toLocaleLowerCase('tr-TR')) ||
+      proj.neighborhood.toLocaleLowerCase('tr-TR').includes(searchQuery.toLocaleLowerCase('tr-TR'));
     return matchesNeighborhood && matchesSearch;
   });
 
@@ -46,115 +46,303 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Dedicated component translations to ensure 100% translations in TR, EN and AR
   const pageTranslations = {
     tr: {
-      badge: 'Kurumsal Profil & Köklü Geçmiş',
-      title: 'Yarım Asrı Aşan Güven Mirası',
-      desc: '1960’lardan bugüne İstanbul’un tarihi Fatih dokusundan modern kentsel dönüşüm alanlarına uzanan 3 kuşaklık inşaat ve yapım tecrübesi.',
-      historyTitle: 'BİZ KİMİZ? ŞİRKET TARİHÇEMİZ',
-      historySub: 'Gelenekten Geleceğe',
-      historyP1: "1960'lı yıllarda kurucumuz Emin Ahmetbeyoğlu'nun vizyonuyla temelleri atılan inşaat serüvenimiz, yarım asrı aşan tecrübesiyle sektördeki köklü yürüyüşünü sürdürmektedir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Fatih, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule gibi İstanbul'un tarihi Fatih bölgelerinde onlarca nitelikli projeye imza atarak şehrin dokusuna kalıcı değerler kattık.",
-      historyP2: "2010'lu yıllarda piyasa dinamiklerindeki değişimleri doğru okuyarak kurumsal yatırımlarımızı sağlık ve tarım gibi stratejik sektörlere de yönlendirdik ve vizyonumuzu daha da genişlettik. Bugün ise edindiğimiz bu çok yönlü kurumsal tecrübe ve artan sektörel talepler doğrultusunda, üçüncü nesil olarak inşaat markamızı çağın gereksinimlerine uygun, dinamik ve yenilikçi bir altyapıyla yeniden yapılandırıyoruz.",
-      historyQuote: '"Geçmişten aldığımız güven mirasını, geleceğin teknolojileriyle harmanlayarak kaldığımız yerden, daha güçlü bir şekilde üretmeye devam ediyoruz."',
-      focusRegions: 'Odak Hizmet Bölgelerimiz',
-      missionTitle: 'MİSYONUMUZ',
-      missionText: 'Köklerimizden aldığımız tecrübeyi modern yapı standartlarımızla birleştirerek; insan odaklı, yapısal güvenliği merkeze alan ve yaşam standartlarını daima yukarı taşıyan projeler üretmektir.',
-      visionTitle: 'VİZYONUMUZ',
-      visionText: 'Geleneksel inşaat kültürümüzü günümüzün ileri yapı standartlarıyla birleştirerek, hak sahiplerimiz için yüksek kaliteli, sağlam, depreme dayanıklı ve huzurlu yaşam alanları inşa eden güvenilir ve köklü bir marka olmaktır.',
-      qualityTitle: 'Yüksek Yapı & Kalite Güvencesi',
-      qualityText: 'Projelerimiz, yürürlükteki en güncel deprem ve inşaat yönetmeliklerine tam uyumlu olarak 1. sınıf standartlarda inşa edilir.',
-      qualityCheck: 'TBDY 2018 Deprem Yönetmeliği\'ne %100 Statik Uyum',
-      portfolioBadge: 'Tarihi Yapı Mirasımız',
-      portfolioTitle: '📍 SON 40 YILDA ÜRETTİKLERİMİZ',
-      portfolioDesc: 'Emin ve Faruk Ahmetbeyoğlu öncülüğünde İstanbul Fatih bölgesinde (Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer, Sümbül Efendi) başarıyla tamamlanan yapılardan örnek adreslerimiz.',
-      portfolioCount: 'Kayıtlı Yapı Adresi',
+      badge: 'Kurumsal Profil · 1960’tan Bugüne',
+      title: '65 Yılı Aşan Köklü Güven Mirası',
+      desc: '1960’tan bugüne 65 yılı aşan tecrübesiyle İstanbul Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık inşaat birikimi.',
+      historyTitle: 'Biz Kimiz? Şirket Tarihçemiz',
+      historySub: 'Gelenekten Geleceğe · 3 Kuşaklık Yapı Kültürü',
+      historyP1:
+        '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla temelleri atılan inşaat serüvenimiz, 65 yılı aşan köklü geçmişiyle sektördeki istikrarlı yürüyüşünü sürdürmektedir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
+      historyP2:
+        '2010’lu yıllarda piyasa dinamiklerini doğru okuyarak yatırımlarımızı sağlık-optik ve tarım gibi stratejik alanlara genişlettik. Bugün bu çok yönlü kurumsal birikimle, üçüncü kuşak yönetim anlayışımız altında Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) markamızla çağın mühendislik standartlarına uygun, depreme dayanıklı ve yüksek nitelikli yapılar üretmeye devam ediyoruz.',
+      historyQuote:
+        '“Geçmişten aldığımız güven mirasını, modern mühendislik standartlarıyla harmanlayarak İstanbul’a kalıcı ve güvenli yapılar kazandırmaya devam ediyoruz.”',
+      focusRegions: 'Odak Hizmet Mahallelerimiz (Fatih)',
+      missionTitle: 'Misyonumuz',
+      missionText:
+        'Köklerimizden aldığımız 65 yılı aşan tecrübeyi modern yapı standartlarıyla birleştirerek; insan odaklı, yapısal güvenliği merkeze alan ve yaşam kalitesini daima yukarı taşıyan projeler üretmektir.',
+      visionTitle: 'Vizyonumuz',
+      visionText:
+        'Geleneksel yapı kültürümüzü güncel deprem mühendisliği ilkeleriyle buluşturarak, hak sahiplerimiz için sağlam, depreme dayanıklı ve huzurlu yaşam alanları inşa eden güvenilir ve köklü bir marka olmaktır.',
+      qualityTitle: 'Yüksek Yapı ve Kalite Güvencesi',
+      qualityText:
+        'Tüm projelerimiz, yürürlükteki en güncel deprem ve inşaat yönetmeliklerine tam uyumlu olarak 1. sınıf malzeme ve işçilik standartlarında inşa edilir.',
+      qualityCheck: 'TBDY 2018 Deprem Yönetmeliği’ne %100 Statik Uyum',
+      portfolioBadge: '65 Yılı Aşan Yapı Mirasımız',
+      portfolioTitle: 'Fatih’te Tamamlanan Kayıtlı Referans Yapılarımız',
+      portfolioDesc:
+        '1960’tan bu yana Emin ve Faruk Ahmetbeyoğlu öncülüğünde İstanbul Fatih’in Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer ve Sümbül Efendi mahallelerinde tamamlanan kayıtlı yapı adreslerimizden örnekler.',
+      portfolioCount: 'Konut ve İş Yeri',
       searchPlaceholder: 'Sokak veya mahalle ara...',
-      copySuccess: 'Kopyalandı!',
-      noResults: 'Arama kriterlerine uygun tamamlanan proje adresi bulunamadı.',
-      portfolioNote: '* Listelenen tüm yapılar AB Yapı / Ahmetbeyoğlu Ailesi güvencesiyle inşa edilip teslim edilmiştir.',
+      copySuccess: 'Kopyalandı',
+      copyTitle: 'Adresi kopyalamak için tıklayın',
+      noResults: 'Arama kriterlerine uygun kayıtlı proje adresi bulunamadı.',
+      portfolioNote:
+        'Listelenen tüm yapılar AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) ve Ahmetbeyoğlu Ailesi güvencesiyle inşa edilip teslim edilmiştir.',
       btnShowMap: 'Haritada Proje Konumlarını Göster',
-      standardsBadge: 'Kurumsal Güvence Şeffaflığı',
-      standardsTitle: '3 Kuşaklık Tecrübe İle İnşaat Standartlarımız',
-      standard1Title: 'Proje Statik Beton Sınıfı & Radye Temel',
-      standard1Text: 'Proje statik hesabına ve zemin etüdüne tam uyumlu (ör. C35, C40 vb.), en güncel TBDY 2018 yönetmeliğine uygun üretim.',
-      standard2Title: 'Zamanında Teslim Garantisi',
-      standard2Text: 'Resmi kat paylaşım sözleşmelerinde taahhüt edilen teslim süresi ve şeffaf şantiye takip modeli.',
+      standardsBadge: 'Kurumsal Güvence ve Şeffaflık',
+      standardsTitle: '3 Kuşaklık Tecrübe ile İnşaat Standartlarımız',
+      standard1Title: 'C30+ Proje Beton Sınıfı ve Radye Temel',
+      standard1Text:
+        'Zemin etüdüne ve onaylı statik projeye tam uyumlu minimum C30 ve daha yüksek dayanımlı (C35, C40 vb.) hazır beton, radye jeneral temel ve TBDY 2018 uyumlu üretim.',
+      standard2Title: 'Zamanında Teslim Taahhüdü',
+      standard2Text:
+        'Noter onaylı kat paylaşım ve taahhüt sözleşmelerinde belirlenen teslim takvimine sadık, şeffaf şantiye takip modeli.',
       standard3Title: 'Şeffaf Hak Sahipliği',
-      standard3Text: '6306 sayılı kanun kapsamında kat maliklerine adil, net ve dürüst sözleşme şartları.',
-      btnContact: 'Kentsel Dönüşüm & Proje Görüşmesi İçin İletişime Geçin',
+      standard3Text:
+        '6306 Sayılı Kanun kapsamında kat maliklerine adil, net ve hukuki güvenceye dayalı sözleşme şartları.',
+      btnContact: 'Kentsel Dönüşüm ve Proje Görüşmesi İçin İletişime Geçin',
+      sectorKicker: 'Çok Sektörlü Kurumsal Yapı · Öz Kaynak Gücü',
+      sectorTitle: 'Faaliyet Alanlarımız ve Sektörel Yatırımlar',
+      sectorDesc:
+        'AB Yapı; 1960’tan bu yana 65 yılı aşan inşaat ve kentsel dönüşüm birikimini, sağlık-optik ve tarım alanlarındaki uzun vadeli yatırımlarıyla destekleyerek istikrarlı bir kurumsal yapı sunar.',
+      sectorAssuranceTitle: 'Çok Sektörlü Sermaye Yapısı ve Mali Süreklilik',
+      sectorAssuranceDesc:
+        'İnşaat, sağlık-optik ve tarım alanlarındaki dengeli yatırım yapımız; kentsel dönüşüm projelerimizde öz kaynak bağımsızlığı, şeffaf sözleşme yönetimi ve zamanında teslim taahhüdümüzün temel dayanağıdır.',
+      sectorStat1Value: '65+ Yıl',
+      sectorStat1Label: '1960’tan Beri İnşaat Kökeni',
+      sectorStat2Value: '10 Yıl',
+      sectorStat2Label: 'Göktürk Optik Faaliyeti',
+      sectorStat3Value: '3 Sektör',
+      sectorStat3Label: 'İnşaat · Sağlık · Tarım',
+      sectorItems: [
+        {
+          id: 'construction',
+          index: '01',
+          sector: 'İnşaat ve Kentsel Dönüşüm',
+          title: 'AB Yapı — Kentsel Dönüşüm ve Müteahhitlik',
+          location: 'Fatih · İstanbul',
+          tenure: '1960’tan Beri · 65+ Yıl',
+          description:
+            '6306 Sayılı Kanun kapsamında kentsel dönüşüm, kat karşılığı inşaat ve anahtar teslim müteahhitlik alanlarında TBDY 2018 standartlarına tam uyumlu, yüksek dayanımlı yapılar üretiyoruz.',
+          image: constructionSectorImg,
+          imageAlt: 'AB Yapı Fatih İstanbul kentsel dönüşüm ve modern konut mimarisi',
+        },
+        {
+          id: 'optical',
+          index: '02',
+          sector: 'Sağlık ve Optik Perakende',
+          title: 'Optichouse Optik Mağazası',
+          location: 'Göktürk · İstanbul',
+          tenure: '10 Yıldır Kesintisiz Faaliyet',
+          description:
+            'İstanbul Göktürk’te 10 yıldır aralıksız faaliyet gösteren optik mağazamız ile göz sağlığı ve seçkin perakende alanında yüksek hizmet standartları ve kurumsal süreklilik sağlıyoruz.',
+          image: optichouseSectorImg,
+          imageAlt: 'İstanbul Göktürk Optichouse optik mağazası mimari iç mekan görünümü',
+        },
+        {
+          id: 'agriculture',
+          index: '03',
+          sector: 'Tarım ve Tarımsal Yatırımlar',
+          title: 'Bölgesel Tarımsal Üretim Yatırımları',
+          location: 'Trabzon · Doğu Karadeniz',
+          tenure: 'Uzun Vadeli Öz Kaynak Yatırımı',
+          description:
+            'Doğu Karadeniz bölgesinde uzun vadeli öz kaynak anlayışıyla yönetilen sürdürülebilir tarımsal üretim yatırımlarımızla reel ekonomiye katkı sağlıyor, çok sektörlü sermaye yapımızı güçlendiriyoruz.',
+          image: agricultureSectorImg,
+          imageAlt: 'Doğu Karadeniz Trabzon bölgesinde sürdürülebilir tarımsal üretim arazileri',
+        },
+      ],
     },
     en: {
-      badge: 'Corporate Profile & Heritage',
-      title: 'A Safe Legacy Over Half a Century',
-      desc: '3 generations of construction and building experience from 1960 to the present, extending from the historical texture of Istanbul Fatih to modern urban transformation areas.',
-      historyTitle: 'WHO ARE WE? OUR HISTORY',
-      historySub: 'From Tradition to Future',
-      historyP1: "Our construction journey, whose foundations were laid in the 1960s with the vision of our founder Emin Ahmetbeyoglu, continues its well-established march in the sector with over half a century of experience. Under the leadership of our second-generation representatives Faruk Ahmetbeyoglu and our family elders; We have added permanent value to the texture of the city by signing dozens of qualified projects in the historical Fatih regions of Istanbul such as Laleli, Fatih, Kocamustafapasa, Silivrikapi, Samatya and Yedikule.",
-      historyP2: "By reading the changes in market dynamics correctly in the 2010s, we expanded our vision by directing our corporate investments to strategic sectors such as health and agriculture. Today, in line with this multi-faceted corporate experience and increasing sectoral demands, we are restructuring our construction brand as the third generation with a dynamic and innovative infrastructure suitable for the requirements of the age.",
-      historyQuote: '"We continue to build stronger from where we left off, blending the heritage of trust we received from the past with the technologies of the future."',
-      focusRegions: 'Our Focus Service Regions',
-      missionTitle: 'OUR MISSION',
-      missionText: 'To produce human-oriented projects that focus on structural safety and always raise living standards by combining our heritage with modern building standards.',
-      visionTitle: 'OUR VISION',
-      visionText: 'To be a reliable and deep-rooted brand that constructs high-quality, solid, earthquake-resistant and peaceful living spaces for our right holders by combining traditional construction culture with advanced building standards.',
-      qualityTitle: 'High Structural & Quality Assurance',
-      qualityText: 'Our projects are built in 1st class standards in full compliance with the most up-to-date earthquake and construction regulations.',
-      qualityCheck: '100% Static Compliance with TBDY 2018 Earthquake Regulations',
-      portfolioBadge: 'Our Historical Building Heritage',
-      portfolioTitle: '📍 COMPLETED IN LAST 40 YEARS',
-      portfolioDesc: 'Examples of our buildings successfully completed under the leadership of Emin and Faruk Ahmetbeyoglu in Istanbul Fatih region (Cerrahpasa, Kocamustafapasa, Silivrikapi, Aksaray, Haseki Sultan, Seyyid Omer, Sumbul Efendi).',
-      portfolioCount: 'Registered Address',
+      badge: 'Corporate Profile · Since 1960',
+      title: 'Over 65 Years of Trusted Heritage',
+      desc: 'Three generations of construction expertise spanning over 65 years since 1960, from the historic neighborhoods of Fatih to modern urban transformation projects in Istanbul.',
+      historyTitle: 'Who Are We? Corporate History',
+      historySub: 'From Tradition to Future · 3 Generations of Construction',
+      historyP1:
+        'Founded in 1960 through the vision of Emin Ahmetbeyoğlu, our construction legacy has maintained over 65 years of steady growth in Istanbul. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
+      historyP2:
+        'Reading evolving market dynamics in the 2010s, we expanded our long-term investments into strategic sectors including healthcare-optical retail and regional agriculture. Today, under third-generation management, Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) delivers earthquake-resistant, code-compliant buildings backed by multidisciplinary institutional strength.',
+      historyQuote:
+        '“Blending over 65 years of inherited trust with contemporary engineering standards, we continue to deliver durable and safe structures across Istanbul.”',
+      focusRegions: 'Core Service Neighborhoods (Fatih)',
+      missionTitle: 'Our Mission',
+      missionText:
+        'To unite over 65 years of construction heritage with modern engineering standards, producing human-centered, structurally resilient projects that elevate urban living.',
+      visionTitle: 'Our Vision',
+      visionText:
+        'To stand as a reliable, deeply rooted construction brand delivering high-quality, earthquake-resistant, and serene living spaces for property owners.',
+      qualityTitle: 'Structural & Quality Assurance',
+      qualityText:
+        'Every project is engineered and built to first-class material and workmanship standards in full compliance with current seismic and building regulations.',
+      qualityCheck: '100% Static Compliance with TBDY 2018 Earthquake Code',
+      portfolioBadge: 'Over 65 Years of Building Heritage',
+      portfolioTitle: 'Registered Reference Buildings Completed in Fatih',
+      portfolioDesc:
+        'Selected registered building addresses delivered since 1960 under the leadership of Emin and Faruk Ahmetbeyoğlu across Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer, and Sümbül Efendi.',
+      portfolioCount: 'Residences & Shops',
       searchPlaceholder: 'Search street or neighborhood...',
-      copySuccess: 'Copied!',
-      noResults: 'No completed project address found matching search criteria.',
-      portfolioNote: '* All listed buildings were constructed and delivered under the guarantee of AB Yapi / Ahmetbeyoglu Family.',
+      copySuccess: 'Copied',
+      copyTitle: 'Click to copy address',
+      noResults: 'No registered project address found matching your search.',
+      portfolioNote:
+        'All listed buildings were constructed and delivered under the assurance of AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) and the Ahmetbeyoğlu Family.',
       btnShowMap: 'Show Project Locations on Map',
       standardsBadge: 'Corporate Assurance & Transparency',
-      standardsTitle: 'Our Building Standards with 3 Generations of Experience',
-      standard1Title: 'Project-Approved Concrete Class & Raft Foundation',
-      standard1Text: 'Production fully compliant with project static calculations, soil surveys (e.g. C35, C40), and the latest TBDY 2018 standard.',
-      standard2Title: 'On-time Delivery Guarantee',
-      standard2Text: 'The delivery period committed in official flat sharing contracts and transparent site tracking model.',
-      standard3Title: 'Transparent Right Ownership',
-      standard3Text: 'Fair, clear and honest contract conditions for flat owners under Law No. 6306.',
-      btnContact: 'Contact Us for Urban Transformation & Project Meeting',
+      standardsTitle: 'Construction Standards Backed by 3 Generations',
+      standard1Title: 'C30+ Approved Concrete Class & Raft Foundation',
+      standard1Text:
+        'Production fully compliant with geotechnical surveys and static calculations using minimum C30 and higher concrete grades (C35, C40) with raft foundations under TBDY 2018.',
+      standard2Title: 'On-Time Delivery Commitment',
+      standard2Text:
+        'Strict adherence to contracted handover schedules in notarized land-share agreements with transparent site progress tracking.',
+      standard3Title: 'Transparent Property Ownership',
+      standard3Text:
+        'Fair, clear, and legally binding contract terms protecting flat owners under Law No. 6306.',
+      btnContact: 'Contact Us for Urban Transformation & Project Consultation',
+      sectorKicker: 'Multi-Sector Institutional Structure · Equity Strength',
+      sectorTitle: 'Areas of Operation & Sectoral Investments',
+      sectorDesc:
+        'AB Yapı reinforces over 65 years of construction and urban transformation experience since 1960 with long-term investments in healthcare-optical retail and regional agriculture.',
+      sectorAssuranceTitle: 'Multi-Sector Capital Structure & Financial Continuity',
+      sectorAssuranceDesc:
+        'Our balanced presence across construction, optical retail, and agriculture underpins equity independence, transparent contracting, and reliable on-time delivery across every building project.',
+      sectorStat1Value: '65+ Years',
+      sectorStat1Label: 'Construction Heritage Since 1960',
+      sectorStat2Value: '10 Years',
+      sectorStat2Label: 'Göktürk Optical Operations',
+      sectorStat3Value: '3 Sectors',
+      sectorStat3Label: 'Construction · Health · Agriculture',
+      sectorItems: [
+        {
+          id: 'construction',
+          index: '01',
+          sector: 'Construction & Urban Transformation',
+          title: 'AB Yapı — Urban Transformation & Contracting',
+          location: 'Fatih · Istanbul',
+          tenure: 'Since 1960 · 65+ Years',
+          description:
+            'Delivering earthquake-resistant residential and commercial buildings under Law No. 6306 through land-share development and turnkey contracting in full compliance with TBDY 2018.',
+          image: constructionSectorImg,
+          imageAlt: 'AB Yapı Fatih Istanbul urban transformation residential architecture',
+        },
+        {
+          id: 'optical',
+          index: '02',
+          sector: 'Healthcare & Optical Retail',
+          title: 'Optichouse Optical Store',
+          location: 'Göktürk · Istanbul',
+          tenure: '10 Years of Continuous Operation',
+          description:
+            'Operating continuously in Göktürk, Istanbul for 10 years, our optical store delivers high service standards, clinical precision, and institutional continuity in optical retail.',
+          image: optichouseSectorImg,
+          imageAlt: 'Optichouse optical store architectural interior in Göktürk Istanbul',
+        },
+        {
+          id: 'agriculture',
+          index: '03',
+          sector: 'Agriculture & Land Assets',
+          title: 'Regional Agricultural Production Investments',
+          location: 'Trabzon · Eastern Black Sea',
+          tenure: 'Long-Term Equity Investment',
+          description:
+            'Through long-term sustainable agricultural production investments in the Eastern Black Sea region, we contribute to the real economy and strengthen our multi-sector capital structure.',
+          image: agricultureSectorImg,
+          imageAlt: 'Sustainable terraced agricultural production slopes in Trabzon Eastern Black Sea',
+        },
+      ],
     },
     ar: {
-      badge: 'الملف التعريفي والماضي العريق',
-      title: 'إرث من الثقة يتجاوز نصف قرن',
-      desc: 'ثلاثة أجيال من الخبرة في البناء والتشييد منذ عام ١٩٦٠ وحتى اليوم، تمتد من النسيج التاريخي لمنطقة الفاتح بإسطنبول إلى مناطق التحول الحضري الحديثة.',
+      badge: 'الملف المؤسسي · منذ عام 1960',
+      title: 'أكثر من 65 عاماً من إرث الثقة',
+      desc: 'ثلاثة أجيال من الخبرة الإنشائية تمتد لأكثر من 65 عاماً منذ 1960، من الأحياء التاريخية في الفاتح إلى مشاريع التحول الحضري الحديثة في إسطنبول.',
       historyTitle: 'من نحن؟ تاريخ شركتنا',
-      historySub: 'من التقليد إلى المستقبل',
-      historyP1: "تأسست رحلتنا في البناء في ستينيات القرن الماضي برؤية مؤسسنا أمين أحمد بك أوغلو، وتستمر مسيرتنا العريقة في القطاع بأكثر من نصف قرن من الخبرة. تحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار عائلتنا؛ لقد أضفنا قيمة دائمة لنسيج المدينة من خلال تنفيذ عشرات المشاريع في مناطق الفاتح التاريخية في إسطنبول مثل لاليلي، الفاتح، كوجامصطفى باشا، سيليفريكابي، ساماتيا ويديكولي.",
-      historyP2: "من خلال قراءة التغيرات في ديناميكيات السوق بشكل صحيح في العقد الأول من القرن الحادي والعشرين، وجهنا استثماراتنا المؤسسية إلى قطاعات استراتيجية مثل الصحة والزراعة، ووسعنا رؤيتنا. اليوم، وبما يتماشى مع هذه الخبرة المؤسسية متعددة الأوجه والطلب المتزايد في القطاع، فإننا نعيد هيكلة علامتنا التجارية الإنشائية كجيل ثالث ببنية تحتية ديناميكية ومبتكرة تتناسب مع متطلبات العصر.",
-      historyQuote: '"نواصل الإنتاج بشكل أقوى من حيث توقفنا، ممتزجين بين إرث الثقة الذي تلقيناه من الماضي وتكنولوجيا المستقبل."',
-      focusRegions: 'مناطق الخدمة التي نركز عليها',
+      historySub: 'من الأصالة إلى المستقبل · خبرة 3 أجيال',
+      historyP1:
+        'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو، وتواصل حضورها الراسخ بخبرة تتجاوز 65 عاماً. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
+      historyP2:
+        'في العقد الثاني من الألفية، ووفق قراءة دقيقة لتحولات السوق، وسّعنا استثماراتنا طويلة الأمد نحو قطاعات استراتيجية مثل الصحة والبصريات والزراعة الإقليمية. واليوم، بقيادة الجيل الثالث، تواصل شركة Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) تشييد مبانٍ حديثة مقاومة للزلازل وفق أعلى المعايير الهندسية.',
+      historyQuote:
+        '«نمزج إرث الثقة الممتد لأكثر من 65 عاماً بالمعايير الهندسية الحديثة لمواصلة تشييد مبانٍ آمنة ومستدامة في إسطنبول.»',
+      focusRegions: 'أحياء الخدمة الرئيسية (الفاتح)',
       missionTitle: 'مهمتنا',
-      missionText: 'دمج الخبرة التي اكتسبناها من جذورنا مع معايير البناء الحديثة لإنتاج مشاريع تتمحور حول الإنسان، وتركز على السلامة الهيكلية وترتقي دائمًا بمستويات المعيشة.',
+      missionText:
+        'الجمع بين خبرة تتجاوز 65 عاماً ومعايير البناء الحديثة لتقديم مشاريع تتمحور حول الإنسان، وتضع السلامة الإنشائية في الصدارة، وترتقي بجودة الحياة.',
       visionTitle: 'رؤيتنا',
-      visionText: 'دمج ثقافة البناء التقليدية لدينا مع معايير البناء المتقدمة اليوم لبناء علامة تجارية موثوقة وعميقة تبني مساحات معيشية عالية الجودة ومتينة ومقاومة للزلازل وهادئة لأصحاب الحقوق.',
-      qualityTitle: 'الهيكل العالي وضمان الجودة',
-      qualityText: 'يتم بناء مشاريعنا وفقًا لمعايير الدرجة الأولى في الامتثال الكامل لأحدث لوائح الزلازل والبناء الحالية.',
-      qualityCheck: 'امتثال استاتيكي ١٠٠٪ لأنظمة الزلازل TBDY 2018',
-      portfolioBadge: 'تراثنا الإنشائي التاريخي',
-      portfolioTitle: '📍 مشاريعنا المنجزة خلال ٤٠ عاماً الماضية',
-      portfolioDesc: 'أمثلة على المباني التي تم الانتهاء منها بنجاح تحت قيادة أمين وفاروق أحمد بك أوغلو في منطقة الفاتح في إسطنبول (جرّاح باشا، كوجامصطفى باشا، سيليفريكابي، أكساراي، هاسكي سلطان، سيد عمر، سنبل أفندي).',
-      portfolioCount: 'عنوان مسجل',
-      searchPlaceholder: 'البحث عن شارع أو حي...',
-      copySuccess: 'تم النسخ!',
-      noResults: 'لم يتم العثور على عنوان مشروع مكتمل يطابق معايير البحث.',
-      portfolioNote: '* تم بناء وتسليم جميع المباني المدرجة تحت ضمان شركة إيه بي يابي وعائلة أحمد بك أوغلو.',
+      visionText:
+        'ترسيخ مكانة AB Yapı كعلامة إنشائية عريقة وموثوقة تبني مساحات معيشية عالية الجودة ومقاومة للزلازل ومستقرة لأصحاب الحقوق.',
+      qualityTitle: 'ضمان الجودة والسلامة الإنشائية',
+      qualityText:
+        'تُنفذ جميع مشاريعنا وفق معايير الدرجة الأولى للمواد والتنفيذ وبامتثال كامل لأحدث لوائح الزلازل والبناء المعتمدة.',
+      qualityCheck: 'امتثال إنشائي بنسبة 100% لكود الزلازل التركي TBDY 2018',
+      portfolioBadge: 'أكثر من 65 عاماً من الإرث العمراني',
+      portfolioTitle: 'مشاريعنا المرجعية المسجلة والمنجزة في الفاتح',
+      portfolioDesc:
+        'نماذج من العناوين المسجلة للمباني المنجزة منذ عام 1960 تحت قيادة أمين وفاروق أحمد بك أوغلو في أحياء الفاتح بإسطنبول (جراح باشا، كوجامصطفى باشا، سيليفريكابي، أكساراي، هاسكي سلطان، سيد عمر، سنبل أفندي).',
+      portfolioCount: 'وحدة سكنية وتجارية',
+      searchPlaceholder: 'ابحث باسم الشارع أو الحي...',
+      copySuccess: 'تم النسخ',
+      copyTitle: 'انقر لنسخ العنوان',
+      noResults: 'لم يتم العثور على عنوان مشروع مسجل يطابق معايير البحث.',
+      portfolioNote:
+        'تم تشييد وتسليم جميع المباني المدرجة بضمان شركة AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) وعائلة أحمد بك أوغلو.',
       btnShowMap: 'عرض مواقع المشاريع على الخريطة',
-      standardsBadge: 'شفافية الضمان المؤسسي',
-      standardsTitle: 'معايير البناء لدينا مع خبرة ٣ أجيال',
-      standard1Title: 'فئة الخرسانة حسب المشروع وأساسات لبشة',
-      standard1Text: 'مشاريع منفذة وفق الحسابات الإنشائية المعتمدة لكل بناء (مثل C35/C40) وتقارير فحص التربة وكود الزلازل.',
-      standard2Title: 'ضمان التسليم في الوقت المحدد',
-      standard2Text: 'فترة التسليم الملتزم بها في عقود تقاسم الشقق الرسمية ونموذج تتبع الموقع الشفاف.',
-      standard3Title: 'ملكية واضحة وشفافة لأصحاب الحقوق',
-      standard3Text: 'شروط عقد عادلة وواضحة وصادقة لمالكي الشقق بموجب القانون رقم 6306.',
-      btnContact: 'اتصل بنا للحصول على التحول الحضري واجتماع المشروع',
+      standardsBadge: 'الشفافية والضمان المؤسسي',
+      standardsTitle: 'معايير البناء لدينا بخبرة 3 أجيال',
+      standard1Title: 'خرسانة C30+ المعتمدة وأساسات الحصيرة',
+      standard1Text:
+        'تنفيذ مطابق بالكامل لتقارير فحص التربة والحسابات الإنشائية بخرسانة جاهزة لا تقل عن C30 وما فوق (C35، C40) وأساسات حصيرة وفق معيار TBDY 2018.',
+      standard2Title: 'الالتزام بالتسليم في الموعد المحدد',
+      standard2Text:
+        'الالتزام التام بالجدول الزمني الموثق في عقود البناء الرسمية مع نموذج متابعة شفاف لمراحل الموقع.',
+      standard3Title: 'شفافية كاملة في حقوق المالكين',
+      standard3Text:
+        'شروط تعاقدية عادلة وواضحة ومحمية قانونياً لمالكي الشقق بموجب القانون رقم 6306.',
+      btnContact: 'تواصل معنا لاستشارة التحول الحضري والمشاريع',
+      sectorKicker: 'هيكل مؤسسي متعدد القطاعات · متانة رأس المال',
+      sectorTitle: 'مجالات نشاطنا والاستثمارات القطاعية',
+      sectorDesc:
+        'تعزز شركة AB Yapı خبرتها الإنشائية الممتدة لأكثر من 65 عاماً منذ 1960 عبر استثمارات طويلة الأمد في قطاع الصحة والبصريات والإنتاج الزراعي الإقليمي.',
+      sectorAssuranceTitle: 'تنوع رأس المال والاستمرارية المالية',
+      sectorAssuranceDesc:
+        'يشكل حضورنا المتوازن في قطاعات البناء والبصريات والزراعة ركيزة أساسية للاستقلال المالي، والشفافية التعاقدية، والالتزام بالتسليم في المواعيد المحددة.',
+      sectorStat1Value: '+65 عاماً',
+      sectorStat1Label: 'خبرة إنشائية منذ 1960',
+      sectorStat2Value: '10 سنوات',
+      sectorStat2Label: 'نشاط البصريات في غوكتورك',
+      sectorStat3Value: '3 قطاعات',
+      sectorStat3Label: 'البناء · الصحة · الزراعة',
+      sectorItems: [
+        {
+          id: 'construction',
+          index: '01',
+          sector: 'البناء والتحول الحضري',
+          title: 'AB Yapı — التحول الحضري والمقاولات',
+          location: 'الفاتح · إسطنبول',
+          tenure: 'منذ 1960 · +65 عاماً',
+          description:
+            'تنفيذ مشاريع التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 ومعايير الزلازل TBDY 2018.',
+          image: constructionSectorImg,
+          imageAlt: 'مشاريع البناء والتحول الحضري لشركة AB Yapı في الفاتح إسطنبول',
+        },
+        {
+          id: 'optical',
+          index: '02',
+          sector: 'الصحة وتجارة البصريات',
+          title: 'متجر أوبتيك هاوس (Optichouse) للبصريات',
+          location: 'غوكتورك · إسطنبول',
+          tenure: '10 سنوات من النشاط المستمر',
+          description:
+            'متجرنا للبصريات الذي يعمل دون انقطاع منذ 10 سنوات في منطقة غوكتورك بإسطنبول، مقدماً أعلى معايير الخدمة والاستمرارية المؤسسية في قطاع العناية بالبصر.',
+          image: optichouseSectorImg,
+          imageAlt: 'التصميم الداخلي لمتجر أوبتيك هاوس للبصريات في غوكتورك إسطنبول',
+        },
+        {
+          id: 'agriculture',
+          index: '03',
+          sector: 'الزراعة والاستثمارات الزراعية',
+          title: 'استثمارات الإنتاج الزراعي الإقليمي',
+          location: 'طرابزون · شرق البحر الأسود',
+          tenure: 'استثمار مؤسسي طويل الأمد',
+          description:
+            'من خلال استثماراتنا الزراعية المستدامة طويلة الأجل في منطقة شرق البحر الأسود، نساهم في الاقتصاد الحقيقي ونعزز متانة هيكلنا الرأسمالي متعدد القطاعات.',
+          image: agricultureSectorImg,
+          imageAlt: 'أراضي الإنتاج الزراعي المستدام في طرابزون شرق البحر الأسود',
+        },
+      ],
     },
   };
 
@@ -178,21 +366,21 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
 
         <div className="bg-stone-900/90 p-6 rounded-xl border border-stone-800 text-center shrink-0 space-y-2">
           <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
-          <div className="text-[11px] text-stone-400 font-medium tracking-wider pt-1">
-            Alpaslan Beyoğlu Yapı Ltd. Şti.
+          <div className="text-[11px] text-stone-400 font-medium tracking-wide pt-1">
+            {companyInfo.fullName}
           </div>
         </div>
       </div>
 
       {/* Main History & Mission/Vision Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Biz Kimiz? Şirket Tarihçemiz (7 cols) */}
+        {/* Left Column: Corporate History */}
         <div className="lg:col-span-7 bg-white p-8 md:p-10 rounded-2xl border border-stone-200 space-y-6">
           <div className="border-b border-stone-200 pb-5 space-y-1">
             <span className="text-xs font-medium text-teal-800">
               {activeTrans.historySub}
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit">
+            <h2 className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
               {activeTrans.historyTitle}
             </h2>
           </div>
@@ -208,21 +396,21 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             </blockquote>
           </div>
 
-          {/* Focus Regions as Unboxed Clean Text */}
+          {/* Focus Neighborhoods as Unboxed Clean Text */}
           <div className="pt-3 border-t border-stone-200 space-y-1.5">
             <div className="text-xs font-semibold text-stone-500">
               {activeTrans.focusRegions}
             </div>
             <p className="text-xs text-stone-700 leading-relaxed">
-              Laleli · Fatih · Kocamustafapaşa · Silivrikapı · Samatya · Yedikule · Cerrahpaşa · Aksaray · Haseki Sultan · Seyyid Ömer · Sümbül Efendi
+              Laleli · Kocamustafapaşa · Silivrikapı · Samatya · Yedikule · Cerrahpaşa · Aksaray · Haseki Sultan · Seyyid Ömer · Sümbül Efendi
             </p>
           </div>
         </div>
 
-        {/* Right Column: Misyon, Vizyon, Kalite Güvencesi (5 cols) */}
+        {/* Right Column: Mission, Vision & Quality Assurance */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white p-7 rounded-2xl border border-stone-200 space-y-2.5">
-            <span className="text-xs font-mono text-stone-400">01</span>
+            <span className="text-xs font-mono text-stone-400 tabular-nums">01</span>
             <h3 className="text-lg font-bold text-stone-950 font-outfit">
               {activeTrans.missionTitle}
             </h3>
@@ -232,7 +420,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           </div>
 
           <div className="bg-white p-7 rounded-2xl border border-stone-200 space-y-2.5">
-            <span className="text-xs font-mono text-stone-400">02</span>
+            <span className="text-xs font-mono text-stone-400 tabular-nums">02</span>
             <h3 className="text-lg font-bold text-stone-950 font-outfit">
               {activeTrans.visionTitle}
             </h3>
@@ -256,27 +444,184 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         </div>
       </div>
 
-      {/* Dedicated Section: Son 40 Yılda Ürettiklerimiz */}
-      <section className="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-slate-200/90 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-100 pb-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full text-xs font-bold uppercase tracking-wider border border-amber-200">
-              <History className="w-3.5 h-3.5 text-amber-600" />
-              <span>{activeTrans.portfolioBadge}</span>
+      {/* Areas of Operation & Sectoral Investments (3-Column Institutional Showcase) */}
+      <section
+        aria-labelledby="sectoral-investments-heading"
+        className="space-y-8"
+      >
+        <Reveal duration={600} yOffset={24}>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stone-200 pb-5">
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="text-xs font-medium text-teal-800">
+                {activeTrans.sectorKicker}
+              </span>
+              <h2
+                id="sectoral-investments-heading"
+                className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight"
+              >
+                {activeTrans.sectorTitle}
+              </h2>
             </div>
-            <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 font-outfit">
+            <p className="text-xs sm:text-sm text-stone-600 max-w-xl leading-relaxed">
+              {activeTrans.sectorDesc}
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {activeTrans.sectorItems.map((item, idx) => {
+            const hasError = !!sectorImgErrors[item.id];
+            const FallbackIcon =
+              item.id === 'construction'
+                ? Building2
+                : item.id === 'optical'
+                ? Eye
+                : Sprout;
+
+            return (
+              <Reveal
+                key={item.id}
+                as="article"
+                delay={idx * 90}
+                duration={600}
+                yOffset={26}
+                className="h-full"
+              >
+                <div className="h-full bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between group">
+                  {/* Editorial 4:3 Sector Photography */}
+                  <div className="relative aspect-4/3 bg-stone-900 overflow-hidden border-b border-stone-200">
+                    {!hasError ? (
+                      <>
+                        <img
+                          src={item.image}
+                          alt={item.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setSectorImgErrors((prev) => ({ ...prev, [item.id]: true }))
+                          }
+                          className="w-full h-full object-cover object-center card-image-zoom"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"
+                        />
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs text-stone-100">
+                          <span className="font-mono text-amber-400 font-semibold tabular-nums">
+                            {item.index} · {item.location}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-stone-900 to-stone-800 text-stone-200 space-y-2">
+                        <FallbackIcon className="w-8 h-8 text-amber-500" aria-hidden="true" />
+                        <span className="text-xs font-mono text-amber-400 tabular-nums">
+                          {item.index} · {item.location}
+                        </span>
+                        <span className="text-sm font-semibold">{item.title}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Clean Institutional Prose */}
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-stone-500 font-medium">
+                        <span className="text-teal-800 font-semibold">{item.sector}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">{item.tenure}</span>
+                      </div>
+
+                      <h3 className="text-lg md:text-xl font-bold text-stone-950 font-outfit leading-snug">
+                        {item.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-stone-100 flex items-center gap-2 text-xs text-stone-700 font-medium">
+                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
+                      <span>{item.location}</span>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {/* Institutional Equity & Multi-Sector Continuity Strip */}
+        <Reveal duration={600} yOffset={22}>
+          <div className="bg-[#111315] text-stone-100 rounded-2xl border border-stone-800 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-500">
+                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{activeTrans.sectorAssuranceTitle}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                {activeTrans.sectorAssuranceDesc}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-3 divide-x divide-stone-800 border-t lg:border-t-0 lg:border-l border-stone-800 pt-4 lg:pt-0 lg:pl-6 shrink-0">
+              <div className="pr-4 sm:pr-6">
+                <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
+                  {activeTrans.sectorStat1Value}
+                </div>
+                <div className="text-[11px] text-stone-400 mt-0.5">
+                  {activeTrans.sectorStat1Label}
+                </div>
+              </div>
+              <div className="px-4 sm:px-6">
+                <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
+                  {activeTrans.sectorStat2Value}
+                </div>
+                <div className="text-[11px] text-stone-400 mt-0.5">
+                  {activeTrans.sectorStat2Label}
+                </div>
+              </div>
+              <div className="pl-4 sm:pl-6">
+                <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
+                  {activeTrans.sectorStat3Value}
+                </div>
+                <div className="text-[11px] text-stone-400 mt-0.5">
+                  {activeTrans.sectorStat3Label}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Registered Fatih Reference Buildings (Unified Stone / Obsidian Architecture) */}
+      <section
+        aria-labelledby="registered-buildings-heading"
+        className="bg-white p-8 md:p-10 rounded-2xl border border-stone-200 space-y-8"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200 pb-6">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="text-xs font-medium text-teal-800">
+              {activeTrans.portfolioBadge}
+            </span>
+            <h2
+              id="registered-buildings-heading"
+              className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight"
+            >
               {activeTrans.portfolioTitle}
             </h2>
-            <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
               {activeTrans.portfolioDesc}
             </p>
           </div>
 
-          <div className="bg-slate-900 text-white p-4 rounded-2xl text-center shrink-0 border border-slate-800">
-            <div className="text-2xl md:text-3xl font-black text-amber-400 font-outfit">
-              {HISTORICAL_PROJECTS.length}+
+          <div className="bg-[#111315] text-white px-5 py-4 rounded-xl text-center shrink-0 border border-stone-800">
+            <div className="text-2xl md:text-3xl font-bold text-amber-400 font-outfit tabular-nums">
+              120+
             </div>
-            <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-300">
+            <div className="text-[11px] font-medium text-stone-400 mt-0.5">
               {activeTrans.portfolioCount}
             </div>
           </div>
@@ -284,16 +629,15 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
 
         {/* Filter and Search Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Neighborhood Pill Filters */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
             {neighborhoods.map((nh) => (
               <button
                 key={nh}
                 onClick={() => setSelectedNeighborhood(nh)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedNeighborhood === nh
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    ? 'bg-[#111315] text-white'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 hover:text-stone-950'
                 }`}
               >
                 {nh === 'Tümü' ? (language === 'tr' ? 'Tümü' : language === 'ar' ? 'الكل' : 'All') : nh}
@@ -301,15 +645,17 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             ))}
           </div>
 
-          {/* Search Box */}
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search
+              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
               type="text"
               placeholder={activeTrans.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/50"
+              className="w-full pl-9 pr-4 py-2 bg-[#FAF9F6] border border-stone-300 rounded-lg text-xs text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:border-teal-800 font-medium"
             />
           </div>
         </div>
@@ -317,45 +663,49 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         {/* Interactive Address Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {filteredProjects.map((proj) => (
-            <div
+            <button
               key={proj.id}
+              type="button"
               onClick={() => handleCopyAddress(proj)}
-              className="bg-slate-50 hover:bg-teal-50/60 border border-slate-200 hover:border-teal-300 rounded-2xl p-3.5 transition-all cursor-pointer group flex items-start gap-2.5 shadow-xs hover:shadow-md relative"
-              title="Adresi kopyalamak için tıklayın"
+              className="text-left bg-[#FAF9F6] hover:bg-white border border-stone-200 hover:border-stone-400 rounded-xl p-3.5 transition-colors cursor-pointer group flex items-start gap-2.5 press-feedback"
+              title={activeTrans.copyTitle}
             >
-              <div className="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
-                <MapPin className="w-4 h-4 fill-red-500 text-white" />
+              <div className="w-7 h-7 rounded-lg bg-stone-200/70 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#111315] group-hover:text-amber-400 transition-colors">
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0 space-y-0.5">
-                <p className="text-xs font-bold text-slate-800 group-hover:text-teal-900 leading-snug break-words">
+                <p className="text-xs font-semibold text-stone-900 group-hover:text-teal-900 leading-snug break-words">
                   {proj.address}
                 </p>
-                <div className="text-[10px] text-slate-500 font-medium">
-                  {proj.neighborhood} • {proj.district}
+                <div className="text-[11px] text-stone-500 font-medium">
+                  {proj.neighborhood} · {proj.district}
                 </div>
               </div>
-              {copiedId === proj.id ? (
-                <span className="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded font-bold animate-pulse shrink-0">
+              {copiedId === proj.id && (
+                <span className="text-[10px] bg-teal-800 text-white px-2 py-0.5 rounded font-semibold shrink-0">
                   {activeTrans.copySuccess}
                 </span>
-              ) : null}
-            </div>
+              )}
+            </button>
           ))}
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-slate-500 text-xs">
+          <div className="text-center py-10 bg-[#FAF9F6] rounded-xl border border-stone-200 text-stone-500 text-xs">
             {activeTrans.noResults}
           </div>
         )}
 
-        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+        <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-600">
           <span>{activeTrans.portfolioNote}</span>
           <button
-            onClick={() => setActiveTab('map')}
-            className="text-teal-700 hover:text-teal-800 font-bold inline-flex items-center gap-1.5 self-end sm:self-auto cursor-pointer"
+            onClick={() => {
+              setActiveTab('map');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-teal-800 hover:text-teal-700 font-semibold inline-flex items-center gap-1.5 self-end sm:self-auto cursor-pointer whitespace-nowrap shrink-0"
           >
-            <MapPin className="w-4 h-4 text-teal-600" />
+            <MapPin className="w-4 h-4 text-amber-600" aria-hidden="true" />
             <span>{activeTrans.btnShowMap}</span>
           </button>
         </div>
@@ -367,14 +717,14 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           <span className="text-xs font-medium text-amber-500">
             {activeTrans.standardsBadge}
           </span>
-          <h2 className="text-2xl md:text-3xl font-bold font-outfit text-white">
+          <h2 className="text-2xl md:text-3xl font-bold font-outfit text-white tracking-tight">
             {activeTrans.standardsTitle}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
-            <span className="text-xs font-mono text-stone-400">01</span>
+            <span className="text-xs font-mono text-stone-400 tabular-nums">01</span>
             <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard1Title}</h3>
             <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard1Text}
@@ -382,7 +732,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           </div>
 
           <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
-            <span className="text-xs font-mono text-stone-400">02</span>
+            <span className="text-xs font-mono text-stone-400 tabular-nums">02</span>
             <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard2Title}</h3>
             <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard2Text}
@@ -390,7 +740,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           </div>
 
           <div className="bg-stone-900 p-6 rounded-xl border border-stone-800 space-y-2">
-            <span className="text-xs font-mono text-stone-400">03</span>
+            <span className="text-xs font-mono text-stone-400 tabular-nums">03</span>
             <h3 className="font-bold text-base text-white font-outfit">{activeTrans.standard3Title}</h3>
             <p className="text-xs text-stone-300 leading-relaxed">
               {activeTrans.standard3Text}
@@ -404,7 +754,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
               setActiveTab('contact');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors text-xs md:text-sm inline-flex items-center gap-2 cursor-pointer"
+            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-6 py-3 rounded-lg transition-colors text-xs md:text-sm inline-flex items-center gap-2 cursor-pointer press-feedback"
           >
             <span>{activeTrans.btnContact}</span>
           </button>

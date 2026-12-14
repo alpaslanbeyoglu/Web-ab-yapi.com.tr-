@@ -61,13 +61,13 @@ export const Projects: React.FC<ProjectsProps> = ({
       <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
         <div className="max-w-2xl space-y-3">
           <div className="text-xs font-medium text-amber-500">
-            Fatih Suriçi · Tamamlanan ve Devam Eden Yapılar
+            Fatih Suriçi · 1960’tan Bugüne 65+ Yıllık Yapı Birikimi
           </div>
           <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
-            AB Yapı Proje & Lokasyon Rehberi
+            AB Yapı Proje ve Lokasyon Rehberi
           </h1>
           <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
-            Fatih bölgesinde inşa ettiğimiz ve teslim ettiğimiz yapılarımızın kesin sokak adresleri ve coğrafi koordinatları.
+            Fatih bölgesinde inşa edip teslim ettiğimiz yapılarımızın kesin sokak adresleri ve coğrafi koordinatları.
           </p>
         </div>
       </div>
@@ -284,28 +284,28 @@ export const Projects: React.FC<ProjectsProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5 border-t border-stone-800 text-xs">
             <div className="space-y-1">
-              <div className="font-mono text-amber-500 font-semibold">01 · ZEMİN &amp; İKSA</div>
+              <div className="font-mono text-amber-500 font-semibold tabular-nums">01 · Zemin ve İksa</div>
               <div className="font-semibold text-white">Kuyu Temel &amp; Fore Kazık</div>
               <p className="text-stone-400 leading-relaxed">
                 Komşu binaları sarsmadan emniyete alan geoteknik onaylı iksa sistemleri.
               </p>
             </div>
             <div className="space-y-1">
-              <div className="font-mono text-amber-500 font-semibold">02 · TAŞIYICI SİSTEM</div>
+              <div className="font-mono text-amber-500 font-semibold tabular-nums">02 · Taşıyıcı Sistem</div>
               <div className="font-semibold text-white">Radye Temel &amp; C30/C35+</div>
               <p className="text-stone-400 leading-relaxed">
                 B420C nervürlü demir, 135° sık etriye ve Yapı Denetim şahit numuneli beton.
               </p>
             </div>
             <div className="space-y-1">
-              <div className="font-mono text-amber-500 font-semibold">03 · KABA &amp; DUVAR</div>
+              <div className="font-mono text-amber-500 font-semibold tabular-nums">03 · Kaba Yapı ve Duvar</div>
               <div className="font-semibold text-white">Kirişli Plak &amp; Gazbeton</div>
               <p className="text-stone-400 leading-relaxed">
                 TBDY 2018 rijit çerçeve döşeme, hafif duvar ve kürlenmiş betonarme karkas.
               </p>
             </div>
             <div className="space-y-1">
-              <div className="font-mono text-amber-500 font-semibold">04 · İNCE &amp; YALITIM</div>
+              <div className="font-mono text-amber-500 font-semibold tabular-nums">04 · İnce İşler ve Yalıtım</div>
               <div className="font-semibold text-white">Bohçalama, Şap &amp; İskan</div>
               <p className="text-stone-400 leading-relaxed">
                 Çift kat temel membranı, banyo pah bandı, akustik şilteli şap ve iskan teslimi.

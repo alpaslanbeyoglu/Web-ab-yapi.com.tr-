@@ -31,24 +31,25 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero / Header
     'hero.badge': 'Fatih Kentsel Dönüşüm & İnşaat',
     'hero.title': 'AB Yapı - Fatih Kentsel Dönüşüm ve Güvenli Yapı Çözümleri',
-    'hero.desc': '6306 sayılı kanun kapsamında Fatih\'te kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmeti veriyoruz.',
-    'hero.highlight': 'Kendi mahallenizde yaptığımız işleri görün.',
+    'hero.desc': '6306 Sayılı Kanun kapsamında Fatih’te kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmeti veriyoruz.',
+    'hero.highlight': 'Kendi mahallenizde tamamladığımız yapıları inceleyin.',
     'hero.btnProjects': 'Projelerimiz',
     'hero.btnMap': 'İnteraktif Proje Haritası',
     'hero.btnAI': 'AI Dönüşüm Danışmanı',
 
     // Stats Bar
     'stats.halfUs': 'Yarısı Bizden Hibe + Kredi + Taşınma',
-    'stats.totalProjects': 'Fatih\'te Tamamlanan Yapılarımız',
+    'stats.totalProjects': 'Fatih’te Anahtar Teslim Tamamlanan',
     'stats.rentAssistance': 'Bakanlık Güncel Uygulama Esasları',
     'stats.safety': 'C30+ Beton & Radye Temel',
     'stats.safetyTitle': '%100 Güven',
 
     // Home / Projects section
     'home.projectsTitle': 'Projelerimiz & Şantiyelerimiz',
-    'home.projectsSubtitle': 'Fatih\'te Tamamlanan Eserlerimiz',
+    'home.projectsSubtitle': 'Fatih’te Tamamlanan Yapılarımız',
     'home.viewAll': 'Tüm Projeleri Gör',
     'home.completed': 'Teslim Edildi',
+    'home.ongoing': 'Devam Ediyor',
     'home.direction': 'Yol Tarifi Al',
     'home.map': 'Harita',
 
@@ -96,7 +97,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Stats Bar
     'stats.halfUs': 'Half is from Us Grant + Credit + Moving',
-    'stats.totalProjects': 'Completed in Fatih',
+    'stats.totalProjects': 'Delivered Turnkey in Fatih',
     'stats.rentAssistance': 'Official Ministry Guidelines',
     'stats.safety': 'C30+ Concrete & Raft Foundation',
     'stats.safetyTitle': '100% Secure',
@@ -106,11 +107,12 @@ const translations: Record<Language, Record<string, string>> = {
     'home.projectsSubtitle': 'Our Completed Works in Fatih',
     'home.viewAll': 'View All Projects',
     'home.completed': 'Delivered',
+    'home.ongoing': 'Ongoing',
     'home.direction': 'Get Directions',
     'home.map': 'Map',
 
     // Footer
-    'footer.desc': 'AB Yapi is a corporate construction company producing urban transformation, high-security residential and commercial projects in Fatih and across Istanbul.',
+    'footer.desc': 'AB Yapı is a corporate construction company producing urban transformation, high-security residential and commercial projects in Fatih and across Istanbul.',
     'footer.aboutTitle': 'About Us & Work Principles',
     'footer.quickAccess': 'Quick Access',
     'footer.serviceTitle': 'Legislation & Service',
@@ -123,7 +125,7 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.cookies': 'Cookie Policy',
 
     // General Office Translation
-    'office.name': 'AB Yapi Kocamustafapasa Office',
+    'office.name': 'AB Yapı Kocamustafapaşa Office',
     'office.tag': 'OUR OFFICE',
   },
   ar: {
@@ -153,16 +155,17 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Stats Bar
     'stats.halfUs': 'منحة حكومية وقرض ودعم انتقال',
-    'stats.totalProjects': 'منجزة في الفاتح',
+    'stats.totalProjects': 'تم تسليمها في الفاتح',
     'stats.rentAssistance': 'وفق لوائح الوزارة الرسمية',
     'stats.safety': 'خرسانة C30+ وأساس حصيري',
-    'stats.safetyTitle': 'آمن ١٠٠٪',
+    'stats.safetyTitle': 'آمن 100%',
 
     // Home / Projects section
     'home.projectsTitle': 'مشاريعنا ومواقع البناء لدينا',
     'home.projectsSubtitle': 'أعمالنا المنجزة في الفاتح',
     'home.viewAll': 'عرض جميع المشاريع',
     'home.completed': 'تم التسليم',
+    'home.ongoing': 'قيد التنفيذ',
     'home.direction': 'احصل على الاتجاهات',
     'home.map': 'الخريطة',
 

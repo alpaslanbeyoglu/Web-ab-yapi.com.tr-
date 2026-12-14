@@ -88,12 +88,22 @@ export const Home: React.FC<HomeProps> = ({
               className="lg:col-span-6 pt-7 pb-2 sm:py-12 lg:py-16 lg:pr-12 flex flex-col justify-center space-y-4 sm:space-y-5"
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-400 font-medium">
-                <span>Fatih, İstanbul</span>
-                <span aria-hidden="true">·</span>
-                <span>6306 Sayılı Kanun</span>
+                <span>
+                  {language === 'tr' ? 'Fatih, İstanbul' : language === 'ar' ? 'الفاتح، إسطنبول' : 'Fatih, Istanbul'}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  <CountUpNumber target={1960} formatLocale="" suffix="'tan Beri" duration={1500} />
+                  {language === 'tr' ? '6306 Sayılı Kanun' : language === 'ar' ? 'القانون رقم 6306' : 'Law No. 6306'}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">
+                  {language === 'tr' ? (
+                    <CountUpNumber target={65} suffix="+ Yıllık Tecrübe (1960)" duration={1500} />
+                  ) : language === 'ar' ? (
+                    <CountUpNumber target={65} prefix="+" suffix=" عاماً من الخبرة (1960)" duration={1500} />
+                  ) : (
+                    <CountUpNumber target={65} suffix="+ Years Heritage (Since 1960)" duration={1500} />
+                  )}
                 </span>
               </div>
 
@@ -120,7 +130,7 @@ export const Home: React.FC<HomeProps> = ({
                   }}
                   className="w-full sm:w-auto min-h-[48px] bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white font-semibold px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 text-sm cursor-pointer whitespace-nowrap shrink-0 press-feedback"
                 >
-                  <span>{t('hero.btnProjects')} ({projects.length})</span>
+                  <span>{t('hero.btnProjects')}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
 
@@ -178,7 +188,11 @@ export const Home: React.FC<HomeProps> = ({
                 />
                 <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-100">
                   <span className="font-medium drop-shadow-xs">
-                    Fatih Suriçi · Depreme Dayanıklı Konut Mimarisi
+                    {language === 'tr'
+                      ? 'Fatih Suriçi · Depreme Dayanıklı Konut Mimarisi'
+                      : language === 'ar'
+                      ? 'الفاتح التاريخي · عمارة سكنية مقاومة للزلازل'
+                      : 'Historic Fatih · Earthquake-Resistant Residential Architecture'}
                   </span>
                   <button
                     onClick={() => {
@@ -198,7 +212,7 @@ export const Home: React.FC<HomeProps> = ({
           {/* 4-Column Architectural Proof Strip with Count-Up Animations (~1.5s ease-out) */}
           <div className="border-t border-stone-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-stone-800">
             <div className="py-4 sm:py-5 pr-3 lg:pr-6">
-              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit">
+              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
                 <CountUpNumber target={1875000} prefix="₺" duration={1500} />
               </div>
               <p className="text-xs text-stone-400 mt-1">
@@ -207,8 +221,14 @@ export const Home: React.FC<HomeProps> = ({
             </div>
 
             <div className="py-4 sm:py-5 pl-3 sm:px-4 lg:px-6">
-              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit">
-                <CountUpNumber target={projects.length} suffix=" Proje" duration={1500} />
+              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit tabular-nums leading-snug">
+                {language === 'tr' ? (
+                  <CountUpNumber target={120} suffix="+ Konut ve İş Yeri" duration={1500} />
+                ) : language === 'ar' ? (
+                  <CountUpNumber target={120} prefix="+" suffix=" وحدة سكنية وتجارية" duration={1500} />
+                ) : (
+                  <CountUpNumber target={120} suffix="+ Residences & Shops" duration={1500} />
+                )}
               </div>
               <p className="text-xs text-stone-400 mt-1">
                 {t('stats.totalProjects')}
@@ -216,8 +236,14 @@ export const Home: React.FC<HomeProps> = ({
             </div>
 
             <div className="py-4 sm:py-5 pr-3 lg:px-6">
-              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit">
-                <CountUpNumber target={1960} formatLocale="" suffix="'tan Beri" duration={1500} />
+              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
+                {language === 'tr' ? (
+                  <CountUpNumber target={65} suffix="+ Yıl (1960)" duration={1500} />
+                ) : language === 'ar' ? (
+                  <CountUpNumber target={65} prefix="+" suffix=" عاماً (1960)" duration={1500} />
+                ) : (
+                  <CountUpNumber target={65} suffix="+ Years (1960)" duration={1500} />
+                )}
               </div>
               <p className="text-xs text-stone-400 mt-1">
                 TBDY 2018 · {t('stats.safety')}
@@ -225,11 +251,19 @@ export const Home: React.FC<HomeProps> = ({
             </div>
 
             <div className="py-4 sm:py-5 pl-3 sm:pl-4 lg:pl-6">
-              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit">
-                <CountUpNumber target={50} prefix="%" suffix=" + 1" duration={1500} />
+              <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
+                {language === 'tr' ? (
+                  <CountUpNumber target={50} prefix="%" suffix="+1" duration={1500} />
+                ) : (
+                  <CountUpNumber target={50} suffix="%+1" duration={1500} />
+                )}
               </div>
               <p className="text-xs text-stone-400 mt-1">
-                6306 Sayılı Kanun Salt Çoğunluk
+                {language === 'tr'
+                  ? '6306 Sayılı Kanun Salt Çoğunluk'
+                  : language === 'ar'
+                  ? 'الأغلبية البسيطة وفق القانون رقم 6306'
+                  : 'Law No. 6306 Simple Majority'}
               </p>
             </div>
           </div>
@@ -311,7 +345,7 @@ export const Home: React.FC<HomeProps> = ({
                 {language === 'tr'
                   ? 'Fatih genelinde arsa payı sahiplerinin %50+1 salt çoğunluk kararından riskli yapı tespitine, Yarısı Bizden başvuru sürecinden noter onaylı şeffaf kat paylaşım sözleşmelerine kadar tüm aşamaları hukuki ve teknik güvenceyle yönetiyoruz.'
                   : language === 'ar'
-                  ? 'ندير جميع مراحل التحول الحضري في الفاتح بشفافية تامة من قرار الأغلبية ٥٠٪+١ إلى فحص المباني وعقود الشراكة الموثقة.'
+                  ? 'ندير جميع مراحل التحول الحضري في الفاتح بشفافية تامة من قرار الأغلبية 50%+1 إلى فحص المباني وعقود الشراكة الموثقة.'
                   : 'We manage every stage across Fatih from 50%+1 majority resolutions and licensed risk assessments to transparent notarized land-share agreements.'}
               </p>
             </div>
@@ -449,7 +483,9 @@ export const Home: React.FC<HomeProps> = ({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500">01 · ZEMİN & TEMEL</span>
+                  <span className="text-xs font-mono text-amber-500 tabular-nums">
+                    {language === 'tr' ? '01 · Zemin & Temel' : language === 'ar' ? '01 · التربة والأساس' : '01 · Soil & Foundation'}
+                  </span>
                   <Layers className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
                 </div>
                 <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'foundation' ? 'text-white' : 'text-stone-950'}`}>
@@ -475,7 +511,9 @@ export const Home: React.FC<HomeProps> = ({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500">02 · STATİK ÇEKİRDEK</span>
+                  <span className="text-xs font-mono text-amber-500 tabular-nums">
+                    {language === 'tr' ? '02 · Statik Çekirdek' : language === 'ar' ? '02 · النواة الإنشائية' : '02 · Structural Core'}
+                  </span>
                   <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
                 </div>
                 <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'core' ? 'text-white' : 'text-stone-950'}`}>
@@ -501,7 +539,9 @@ export const Home: React.FC<HomeProps> = ({
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500">03 · CEPHE & YALITIM</span>
+                  <span className="text-xs font-mono text-amber-500 tabular-nums">
+                    {language === 'tr' ? '03 · Cephe & Yalıtım' : language === 'ar' ? '03 · الواجهة والعزل' : '03 · Facade & Insulation'}
+                  </span>
                   <Compass className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
                 </div>
                 <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'facade' ? 'text-white' : 'text-stone-950'}`}>
@@ -528,7 +568,13 @@ export const Home: React.FC<HomeProps> = ({
         <Reveal duration={600} yOffset={26}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 pb-4">
             <div className="space-y-1">
-              <span className="text-xs font-medium text-teal-800">Fatih Suriçi Referans Yapılar</span>
+              <span className="text-xs font-medium text-teal-800">
+                {language === 'tr'
+                  ? 'Fatih Suriçi Referans Yapılar'
+                  : language === 'ar'
+                  ? 'مشاريع مرجعية في الفاتح التاريخي'
+                  : 'Historic Fatih Reference Buildings'}
+              </span>
               <h2 id="home-projects-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
                 {t('home.projectsSubtitle')}
               </h2>
@@ -540,7 +586,7 @@ export const Home: React.FC<HomeProps> = ({
               }}
               className="text-xs font-semibold text-stone-800 hover:text-teal-800 inline-flex items-center gap-1 cursor-pointer shrink-0 whitespace-nowrap press-feedback"
             >
-              <span>{t('home.viewAll')} ({projects.length})</span>
+              <span>{t('home.viewAll')}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -570,7 +616,7 @@ export const Home: React.FC<HomeProps> = ({
                     <span>{project.neighborhood}</span>
                     <span aria-hidden="true">·</span>
                     <span className="text-teal-800 font-medium">
-                      {project.status === 'completed' ? t('home.completed') : 'Devam Ediyor'}
+                      {project.status === 'completed' ? t('home.completed') : t('home.ongoing')}
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-stone-950 font-outfit">
@@ -599,7 +645,11 @@ export const Home: React.FC<HomeProps> = ({
         <div className="bg-[#111315] text-stone-100 rounded-2xl p-8 md:p-10 border border-stone-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <span className="text-xs font-medium text-amber-500">
-              6306 Sayılı Kanun · Mevzuat & Süreç Danışmanlığı
+              {language === 'tr'
+                ? '6306 Sayılı Kanun · Mevzuat ve Süreç Danışmanlığı'
+                : language === 'ar'
+                ? 'القانون رقم 6306 · استشارات التشريعات والإجراءات'
+                : 'Law No. 6306 · Legislation & Process Advisory'}
             </span>
             <h2 className="text-2xl md:text-3xl font-bold font-outfit text-white tracking-tight">
               {language === 'tr' ? 'Binanızın Kentsel Dönüşüm Şartlarını Öğrenin' : language === 'ar' ? 'تعرف على شروط التحول الحضري لمبناك' : 'Learn the Urban Transformation Conditions of Your Building'}
@@ -608,7 +658,7 @@ export const Home: React.FC<HomeProps> = ({
               {language === 'tr'
                 ? '%50+1 çoğunluk kararı, hibe ve geri ödemeli kredi şartları ile resmi dönüşüm süreçleri hakkında uzman danışmanımızdan anında bilgi alın.'
                 : language === 'ar'
-                ? 'احصل على معلومات فورية حول قرار الأغلبية ٥٠٪+١، وشروط المنح والقروض وإجراءات التحول الرسمية.'
+                ? 'احصل على معلومات فورية حول قرار الأغلبية 50%+1، وشروط المنح والقروض وإجراءات التحول الرسمية.'
                 : 'Get instant information about the 50%+1 majority decision, grant and loan conditions, and official transformation procedures.'}
             </p>
           </div>

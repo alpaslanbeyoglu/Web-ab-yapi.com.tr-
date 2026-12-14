@@ -461,14 +461,14 @@ export const INITIAL_PROJECTS: Project[] = [
 export const INITIAL_GUIDES: GuideArticle[] = [
   {
     id: 'guide-1',
-    title: '6306 Sayılı Kentsel Dönüşüm Kanunu ve 50%+1 Çoğunluk Kuralı',
+    title: '6306 Sayılı Kentsel Dönüşüm Kanunu ve %50+1 Çoğunluk Kuralı',
     category: 'Yasal Mevzuat',
     lawReference: '6306 Sayılı Kanun Madde 6 / Resmi Gazete Düzenlemesi',
     date: '2026-08-15',
-    summary: 'Yapılan son yasal düzenlemeler ile binasını yenilemek isteyen kat malikleri için karar alma süreçleri kolaylaştırıldı.',
+    summary: 'Yapılan son yasal düzenlemeler ile binasını yenilemek isteyen kat malikleri için karar alma süreçleri hızlandırılmıştır.',
     content: `İstanbul'daki yapı stoğunun depreme dayanıklı hale getirilmesi amacıyla yürürlüğe giren 6306 Sayılı Kanun kapsamındaki en kritik değişiklik karar alma oranlarında yapılmıştır.
 
-Eski mevzuatta aranan 2/3 hisse çoğunluğu kuralı, yapılan yeni düzenleme ile 'Salt Çoğunluk' yani hisse oranının %50 + 1'ine düşürülmüştür. Bu sayede bir veya birkaç kat malikinin süreci tıkamasının önüne geçilmiştir.
+Eski mevzuatta aranan 2/3 hisse çoğunluğu kuralı, yapılan yeni düzenleme ile "Salt Çoğunluk" yani arsa payı hissesinin %50+1 oranına düşürülmüştür. Bu sayede bir veya birkaç kat malikinin süreci tıkamasının önüne geçilmiştir.
 
 Süreç Adımları:
 1. Lisanslı kuruluşa Bina Risk Tespiti yaptırılması.
@@ -477,27 +477,27 @@ Süreç Adımları:
 4. Anlaşmaya katılmayan maliklere noter kanalıyla 15 günlük yasal ihtar gönderilmesi.
 5. Ruhsat alınarak yıkım ve inşaat sürecinin başlatılması.`,
     steps: [
-      { title: '1. Risk Tespiti', desc: 'Lisanslı idareden karot ve demir donatı numunesi alınarak risk raporu hazırlanır.' },
-      { title: '2. Tepalama ve Karar', desc: 'Hissedarların %50+1 çoğunluğu ile AB Yapı dönüşüm teklifi kabul edilir.' },
-      { title: '3. Yasal İhtar', desc: 'Anlaşmayan %50 altındaki hisse sahiplerine noter ihtarı çekilir.' },
-      { title: '4. Ruhsat ve Kira Desteği', desc: 'Belediye ruhsatı alınır ve devlet kira yardımı başvuruları tamamlanır.' },
-      { title: '5. Teslimat', desc: 'Sıfır riskli sözleşme ile zamanında anahtar teslimi gerçekleştirilir.' }
+      { title: '1. Risk Tespiti', desc: 'Lisanslı kuruluştan karot ve demir donatı numunesi alınarak risk raporu hazırlanır.' },
+      { title: '2. Toplantı ve Karar', desc: 'Hissedarların %50+1 çoğunluğu ile AB Yapı dönüşüm teklifi kabul edilir.' },
+      { title: '3. Yasal İhtar', desc: 'Anlaşmayan hisse sahiplerine noter aracılığıyla yasal ihtar tebliğ edilir.' },
+      { title: '4. Ruhsat ve Destek Başvuruları', desc: 'Belediye ruhsatı alınır ve güncel Bakanlık esaslarına göre destek başvuruları tamamlanır.' },
+      { title: '5. Anahtar Teslim', desc: 'Noter onaylı sözleşme taahhüdüyle zamanında ve iskanlı anahtar teslimi gerçekleştirilir.' }
     ]
   },
   {
     id: 'guide-2',
-    title: 'Kentsel Dönüşümde Devlet Destekleri: Kira Yardımı ve Harç Muafiyetleri',
+    title: 'Kentsel Dönüşümde Devlet Destekleri, Vergi ve Harç Muafiyetleri',
     category: 'Finans & Destek',
     lawReference: '6306 Sayılı Kanun Uygulama Yönetmeliği',
     date: '2026-09-01',
-    summary: 'Kentsel dönüşüme giren binalarda hak sahiplerine sağlanan finansal kolaylıklar, vergi indirimleri ve güncel kira yardımları.',
+    summary: 'Kentsel dönüşüme giren binalarda hak sahiplerine sağlanan finansal kolaylıklar, vergi indirimleri ve güncel Bakanlık destekleri.',
     content: `Kentsel dönüşüm sürecinde mülk sahipleri ve kiracılar devlet tarafından sağlanan önemli finansal teşviklerden yararlanabilir.
 
 Sağlanan Başlıca Haklar:
-• Aylık Kira Yardımı: İstanbul özelinde riskli yapıda ikamet eden maliklere 18 ay boyunca aylık güncel kira yardımı ödemesi yapılmaktadır.
-• Taşınma Desteği: Kiracılara bir defaya mahsus taşınma yardımı sağlanır.
+• Kira ve Tahliye Destekleri: Riskli yapı tahliye ve kira destekleri, Çevre, Şehircilik ve İklim Değişikliği Bakanlığı ile il/ilçe müdürlüklerinin güncel uygulama esaslarına tabi olup bina inceleme ve sözleşme aşamasında resmi merciler üzerinden teyit edilmektedir.
+• Taşınma Desteği: İlgili mevzuat koşullarını sağlayan hak sahipleri ve kiracılar için güncel Bakanlık tarifeleri kapsamında uygulanır.
 • Noter, Tapu ve Damga Vergisi Muafiyeti: Dönüşüm kapsamında yapılacak tüm tapu devirleri, sözleşmeler ve noter işlemleri harç ve damga vergisinden muaftır.
-• KDV İndirimi: Kentsel dönüşüm projelerinde müteahhitlik ve inşaat KDV oranı %1 olarak uygulanır.
+• KDV İndirimi: Kentsel dönüşüm projelerinde konut teslimlerinde mevzuat kapsamında %1 KDV avantajı uygulanır.
 • Faiz Destekli Kentsel Dönüşüm Kredisi: Anlaşmalı bankalar aracılığıyla düşük faizli ve uzun vadeli konut yapım kredisi kullanılabilir.`,
   },
   {

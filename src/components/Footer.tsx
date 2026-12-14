@@ -38,6 +38,8 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       kvkkTitle: 'KVKK Aydınlatma Metni',
       cookiesTitle: 'Çerez Politikası',
       btnClose: 'Anladım & Kapat',
+      adminPanel: 'Yönetici Paneli',
+      adminPanelTitle: 'Yönetici Paneli Girişi',
       hours: companyInfo.workingHours,
     },
     en: {
@@ -62,11 +64,13 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       kvkkTitle: 'KVKK Clarification Text',
       cookiesTitle: 'Cookie Policy',
       btnClose: 'Understood & Close',
+      adminPanel: 'Admin Panel',
+      adminPanelTitle: 'Admin Panel Login',
       hours: 'Monday - Saturday: 08:30 - 18:30',
     },
     ar: {
-      desc: 'إيه بي يابي (AB Yapı) شركة إنشاءات مؤسسية تقدم خدمات التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 في الفاتح وإسطنبول.',
-      badge: 'مقاولات متوافقة مع القانون 6306 ومعايير الزلازل',
+      desc: 'شركة AB Yapı هي شركة إنشاءات مؤسسية تقدم خدمات التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 في الفاتح وإسطنبول.',
+      badge: 'مقاولات متوافقة مع القانون رقم 6306 ومعايير الزلازل TBDY 2018',
       titleQuick: 'وصول سريع',
       titleService: 'التشريعات والخدمات',
       titleContact: 'الاتصال والموقع',
@@ -76,17 +80,19 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       linkMap: 'خريطة المشاريع',
       linkStats: 'إحصاءات إسطنبول',
       linkGuide: 'دليل التحول الحضري',
-      leg1: 'أغلبية ٥٠٪+١ في القانون رقم 6306',
+      leg1: 'أغلبية 50%+1 في القانون رقم 6306',
       leg2: 'دليل منحة وقرض النصف علينا',
       leg3: 'من نحن والمعايير الفنية',
-      leg4: 'طلب فحص مجاني للمبنى',
+      leg4: 'طلب فحص مبدئي مجاني للمبنى',
       btnWhatsapp: 'خط دعم واتساب',
       allRights: 'جميع الحقوق محفوظة.',
       privacyTitle: 'سياسة الخصوصية',
       kvkkTitle: 'نص قانون حماية البيانات الشخصية',
       cookiesTitle: 'سياسة ملفات الارتباط',
       btnClose: 'موافق وإغلاق',
-      hours: 'الاثنين - السبت: ٠٨:٣٠ - ١٨:٣٠',
+      adminPanel: 'لوحة التحكم',
+      adminPanelTitle: 'دخول لوحة التحكم',
+      hours: 'الاثنين - السبت: 08:30 - 18:30',
     },
   };
 
@@ -95,15 +101,15 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
   const policyContents = {
     privacy: {
       title: activeTrans.privacyTitle,
-      content: language === 'ar' ? `نحن في شركة إيه بي يابي (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) نولي أهمية قصوى لخصوصية زوارنا وعملائنا.
+      content: language === 'ar' ? `نحن في شركة AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) نولي أهمية قصوى لخصوصية زوارنا وعملائنا.
 
-١. البيانات التي يتم جمعها: يتم معالجة نماذج الاتصال، المكالمات الهاتفية، وطلبات الواتساب التي تشاركها عبر موقعنا الإلكتروني فقط لأغراض التحول الحضري والاستشارات الإنشائية.
-٢. أطراف ثالثة: لا يتم مشاركة معلوماتك أو بيعها لأي جهة خارجية أو منظمات إعلانية تحت أي ظرف من الظروف.
-٣. الأمان: موقعنا محمي بروتوكولات تشفير SSL/TLS ومعايير أمان الويب الحديثة.` : language === 'en' ? `As AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}), we attach great importance to the privacy of our visitors and customers.
+1. البيانات التي يتم جمعها: يتم معالجة نماذج الاتصال، المكالمات الهاتفية، وطلبات الواتساب التي تشاركها عبر موقعنا الإلكتروني فقط لأغراض التحول الحضري والاستشارات الإنشائية.
+2. أطراف ثالثة: لا يتم مشاركة معلوماتك أو بيعها لأي جهة خارجية أو منظمات إعلانية تحت أي ظرف من الظروف.
+3. الأمان: موقعنا محمي ببروتوكولات تشفير SSL/TLS ومعايير أمان الويب الحديثة.` : language === 'en' ? `As AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}), we attach great importance to the privacy of our visitors and customers.
 
 1. Collected Data: Contact forms, telephone and WhatsApp requests shared on our website are only processed for urban transformation and construction consultancy.
 2. Third Parties: Under no circumstances will your information be shared with or sold to third parties or advertising organizations.
-3. Security: Our website is protected by SSL/TLS encryption protocols and up-to-date web security standards.` : `AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) olarak ziyaretçilerimizin ve müşterilerimizin gizliliğine azami önem vermekteyiz. 
+3. Security: Our website is protected by SSL/TLS encryption protocols and up-to-date web security standards.` : `AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) olarak ziyaretçilerimizin ve müşterilerimizin gizliliğine azami önem vermekteyiz.
 
 1. Toplanan Veriler: Web sitemiz üzerinden paylaştığınız iletişim formları, telefon ve WhatsApp talepleri yalnızca kentsel dönüşüm ve inşaat danışmanlığı amacıyla işlenir.
 2. Üçüncü Taraflar: Bilgileriniz hiçbir koşulda üçüncü şahıs veya reklam kuruluşlarıyla paylaşılmaz ya da satılmaz.
@@ -117,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
 
 يتم معالجة بياناتك الشخصية (الاسم، اللقب، الهاتف، العنوان، معلومات المبنى) من أجل الرد على طلبات الفحص المبدئي للمبنى بموجب قانون التحول الحضري رقم 6306، وتسيير عمليات تحديد الحقوق والاتصال المباشر معك.
 
-حقوقك: بموجب المادة ١١ من القانون، يمكنك التقدم بطلب لشركتنا في أي وقت لطلب حذف بياناتك أو تصحيحها أو معرفة الغرض من معالجتها.` : language === 'en' ? `Information under Personal Data Protection Law No. 6698 (KVKK):
+حقوقك: بموجب المادة 11 من القانون، يمكنك التقدم بطلب لشركتنا في أي وقت لطلب حذف بياناتك أو تصحيحها أو معرفة الغرض من معالجتها.` : language === 'en' ? `Information under Personal Data Protection Law No. 6698 (KVKK):
 
 Data Controller: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (Fatih / Istanbul)
 
@@ -127,7 +133,7 @@ Your Rights: In accordance with Article 11 of the Law, you can apply to our comp
 
 Veri Sorumlusu: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (Fatih / İstanbul)
 
-Kişisel verileriniz (ad, soyad, telefon, adres, bina bilgisi); 6306 sayılı Kentsel Dönüşüm Kanunu kapsamındaki bina ön inceleme taleplerinizi yanıtlamak, hak sahipliği tespit süreçlerini yürütmek ve sizinle doğrudan kurumsal iletişim kurmak amacıyla işlenmektedir.
+Kişisel verileriniz (ad, soyad, telefon, adres, bina bilgisi); 6306 Sayılı Kentsel Dönüşüm Kanunu kapsamındaki bina ön inceleme taleplerinizi yanıtlamak, hak sahipliği tespit süreçlerini yürütmek ve sizinle doğrudan kurumsal iletişim kurmak amacıyla işlenmektedir.
 
 Haklarınız: Kanun'un 11. maddesi uyarınca dilediğiniz zaman şirketimize başvurarak verilerinizin silinmesini, düzeltilmesini veya işlenme amacını öğrenmeyi talep edebilirsiniz.`,
     },
@@ -135,9 +141,9 @@ Haklarınız: Kanun'un 11. maddesi uyarınca dilediğiniz zaman şirketimize ba�
       title: activeTrans.cookiesTitle,
       content: language === 'ar' ? `يتم استخدام ملفات الارتباط (Cookies) الأساسية على موقعنا الإلكتروني من أجل تحسين تجربة المستخدم وتحسين أداء الصفحة.
 
-١. ملفات الارتباط الإلزامية: مطلوبة للتشغيل الآمن والصحيح للموقع.
-٢. ملفات الارتباط التحليلية: تُستخدم لقياس حركة الزوار بشكل مجهول وتحليل أكثر المشاريع تصفحًا.
-٣. ملفات الارتباط التفضيلية: تتيح لنا تذكر تفضيلات اللغة والمظهر الخاصة بك.
+1. ملفات الارتباط الإلزامية: مطلوبة للتشغيل الآمن والصحيح للموقع.
+2. ملفات الارتباط التحليلية: تُستخدم لقياس حركة الزوار بشكل مجهول وتحليل أكثر المشاريع تصفحًا.
+3. ملفات الارتباط التفضيلية: تتيح لنا تذكر تفضيلات اللغة والمظهر الخاصة بك.
 
 يمكنك تغيير تفضيلات ملفات الارتباط الخاصة بك أو حذفها في أي وقت من إعدادات المتصفح الخاص بك.` : language === 'en' ? `Basic cookies are used on our website to improve the user experience and optimize page performance.
 
@@ -317,8 +323,8 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
           {/* Bottom Bar: Copyright, Language Selector, Legal Notices & Admin Entrance */}
           <div className="border-t border-stone-800 pt-6 flex flex-col md:flex-row items-center justify-between text-xs text-stone-400 gap-4">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
-              <span>
-                © {new Date().getFullYear()} {companyInfo.name} ({companyInfo.domain}). {activeTrans.allRights}
+              <span className="tabular-nums">
+                © {new Date().getFullYear()} {companyInfo.name} · {companyInfo.fullName} ({companyInfo.domain}). {activeTrans.allRights}
               </span>
               <div className="flex items-center gap-1 border border-stone-800 rounded-md p-0.5">
                 {(['tr', 'en', 'ar'] as const).map((lang) => (
@@ -360,10 +366,10 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="text-stone-300 hover:text-white transition-colors cursor-pointer py-1.5 px-2.5 rounded-md flex items-center gap-1.5 bg-stone-900 border border-stone-800 hover:border-stone-600"
-                title="Yönetici Paneli Girişi"
+                title={activeTrans.adminPanelTitle}
               >
                 <Lock className="w-3 h-3 text-amber-500" aria-hidden="true" />
-                <span>Yönetici Paneli</span>
+                <span>{activeTrans.adminPanel}</span>
               </button>
             </div>
           </div>

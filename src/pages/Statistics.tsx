@@ -2,16 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { IstanbulConstructionStats } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import {
-  BarChart3,
   AlertTriangle,
   ShieldCheck,
   Search,
-  Calendar,
   Building,
-  CheckCircle2,
   X,
   ArrowUpDown,
-  FileSpreadsheet,
   Info,
 } from 'lucide-react';
 
@@ -20,15 +16,13 @@ interface StatisticsProps {
   setActiveTab: (tab: string) => void;
 }
 
-// European Side districts list for filtering
 const EUROPEAN_DISTRICTS = new Set([
   'Fatih', 'Zeytinburnu', 'Avcılar', 'Küçükçekmece', 'Bakırköy', 'Bahçelievler',
   'Güngören', 'Bağcılar', 'Esenler', 'Bayrampaşa', 'Gaziosmanpaşa', 'Sultangazi',
   'Eyüpsultan', 'Beyoğlu', 'Şişli', 'Beşiktaş', 'Kağıthane', 'Sarıyer',
-  'Başakşehir', 'Esenyurt', 'Beylikdüzü', 'Büyükçekmece', 'Silivri', 'Çatalca', 'Arnavutköy'
+  'Başakşehir', 'Esenyurt', 'Beylikdüzü', 'Büyükçekmece', 'Silivri', 'Çatalca', 'Arnavutköy',
 ]);
 
-// Helper to normalize Turkish strings for frictionless search (e.g. "kadikoy" -> "kadıköy")
 const normalizeText = (text: string): string => {
   return text
     .toLocaleLowerCase('tr-TR')
@@ -56,13 +50,11 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
 
     return stats.districtBreakdown
       .filter((d) => {
-        // Search filter
         if (normalizedSearch) {
           const normName = normalizeText(d.district);
           if (!normName.includes(normalizedSearch)) return false;
         }
 
-        // Side & category filter
         const isEurope = EUROPEAN_DISTRICTS.has(d.district);
         if (sideFilter === 'europe' && !isEurope) return false;
         if (sideFilter === 'asia' && isEurope) return false;
@@ -92,26 +84,26 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
 
   const translations = {
     tr: {
-      badge: 'Resmi Veri & Sektörel Analiz',
-      title: 'İstanbul İnşaat & Kentsel Dönüşüm İstatistikleri',
-      desc: 'İstanbul geneli 39 ilçenin İBB Deprem Zemin İnceleme Müdürlüğü ve Çevre, Şehircilik Bakanlığı resmi verilerine dayalı bina envanteri, risk faktörleri ve kentsel dönüşüm ilerleme tablosu.',
+      badge: 'Resmi Veri ve Sektörel Analiz',
+      title: 'İstanbul İnşaat ve Kentsel Dönüşüm İstatistikleri',
+      desc: 'İstanbul geneli 39 ilçenin İBB Deprem Zemin İnceleme Müdürlüğü ve Çevre, Şehircilik ve İklim Değişikliği Bakanlığı resmi verilerine dayalı bina envanteri, risk faktörleri ve kentsel dönüşüm ilerleme tablosu.',
       lastUpdated: 'Son Güncelleme:',
       officialSource: 'Kaynak: İBB Deprem Kayıp Tahminleri & TÜİK Yapı Envanteri',
       targetTitle: 'İstanbul Toplam Riskli Yapı Dönüşüm Hedefi',
-      targetDesc: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı ve İSKİ/İBB kentsel dönüşüm projeksiyonu',
+      targetDesc: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı ve İBB kentsel dönüşüm projeksiyonu',
       completedUnits: 'Konut',
       progressLabel: 'Dönüşüm Tamamlanma Oranı',
       ageTitle: 'İstanbul Bina Yaşı Dağılımı',
-      ageDesc: '1999 Deprem Yönetmeliği öncesi ve sonrası durum',
+      ageDesc: '1999 Deprem Yönetmeliği öncesi ve sonrası yapı stoğu görünümü',
       criticalBadge: 'Kritik Risk Alanı',
       agePre1999: '1999 Öncesi Binalar (Kritik Risk)',
       ageMid: '1999 - 2018 Arası Binalar (Orta Seviye)',
       agePost2018: '2018 Sonrası (Deprem Güvenlikli)',
-      noteTitle: 'Önemli Resmi Veri Özeti:',
-      noteText: '1999 öncesi inşa edilen binaların büyük kısmında hazır beton ve nervürlü donatı teknolojisi bulunmamaktadır. 6306 sayılı kanun kapsamında salt çoğunlukla (%50+1) hızlı inceleme ve yenileme başlatılabilmektedir.',
-      tableTitle: '39 İlçe Bazlı Kentsel Dönüşüm & Risk Tablosu',
+      noteTitle: 'Önemli Resmi Veri Özeti',
+      noteText: '1999 öncesi inşa edilen binaların büyük kısmında hazır beton ve nervürlü donatı teknolojisi bulunmamaktadır. 6306 Sayılı Kanun kapsamında salt çoğunlukla (%50+1) hızlı inceleme ve yenileme başlatılabilmektedir.',
+      tableTitle: '39 İlçe Bazlı Kentsel Dönüşüm ve Risk Tablosu',
       tableDesc: 'İstanbul’un tüm ilçelerindeki tespit edilmiş riskli binalar, yenilenen yapılar ve ortalama bina yaşları',
-      searchPlaceholder: 'İlçe ara (Örn: Kadıköy, Bakırköy, Avcılar, Beşiktaş)...',
+      searchPlaceholder: 'İlçe ara (Örn: Fatih, Kadıköy, Bakırköy, Avcılar)...',
       filterAll: 'Tüm İlçeler (39)',
       filterEurope: 'Avrupa Yakası (25)',
       filterAsia: 'Anadolu Yakası (14)',
@@ -134,7 +126,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
     en: {
       badge: 'Official Data & Sectoral Analysis',
       title: 'Istanbul Construction & Urban Transformation Statistics',
-      desc: 'Building stock inventory, seismic risk factors, and urban transformation progress table for all 39 districts of Istanbul based on official IMM & Ministry data.',
+      desc: 'Building stock inventory, seismic risk factors, and urban transformation progress table for all 39 districts of Istanbul based on official IMM and Ministry data.',
       lastUpdated: 'Last Updated:',
       officialSource: 'Source: IMM Seismic Risk Reports & TURKSTAT Building Inventory',
       targetTitle: 'Istanbul Total Risky Building Transformation Target',
@@ -142,16 +134,16 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
       completedUnits: 'Units',
       progressLabel: 'Transformation Completion Rate',
       ageTitle: 'Istanbul Building Age Distribution',
-      ageDesc: 'Situation before and after the 1999 Earthquake Regulations',
+      ageDesc: 'Building stock profile before and after the 1999 Earthquake Regulations',
       criticalBadge: 'Critical Risk Zone',
       agePre1999: 'Pre-1999 Buildings (Critical Risk)',
       ageMid: '1999 - 2018 Buildings (Medium Risk)',
       agePost2018: 'Post-2018 Buildings (Earthquake Safe)',
-      noteTitle: 'Important Official Note:',
+      noteTitle: 'Official Data Summary',
       noteText: 'Most buildings constructed before 1999 lack ready-mixed concrete and ribbed rebar. Under Law No. 6306, renewal can be initiated with a simple majority (50%+1).',
       tableTitle: '39 Districts Urban Transformation & Risk Table',
       tableDesc: 'Detected risky buildings, renewed structures, and average building ages across all Istanbul districts',
-      searchPlaceholder: 'Search district (e.g. Kadikoy, Bakirkoy, Avcilar)...',
+      searchPlaceholder: 'Search district (e.g. Fatih, Kadıköy, Bakırköy)...',
       filterAll: 'All Districts (39)',
       filterEurope: 'European Side (25)',
       filterAsia: 'Asian Side (14)',
@@ -174,27 +166,27 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
     ar: {
       badge: 'البيانات الرسمية والتحليل القطاعي',
       title: 'إحصاءات البناء والتحول الحضري في إسطنبول',
-      desc: 'جدول جرد المباني وعوامل المخاطر الزلزالية وتقدم التحول الحضري لجميع مناطق إسطنبول الـ 39 بناءً على البيانات الرسمية.',
+      desc: 'جدول جرد المباني وعوامل المخاطر الزلزالية وتقدم التحول الحضري لجميع مناطق إسطنبول البالغ عددها 39 منطقة بناءً على البيانات الرسمية.',
       lastUpdated: 'آخر تحديث:',
       officialSource: 'المصدر: تقارير مخاطر بلدية إسطنبول وهيئة الإحصاء التركية',
-      targetTitle: 'الهدف الإجمالي للتحول للمباني الخطرة في إسطنبول',
-      targetDesc: 'إسقاطات التحول الحضري لوزارة البيئة والتطوير العمراني وبلدية إسطنبول الكبرى',
+      targetTitle: 'الهدف الإجمالي لتحول المباني الخطرة في إسطنبول',
+      targetDesc: 'توقعات التحول الحضري لوزارة البيئة والتطوير العمراني وبلدية إسطنبول الكبرى',
       completedUnits: 'وحدة سكنية',
       progressLabel: 'معدل إنجاز التحول',
       ageTitle: 'توزيع أعمار المباني في إسطنبول',
-      ageDesc: 'الوضع قبل وبعد لوائح الزلازل لعام ١٩٩٩',
+      ageDesc: 'وضع الرصيد العقاري قبل وبعد لوائح الزلازل لعام 1999',
       criticalBadge: 'منطقة خطر حرج',
-      agePre1999: 'مبانٍ قبل عام ١٩٩٩ (خطر حرج)',
-      ageMid: 'مبانٍ بين عامي ١٩٩٩ و ٢٠١٨ (خطر متوسط)',
-      agePost2018: 'مبانٍ بعد عام ٢٠١٨ (آمنة ضد الزلازل)',
-      noteTitle: 'ملاحظة رسمية هامة:',
-      noteText: 'تفتقر معظم المباني المشيدة قبل عام ١٩٩٩ إلى الخرسانة الجاهزة وحديد التسليح الحديث. بموجب القانون رقم 6306، يمكن بدء التجديد بالأغلبية البسيطة (٥٠٪+١).',
-      tableTitle: 'جدول التحول الحضري والمخاطر لـ ٣٩ منطقة',
-      tableDesc: 'المباني الخطرة المكتشفة، الهياكل المجددة، ومتوسط أعمار المباني في جميع مناطق إسطنبول',
-      searchPlaceholder: 'البحث عن منطقة (مثال: كاديكوي، باكركوي، أفجيلار)...',
-      filterAll: 'جميع المناطق (٣٩)',
-      filterEurope: 'الجانب الأوروبي (٢٥)',
-      filterAsia: 'الجانب الآسيوي (١٤)',
+      agePre1999: 'مبانٍ قبل عام 1999 (خطر حرج)',
+      ageMid: 'مبانٍ بين عامي 1999 و 2018 (خطر متوسط)',
+      agePost2018: 'مبانٍ بعد عام 2018 (آمنة ضد الزلازل)',
+      noteTitle: 'ملخص البيانات الرسمية',
+      noteText: 'تفتقر معظم المباني المشيدة قبل عام 1999 إلى الخرسانة الجاهزة وحديد التسليح الحديث. بموجب القانون رقم 6306، يمكن بدء التجديد بالأغلبية البسيطة (50%+1).',
+      tableTitle: 'جدول التحول الحضري والمخاطر لـ 39 منطقة',
+      tableDesc: 'المباني الخطرة المكتشفة، والهياكل المجددة، ومتوسط أعمار المباني في جميع مناطق إسطنبول',
+      searchPlaceholder: 'البحث عن منطقة (مثال: الفاتح، كاديكوي، باكركوي)...',
+      filterAll: 'جميع المناطق (39)',
+      filterEurope: 'الجانب الأوروبي (25)',
+      filterAsia: 'الجانب الآسيوي (14)',
       filterHighRisk: 'المناطق عالية المخاطر',
       showingCount: 'منطقة معروضة',
       clearSearch: 'مسح',
@@ -216,7 +208,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
   const activeTrans = translations[language] || translations['tr'];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
       {/* Header Banner */}
       <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
         <div className="max-w-3xl space-y-3">
@@ -229,7 +221,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           <p className="text-stone-300 text-sm md:text-base leading-relaxed">
             {activeTrans.desc}
           </p>
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-stone-400 font-medium">
+          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-stone-400 font-medium">
             <span className="tabular-nums">{activeTrans.lastUpdated} {stats.lastUpdated}</span>
             <span aria-hidden="true">·</span>
             <span>{activeTrans.officialSource}</span>
@@ -238,30 +230,34 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
       </div>
 
       {/* Main Target Progress Gauge */}
-      <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-6 md:p-8 space-y-4">
+      <div className="bg-white rounded-2xl border border-stone-200 p-6 md:p-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
-            <h2 className="font-extrabold text-slate-900 text-xl font-outfit">
+            <h2 className="font-bold text-stone-950 text-xl font-outfit tracking-tight">
               {activeTrans.targetTitle}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-stone-500 mt-0.5">
               {activeTrans.targetDesc}
             </p>
           </div>
-          <div className="text-right">
-            <span className="text-2xl font-black text-teal-700">{stats.totalRenewedUnits.toLocaleString()}</span>
-            <span className="text-slate-400 text-xs font-medium"> / {stats.totalRiskyUnitsTarget.toLocaleString()} {activeTrans.completedUnits}</span>
+          <div className="md:text-right tabular-nums">
+            <span className="text-2xl font-bold text-teal-800 font-outfit">
+              {stats.totalRenewedUnits.toLocaleString('tr-TR')}
+            </span>
+            <span className="text-stone-500 text-xs font-medium">
+              {' '}/ {stats.totalRiskyUnitsTarget.toLocaleString('tr-TR')} {activeTrans.completedUnits}
+            </span>
           </div>
         </div>
 
-        <div className="space-y-1">
-          <div className="flex justify-between text-xs font-bold text-slate-700">
+        <div className="space-y-1.5">
+          <div className="flex justify-between text-xs font-semibold text-stone-700">
             <span>{activeTrans.progressLabel}</span>
-            <span className="text-teal-700">%{totalTargetProgressPercent}</span>
+            <span className="text-teal-800 tabular-nums">%{totalTargetProgressPercent}</span>
           </div>
-          <div className="w-full bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
+          <div className="w-full bg-stone-100 h-3.5 rounded-full overflow-hidden p-0.5 border border-stone-200">
             <div
-              className="bg-gradient-to-r from-teal-600 to-emerald-500 h-full rounded-full transition-all duration-700"
+              className="bg-teal-800 h-full rounded-full transition-all duration-700"
               style={{ width: `${totalTargetProgressPercent}%` }}
             />
           </div>
@@ -269,26 +265,29 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
       </div>
 
       {/* Building Age Distribution Section */}
-      <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-200 space-y-6">
-        <div className="flex justify-between items-center">
+      <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 space-y-6">
+        <div className="flex flex-wrap justify-between items-center gap-2 border-b border-stone-200 pb-4">
           <div>
-            <h2 className="font-bold text-slate-900 text-lg">{activeTrans.ageTitle}</h2>
-            <p className="text-xs text-slate-500">{activeTrans.ageDesc}</p>
+            <h2 className="font-bold text-stone-950 text-xl font-outfit tracking-tight">
+              {activeTrans.ageTitle}
+            </h2>
+            <p className="text-xs text-stone-500 mt-0.5">{activeTrans.ageDesc}</p>
           </div>
-          <span className="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-md">
+          <span className="text-xs font-semibold text-amber-700">
             {activeTrans.criticalBadge}
           </span>
         </div>
 
         <div className="space-y-4">
           <div>
-            <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
+            <div className="flex justify-between text-xs font-semibold text-stone-800 mb-1.5">
               <span className="flex items-center gap-1.5 text-amber-700">
-                <AlertTriangle className="w-4 h-4 text-amber-600" /> {activeTrans.agePre1999}
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
+                <span>{activeTrans.agePre1999}</span>
               </span>
-              <span>%{stats.buildingAgeBreakdown.pre1999}</span>
+              <span className="tabular-nums">%{stats.buildingAgeBreakdown.pre1999}</span>
             </div>
-            <div className="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden">
+            <div className="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
               <div
                 className="bg-amber-600 h-full rounded-full"
                 style={{ width: `${stats.buildingAgeBreakdown.pre1999}%` }}
@@ -297,73 +296,78 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
+            <div className="flex justify-between text-xs font-semibold text-stone-800 mb-1.5">
               <span>{activeTrans.ageMid}</span>
-              <span>%{stats.buildingAgeBreakdown.between1999and2018}</span>
+              <span className="tabular-nums">%{stats.buildingAgeBreakdown.between1999and2018}</span>
             </div>
-            <div className="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden">
+            <div className="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
               <div
-                className="bg-slate-500 h-full rounded-full"
+                className="bg-stone-500 h-full rounded-full"
                 style={{ width: `${stats.buildingAgeBreakdown.between1999and2018}%` }}
               />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-bold text-slate-800 mb-1">
-              <span className="flex items-center gap-1.5 text-emerald-700">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" /> {activeTrans.agePost2018}
+            <div className="flex justify-between text-xs font-semibold text-stone-800 mb-1.5">
+              <span className="flex items-center gap-1.5 text-teal-800">
+                <ShieldCheck className="w-4 h-4 text-teal-700 shrink-0" aria-hidden="true" />
+                <span>{activeTrans.agePost2018}</span>
               </span>
-              <span>%{stats.buildingAgeBreakdown.post2018}</span>
+              <span className="tabular-nums">%{stats.buildingAgeBreakdown.post2018}</span>
             </div>
-            <div className="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden">
+            <div className="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
               <div
-                className="bg-emerald-600 h-full rounded-full"
+                className="bg-teal-800 h-full rounded-full"
                 style={{ width: `${stats.buildingAgeBreakdown.post2018}%` }}
               />
             </div>
           </div>
         </div>
 
-        <div className="p-4 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 space-y-1">
-          <div className="font-bold flex items-center gap-1.5">
-            <Info className="w-4 h-4 text-amber-700" />
+        <div className="p-4 bg-[#FAF9F6] rounded-xl border border-stone-200 text-xs text-stone-700 space-y-1">
+          <div className="font-semibold text-stone-900 flex items-center gap-1.5">
+            <Info className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
             <span>{activeTrans.noteTitle}</span>
           </div>
-          <p>{activeTrans.noteText}</p>
+          <p className="leading-relaxed">{activeTrans.noteText}</p>
         </div>
       </div>
 
       {/* 39 Districts Breakdown Table */}
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 md:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div className="bg-white rounded-2xl border border-stone-200 p-6 md:p-8 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <Building className="w-5 h-5 text-teal-700" />
-              <h2 className="font-extrabold text-slate-900 text-xl font-outfit">
+              <Building className="w-5 h-5 text-teal-800 shrink-0" aria-hidden="true" />
+              <h2 className="font-bold text-stone-950 text-xl font-outfit tracking-tight">
                 {activeTrans.tableTitle}
               </h2>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-stone-500 mt-1">
               {activeTrans.tableDesc}
             </p>
           </div>
 
           {/* Search Box */}
           <div className="relative w-full lg:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search
+              className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
               type="text"
               placeholder={activeTrans.searchPlaceholder}
               value={searchDistrict}
               onChange={(e) => setSearchDistrict(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-600 transition-all shadow-xs"
+              className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg pl-10 pr-9 py-2.5 text-xs font-medium text-stone-900 focus:outline-hidden focus:border-teal-800 transition-colors"
             />
             {searchDistrict && (
               <button
                 onClick={() => setSearchDistrict('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
                 title={activeTrans.clearSearch}
+                aria-label={activeTrans.clearSearch}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -371,44 +375,44 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           </div>
         </div>
 
-        {/* Filter Pills & Result Counter */}
+        {/* Filter Controls & Result Counter */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl font-bold">
+          <div className="flex flex-wrap items-center gap-1.5 bg-stone-100 p-1 rounded-xl font-semibold">
             <button
               onClick={() => setSideFilter('all')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#111315] text-white'
+                  : 'text-stone-600 hover:text-stone-950'
               }`}
             >
               {activeTrans.filterAll}
             </button>
             <button
               onClick={() => setSideFilter('europe')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'europe'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#111315] text-white'
+                  : 'text-stone-600 hover:text-stone-950'
               }`}
             >
               {activeTrans.filterEurope}
             </button>
             <button
               onClick={() => setSideFilter('asia')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'asia'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#111315] text-white'
+                  : 'text-stone-600 hover:text-stone-950'
               }`}
             >
               {activeTrans.filterAsia}
             </button>
             <button
               onClick={() => setSideFilter('high-risk')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'high-risk'
-                  ? 'bg-amber-600 text-white shadow-xs'
+                  ? 'bg-amber-600 text-white'
                   : 'text-amber-800 hover:text-amber-950'
               }`}
             >
@@ -416,87 +420,87 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
             </button>
           </div>
 
-          <div className="text-xs font-semibold text-slate-500">
-            <span className="font-bold text-slate-900">{filteredAndSortedDistricts.length}</span> {activeTrans.showingCount}
+          <div className="text-xs font-medium text-stone-500 tabular-nums">
+            <span className="font-bold text-stone-950">{filteredAndSortedDistricts.length}</span> {activeTrans.showingCount}
           </div>
         </div>
 
         {/* Data Table */}
-        <div className="overflow-x-auto rounded-2xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-stone-200">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-100/90 text-slate-700 uppercase font-bold border-b border-slate-200 select-none">
+            <thead className="bg-[#FAF9F6] text-stone-700 font-semibold border-b border-stone-200 select-none">
               <tr>
                 <th
                   onClick={() => toggleSort('name')}
-                  className="p-3.5 cursor-pointer hover:bg-slate-200 transition-colors"
+                  className="p-3.5 cursor-pointer hover:bg-stone-100 transition-colors"
                 >
                   <div className="flex items-center gap-1.5">
                     <span>{activeTrans.thDistrict}</span>
-                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
                   </div>
                 </th>
                 <th
                   onClick={() => toggleSort('risky')}
-                  className="p-3.5 text-right cursor-pointer hover:bg-slate-200 transition-colors"
+                  className="p-3.5 text-right cursor-pointer hover:bg-stone-100 transition-colors"
                 >
                   <div className="flex items-center justify-end gap-1.5">
                     <span>{activeTrans.thRisky}</span>
-                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
                   </div>
                 </th>
                 <th
                   onClick={() => toggleSort('renewed')}
-                  className="p-3.5 text-right cursor-pointer hover:bg-slate-200 transition-colors"
+                  className="p-3.5 text-right cursor-pointer hover:bg-stone-100 transition-colors"
                 >
                   <div className="flex items-center justify-end gap-1.5">
                     <span>{activeTrans.thRenewed}</span>
-                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
                   </div>
                 </th>
                 <th
                   onClick={() => toggleSort('age')}
-                  className="p-3.5 text-center cursor-pointer hover:bg-slate-200 transition-colors"
+                  className="p-3.5 text-center cursor-pointer hover:bg-stone-100 transition-colors"
                 >
                   <div className="flex items-center justify-center gap-1.5">
                     <span>{activeTrans.thAge}</span>
-                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowUpDown className="w-3.5 h-3.5 text-stone-400" aria-hidden="true" />
                   </div>
                 </th>
                 <th className="p-3.5 text-center">{activeTrans.thRiskFactor}</th>
                 <th className="p-3.5 text-right">{activeTrans.thAction}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-800 bg-white">
+            <tbody className="divide-y divide-stone-100 font-medium text-stone-800 bg-white">
               {filteredAndSortedDistricts.map((d, idx) => {
                 const isEurope = EUROPEAN_DISTRICTS.has(d.district);
 
                 return (
-                  <tr key={idx} className="hover:bg-teal-50/50 transition-colors">
-                    <td className="p-3.5 font-bold text-slate-900 text-sm">
+                  <tr key={idx} className="hover:bg-[#FAF9F6] transition-colors">
+                    <td className="p-3.5 font-semibold text-stone-950 text-sm">
                       <div className="flex items-center gap-2">
                         <span>{language === 'ar' && d.district === 'Fatih' ? 'الفاتح' : d.district}</span>
-                        <span className="text-[10px] font-semibold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">
-                          {isEurope ? (language === 'tr' ? 'Avrupa' : language === 'ar' ? 'أوروبي' : 'Europe') : (language === 'tr' ? 'Anadolu' : language === 'ar' ? 'آسيوي' : 'Asia')}
+                        <span className="text-[11px] font-medium text-stone-400">
+                          · {isEurope ? (language === 'tr' ? 'Avrupa' : language === 'ar' ? 'أوروبي' : 'Europe') : (language === 'tr' ? 'Anadolu' : language === 'ar' ? 'آسيوي' : 'Asia')}
                         </span>
                       </div>
                     </td>
-                    <td className="p-3.5 text-right tabular-nums text-slate-700 font-semibold">
-                      {d.riskyBuildingCount.toLocaleString()}
+                    <td className="p-3.5 text-right tabular-nums text-stone-700 font-semibold">
+                      {d.riskyBuildingCount.toLocaleString('tr-TR')}
                     </td>
-                    <td className="p-3.5 text-right tabular-nums text-emerald-700 font-extrabold">
-                      {d.renewedBuildingCount.toLocaleString()}
+                    <td className="p-3.5 text-right tabular-nums text-teal-800 font-bold">
+                      {d.renewedBuildingCount.toLocaleString('tr-TR')}
                     </td>
-                    <td className="p-3.5 text-center tabular-nums font-bold">
+                    <td className="p-3.5 text-center tabular-nums font-semibold text-stone-800">
                       {d.avgBuildingAge} {activeTrans.years}
                     </td>
                     <td className="p-3.5 text-center">
                       <span
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                        className={`text-xs font-semibold ${
                           d.riskFactor === 'Yüksek'
-                            ? 'bg-red-100 text-red-900 border border-red-200'
+                            ? 'text-red-700'
                             : d.riskFactor === 'Orta-Yüksek'
-                            ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                            : 'bg-slate-100 text-slate-700 border border-slate-200'
+                            ? 'text-amber-700'
+                            : 'text-stone-600'
                         }`}
                       >
                         {d.riskFactor === 'Yüksek'
@@ -509,7 +513,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
                     <td className="p-3.5 text-right">
                       <button
                         onClick={() => setActiveTab('contact')}
-                        className="bg-teal-50 hover:bg-teal-700 hover:text-white text-teal-800 font-bold px-3 py-1.5 rounded-lg transition-all text-[11px] cursor-pointer shadow-2xs hover:shadow-xs"
+                        className="bg-stone-100 hover:bg-[#111315] hover:text-white text-stone-800 font-semibold px-3 py-1.5 rounded-lg transition-colors text-[11px] cursor-pointer whitespace-nowrap"
                       >
                         {activeTrans.btnAction}
                       </button>
@@ -521,15 +525,15 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           </table>
 
           {filteredAndSortedDistricts.length === 0 && (
-            <div className="text-center py-12 bg-slate-50 text-slate-500 space-y-3">
-              <Search className="w-8 h-8 text-slate-300 mx-auto" />
+            <div className="text-center py-12 bg-[#FAF9F6] text-stone-500 space-y-3">
+              <Search className="w-8 h-8 text-stone-300 mx-auto" aria-hidden="true" />
               <p className="text-xs font-semibold">{activeTrans.noResults}</p>
               <button
                 onClick={() => {
                   setSearchDistrict('');
                   setSideFilter('all');
                 }}
-                className="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
+                className="text-xs font-semibold text-teal-800 hover:underline cursor-pointer"
               >
                 {activeTrans.filterAll}
               </button>
