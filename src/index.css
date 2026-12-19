@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-outfit: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-outfit: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -36,7 +36,7 @@
   html[lang="ar"] h5,
   html[lang="ar"] h6,
   html[lang="ar"] .font-outfit {
-    font-family: 'IBM Plex Sans Arabic', 'Outfit', system-ui, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 }
 

@@ -11,7 +11,6 @@ import {
   MapPin,
   ArrowRight,
   ArrowUpRight,
-  Bot,
   Layers,
   ShieldCheck,
   Compass,
@@ -27,7 +26,6 @@ interface HomeProps {
   companyInfo: CompanyInfo;
   setActiveTab: (tab: string) => void;
   onSelectProject: (project: Project) => void;
-  openAIConsultant: () => void;
 }
 
 export const Home: React.FC<HomeProps> = ({
@@ -36,7 +34,6 @@ export const Home: React.FC<HomeProps> = ({
   companyInfo,
   setActiveTab,
   onSelectProject,
-  openAIConsultant,
 }) => {
   const featuredProjects = projects.slice(0, 3);
   const { t, language } = useLanguage();
@@ -656,32 +653,32 @@ export const Home: React.FC<HomeProps> = ({
             </h2>
             <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
               {language === 'tr'
-                ? '%50+1 çoğunluk kararı, hibe ve geri ödemeli kredi şartları ile resmi dönüşüm süreçleri hakkında uzman danışmanımızdan anında bilgi alın.'
+                ? '%50+1 çoğunluk kararı, hibe ve geri ödemeli kredi şartları ile resmi dönüşüm süreçleri hakkında uzman ekibimizden bilgi alın.'
                 : language === 'ar'
-                ? 'احصل على معلومات فورية حول قرار الأغلبية 50%+1، وشروط المنح والقروض وإجراءات التحول الرسمية.'
-                : 'Get instant information about the 50%+1 majority decision, grant and loan conditions, and official transformation procedures.'}
+                ? 'تواصل مع فريقنا المتخصص للحصول على معلومات حول قرار الأغلبية 50%+1، وشروط المنح والقروض وإجراءات التحول الرسمية.'
+                : 'Contact our specialist team for information about the 50%+1 majority decision, grant and loan conditions, and official transformation procedures.'}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <button
-              onClick={openAIConsultant}
-              className="min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
-            >
-              <Bot className="w-4 h-4" aria-hidden="true" />
-              <span>{t('hero.btnAI')}</span>
-            </button>
-
-            <button
               onClick={() => {
                 setActiveTab('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="min-h-[48px] border-2 border-amber-500/80 text-amber-400 hover:bg-amber-500/15 font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
+              className="min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
             >
               <span>{t('nav.contact')}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
+
+            <a
+              href={telHref}
+              className="min-h-[48px] border-2 border-amber-500/80 text-amber-400 hover:bg-amber-500/15 font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
+            >
+              <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{t('nav.callNow')}</span>
+            </a>
           </div>
         </div>
       </Reveal>

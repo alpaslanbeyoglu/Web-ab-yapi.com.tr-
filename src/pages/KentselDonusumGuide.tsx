@@ -5,20 +5,18 @@ import { ComfortPackageOptions } from '../components/ComfortPackageOptions';
 import { KentselDonusumFAQ } from '../components/KentselDonusumFAQ';
 import { KentselDonusumTimeline } from '../components/KentselDonusumTimeline';
 import { TransformationTimelineCalculator } from '../components/TransformationTimelineCalculator';
-import { Scale, CheckCircle2, Bot, Banknote } from 'lucide-react';
+import { Scale, CheckCircle2, Banknote } from 'lucide-react';
 
 interface GuideProps {
   guides: GuideArticle[];
   rentAssistanceTL: number;
   whatsappNumber: string;
-  openAIConsultant: () => void;
 }
 
 export const KentselDonusumGuide: React.FC<GuideProps> = ({
   guides,
   rentAssistanceTL,
   whatsappNumber,
-  openAIConsultant,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('Tümü');
 
@@ -41,16 +39,6 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
         <p className="text-stone-300 text-sm md:text-base max-w-2xl leading-relaxed">
           Evini yenilemek isteyen kat maliklerinin bilmesi gereken yasal aşamalar, devlet destekleri, %50+1 salt çoğunluk kararları ve teknik standartlar rehberi.
         </p>
-
-        <div className="pt-2 flex flex-wrap gap-3">
-          <button
-            onClick={openAIConsultant}
-            className="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-2.5 rounded-lg text-xs flex items-center gap-2 transition-colors cursor-pointer press-feedback"
-          >
-            <Bot className="w-4 h-4" aria-hidden="true" />
-            <span>AI Mevzuat Asistanına Soru Sor</span>
-          </button>
-        </div>
       </div>
 
       {/* Visual Hukuki & Teknik Kentsel Dönüşüm Zaman Çizelgesi */}

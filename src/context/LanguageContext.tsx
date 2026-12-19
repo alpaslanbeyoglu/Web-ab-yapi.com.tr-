@@ -35,7 +35,6 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.highlight': 'Kendi mahallenizde tamamladığımız yapıları inceleyin.',
     'hero.btnProjects': 'Projelerimiz',
     'hero.btnMap': 'İnteraktif Proje Haritası',
-    'hero.btnAI': 'AI Dönüşüm Danışmanı',
 
     // Stats Bar
     'stats.halfUs': 'Yarısı Bizden Hibe + Kredi + Taşınma',
@@ -93,7 +92,6 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.highlight': 'See the buildings we have completed in your neighborhood.',
     'hero.btnProjects': 'Our Projects',
     'hero.btnMap': 'Interactive Project Map',
-    'hero.btnAI': 'AI Transformation Advisor',
 
     // Stats Bar
     'stats.halfUs': 'Half is from Us Grant + Credit + Moving',
@@ -151,7 +149,6 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.highlight': 'شاهد المشاريع التي أنجزناها في حيّك.',
     'hero.btnProjects': 'مشاريعنا',
     'hero.btnMap': 'خريطة تفاعلية للمشاريع',
-    'hero.btnAI': 'مستشار التحول بالذكاء الاصطناعي',
 
     // Stats Bar
     'stats.halfUs': 'منحة حكومية وقرض ودعم انتقال',

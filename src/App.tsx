@@ -25,7 +25,6 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { LiveCompassRadar } from './components/LiveCompassRadar';
-import { AIConsultantModal } from './components/AIConsultantModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ScrollProgressBar } from './components/ScrollReveal';
 
@@ -146,7 +145,6 @@ export default function App() {
     return 'home';
   });
 
-  const [isAIConsultantOpen, setIsAIConsultantOpen] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [mapNeighborhood, setMapNeighborhood] = useState<string>('Tümü');
 
@@ -295,7 +293,6 @@ export default function App() {
             guides={guides}
             rentAssistanceTL={stats.rentAssistancePerMonthTL}
             whatsappNumber={companyInfo.whatsapp}
-            openAIConsultant={() => setIsAIConsultantOpen(true)}
           />
         ) : activeTab === 'about' ? (
           <AboutUs companyInfo={companyInfo} setActiveTab={setActiveTab} />
@@ -311,7 +308,6 @@ export default function App() {
               setSelectedProject(proj);
               setActiveTab('projects');
             }}
-            openAIConsultant={() => setIsAIConsultantOpen(true)}
           />
         )}
       </main>
@@ -334,13 +330,6 @@ export default function App() {
           setActiveTab('map');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-      />
-
-      {/* AI Kentsel Dönüşüm Consultant Modal */}
-      <AIConsultantModal
-        isOpen={isAIConsultantOpen}
-        onClose={() => setIsAIConsultantOpen(false)}
-        whatsappNumber={companyInfo.whatsapp}
       />
 
       {/* Corporate Footer */}

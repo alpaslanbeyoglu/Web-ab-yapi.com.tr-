@@ -51,7 +51,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       badge: 'Kurumsal Profil · 1960’tan Bugüne',
       title: '65 Yılı Aşan Köklü Güven Mirası',
       desc: '1960’tan bugüne 65 yılı aşan tecrübesiyle İstanbul Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık inşaat birikimi.',
-      historyTitle: 'Biz Kimiz? Şirket Tarihçemiz',
+      historyTitle: 'Şirket Tarihçemiz',
       historySub: 'Gelenekten Geleceğe · 3 Kuşaklık Yapı Kültürü',
       historyP1:
         '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla temelleri atılan inşaat serüvenimiz, 65 yılı aşan köklü geçmişiyle sektördeki istikrarlı yürüyüşünü sürdürmektedir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
@@ -150,7 +150,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       badge: 'Corporate Profile · Since 1960',
       title: 'Over 65 Years of Trusted Heritage',
       desc: 'Three generations of construction expertise spanning over 65 years since 1960, from the historic neighborhoods of Fatih to modern urban transformation projects in Istanbul.',
-      historyTitle: 'Who Are We? Corporate History',
+      historyTitle: 'Corporate History',
       historySub: 'From Tradition to Future · 3 Generations of Construction',
       historyP1:
         'Founded in 1960 through the vision of Emin Ahmetbeyoğlu, our construction legacy has maintained over 65 years of steady growth in Istanbul. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
@@ -249,7 +249,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       badge: 'الملف المؤسسي · منذ عام 1960',
       title: 'أكثر من 65 عاماً من إرث الثقة',
       desc: 'ثلاثة أجيال من الخبرة الإنشائية تمتد لأكثر من 65 عاماً منذ 1960، من الأحياء التاريخية في الفاتح إلى مشاريع التحول الحضري الحديثة في إسطنبول.',
-      historyTitle: 'من نحن؟ تاريخ شركتنا',
+      historyTitle: 'تاريخ شركتنا',
       historySub: 'من الأصالة إلى المستقبل · خبرة 3 أجيال',
       historyP1:
         'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو، وتواصل حضورها الراسخ بخبرة تتجاوز 65 عاماً. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
