@@ -15,6 +15,7 @@ import {
   Search,
   Eye,
   Sprout,
+  ArrowUpRight,
 } from 'lucide-react';
 
 interface AboutProps {
@@ -131,6 +132,8 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             'İstanbul Göktürk’te 10 yıldır aralıksız faaliyet gösteren optik mağazamız ile göz sağlığı ve seçkin perakende alanında yüksek hizmet standartları ve kurumsal süreklilik sağlıyoruz.',
           image: optichouseSectorImg,
           imageAlt: 'İstanbul Göktürk Optichouse optik mağazası mimari iç mekan görünümü',
+          url: 'https://optichouse.com.tr',
+          urlLabel: 'optichouse.com.tr',
         },
         {
           id: 'agriculture',
@@ -230,6 +233,8 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             'Operating continuously in Göktürk, Istanbul for 10 years, our optical store delivers high service standards, clinical precision, and institutional continuity in optical retail.',
           image: optichouseSectorImg,
           imageAlt: 'Optichouse optical store architectural interior in Göktürk Istanbul',
+          url: 'https://optichouse.com.tr',
+          urlLabel: 'optichouse.com.tr',
         },
         {
           id: 'agriculture',
@@ -329,6 +334,8 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             'متجرنا للبصريات الذي يعمل دون انقطاع منذ 10 سنوات في منطقة غوكتورك بإسطنبول، مقدماً أعلى معايير الخدمة والاستمرارية المؤسسية في قطاع العناية بالبصر.',
           image: optichouseSectorImg,
           imageAlt: 'التصميم الداخلي لمتجر أوبتيك هاوس للبصريات في غوكتورك إسطنبول',
+          url: 'https://optichouse.com.tr',
+          urlLabel: 'optichouse.com.tr',
         },
         {
           id: 'agriculture',
@@ -471,12 +478,86 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {activeTrans.sectorItems.map((item, idx) => {
             const hasError = !!sectorImgErrors[item.id];
+            const cardUrl = 'url' in item ? item.url : undefined;
+            const cardUrlLabel = 'urlLabel' in item ? item.urlLabel : undefined;
             const FallbackIcon =
               item.id === 'construction'
                 ? Building2
                 : item.id === 'optical'
                 ? Eye
                 : Sprout;
+
+            const cardInner = (
+              <>
+                {/* Editorial 4:3 Sector Photography */}
+                <div className="relative aspect-4/3 bg-stone-900 overflow-hidden border-b border-stone-200">
+                  {!hasError ? (
+                    <>
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setSectorImgErrors((prev) => ({ ...prev, [item.id]: true }))
+                        }
+                        className="w-full h-full object-cover object-center card-image-zoom"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"
+                      />
+                      <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs text-stone-100">
+                        <span className="font-mono text-amber-400 font-semibold tabular-nums">
+                          {item.index} · {item.location}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-stone-900 to-stone-800 text-stone-200 space-y-2">
+                      <FallbackIcon className="w-8 h-8 text-amber-500" aria-hidden="true" />
+                      <span className="text-xs font-mono text-amber-400 tabular-nums">
+                        {item.index} · {item.location}
+                      </span>
+                      <span className="text-sm font-semibold">{item.title}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Clean Institutional Prose */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-stone-500 font-medium">
+                      <span className="text-teal-800 font-semibold">{item.sector}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{item.tenure}</span>
+                    </div>
+
+                    <h3 className="text-lg md:text-xl font-bold text-stone-950 group-hover:text-teal-900 transition-colors font-outfit leading-snug">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 text-xs text-stone-700 font-medium">
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
+                      <span>{item.location}</span>
+                    </span>
+                    {cardUrl && cardUrlLabel && (
+                      <span className="inline-flex items-center gap-1 text-teal-800 group-hover:text-amber-700 font-semibold transition-colors whitespace-nowrap shrink-0">
+                        <span>{cardUrlLabel}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </>
+            );
 
             return (
               <Reveal
@@ -487,67 +568,20 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
                 yOffset={26}
                 className="h-full"
               >
-                <div className="h-full bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between group">
-                  {/* Editorial 4:3 Sector Photography */}
-                  <div className="relative aspect-4/3 bg-stone-900 overflow-hidden border-b border-stone-200">
-                    {!hasError ? (
-                      <>
-                        <img
-                          src={item.image}
-                          alt={item.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setSectorImgErrors((prev) => ({ ...prev, [item.id]: true }))
-                          }
-                          className="w-full h-full object-cover object-center card-image-zoom"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"
-                        />
-                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs text-stone-100">
-                          <span className="font-mono text-amber-400 font-semibold tabular-nums">
-                            {item.index} · {item.location}
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-stone-900 to-stone-800 text-stone-200 space-y-2">
-                        <FallbackIcon className="w-8 h-8 text-amber-500" aria-hidden="true" />
-                        <span className="text-xs font-mono text-amber-400 tabular-nums">
-                          {item.index} · {item.location}
-                        </span>
-                        <span className="text-sm font-semibold">{item.title}</span>
-                      </div>
-                    )}
+                {cardUrl ? (
+                  <a
+                    href={cardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-full bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between group press-feedback focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                  >
+                    {cardInner}
+                  </a>
+                ) : (
+                  <div className="h-full bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between group">
+                    {cardInner}
                   </div>
-
-                  {/* Clean Institutional Prose */}
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-stone-500 font-medium">
-                        <span className="text-teal-800 font-semibold">{item.sector}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{item.tenure}</span>
-                      </div>
-
-                      <h3 className="text-lg md:text-xl font-bold text-stone-950 font-outfit leading-snug">
-                        {item.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-stone-100 flex items-center gap-2 text-xs text-stone-700 font-medium">
-                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0" aria-hidden="true" />
-                      <span>{item.location}</span>
-                    </div>
-                  </div>
-                </div>
+                )}
               </Reveal>
             );
           })}
