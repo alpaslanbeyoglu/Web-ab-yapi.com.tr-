@@ -51,15 +51,16 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
     tr: {
       badge: 'Kurumsal Profil · 1960’tan Bugüne',
       title: '65 Yılı Aşan Köklü Güven Mirası',
-      desc: '1960’tan bugüne 65 yılı aşan tecrübesiyle İstanbul Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık inşaat birikimi.',
+      desc: '1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alan, 65 yılı aşan tecrübesiyle Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık yapı birikimi.',
       historyTitle: 'Şirket Tarihçemiz',
-      historySub: 'Gelenekten Geleceğe · 3 Kuşaklık Yapı Kültürü',
+      historySub: 'Beyoğlu İnşaat’tan AB Yapı’ya · 3 Kuşaklık Yapı Kültürü',
       historyP1:
-        '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla temelleri atılan inşaat serüvenimiz, 65 yılı aşan köklü geçmişiyle sektördeki istikrarlı yürüyüşünü sürdürmektedir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
+        '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla ve uzun yıllar bölgede güvenin simgesi olan Beyoğlu İnşaat çatısı altında temelleri atılan inşaat serüvenimiz, 1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alarak sektörde öncü bir rol üstlenmiştir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
       historyP2:
         'Piyasa dinamiklerini doğru okuyarak yatırımlarımızı sağlık-optik ve tarım gibi stratejik alanlara genişlettik. Bugün bu çok yönlü kurumsal birikimle, üçüncü kuşak yönetim anlayışımız altında Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) markamızla çağın mühendislik standartlarına uygun, depreme dayanıklı ve yüksek nitelikli yapılar üretmeye devam ediyoruz.',
       historyQuote:
         '“Geçmişten aldığımız güven mirasını, modern mühendislik standartlarıyla harmanlayarak İstanbul’a kalıcı ve güvenli yapılar kazandırmaya devam ediyoruz.”',
+      historyLineage: '1960 Beyoğlu İnşaat · Bugün AB Yapı',
       focusRegions: 'Odak Hizmet Mahallelerimiz (Fatih)',
       missionTitle: 'Misyonumuz',
       missionText:
@@ -81,7 +82,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       copyTitle: 'Adresi kopyalamak için tıklayın',
       noResults: 'Arama kriterlerine uygun kayıtlı proje adresi bulunamadı.',
       portfolioNote:
-        'Listelenen tüm yapılar AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) ve Ahmetbeyoğlu Ailesi güvencesiyle inşa edilip teslim edilmiştir.',
+        'Listelenen tüm yapılar, geçmişten gelen Beyoğlu İnşaat mirası, AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) ve Ahmetbeyoğlu Ailesi güvencesiyle inşa edilip teslim edilmiştir.',
       btnShowMap: 'Haritada Proje Konumlarını Göster',
       standardsBadge: 'Kurumsal Güvence ve Şeffaflık',
       standardsTitle: '3 Kuşaklık Tecrübe ile İnşaat Standartlarımız',
@@ -150,15 +151,16 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
     en: {
       badge: 'Corporate Profile · Since 1960',
       title: 'Over 65 Years of Trusted Heritage',
-      desc: 'Three generations of construction expertise spanning over 65 years since 1960, from the historic neighborhoods of Fatih to modern urban transformation projects in Istanbul.',
+      desc: 'Among Istanbul’s earliest practitioners of the land-share construction model in the 1960s—three generations of building expertise spanning over 65 years from Fatih’s historic fabric to modern urban transformation.',
       historyTitle: 'Corporate History',
-      historySub: 'From Tradition to Future · 3 Generations of Construction',
+      historySub: 'From Beyoğlu İnşaat to AB Yapı · 3 Generations of Construction',
       historyP1:
-        'Founded in 1960 through the vision of Emin Ahmetbeyoğlu, our construction legacy has maintained over 65 years of steady growth in Istanbul. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
+        'Founded in 1960 through the vision of Emin Ahmetbeyoğlu under the name Beyoğlu İnşaat—a longstanding symbol of trust across the district—our construction legacy took a pioneering role as one of the earliest practitioners of the land-share construction model in Istanbul during the 1960s. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
       historyP2:
         'Reading evolving market dynamics, we expanded our long-term investments into strategic sectors including healthcare-optical retail and regional agriculture. Today, under third-generation management, Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) delivers earthquake-resistant, code-compliant buildings backed by multidisciplinary institutional strength.',
       historyQuote:
         '“Blending over 65 years of inherited trust with contemporary engineering standards, we continue to deliver durable and safe structures across Istanbul.”',
+      historyLineage: '1960 Beyoğlu İnşaat · Today AB Yapı',
       focusRegions: 'Core Service Neighborhoods (Fatih)',
       missionTitle: 'Our Mission',
       missionText:
@@ -180,7 +182,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       copyTitle: 'Click to copy address',
       noResults: 'No registered project address found matching your search.',
       portfolioNote:
-        'All listed buildings were constructed and delivered under the assurance of AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) and the Ahmetbeyoğlu Family.',
+        'All listed buildings were constructed and delivered under the heritage of Beyoğlu İnşaat, AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.), and the Ahmetbeyoğlu Family.',
       btnShowMap: 'Show Project Locations on Map',
       standardsBadge: 'Corporate Assurance & Transparency',
       standardsTitle: 'Construction Standards Backed by 3 Generations',
@@ -249,15 +251,16 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
     ar: {
       badge: 'الملف المؤسسي · منذ عام 1960',
       title: 'أكثر من 65 عاماً من إرث الثقة',
-      desc: 'ثلاثة أجيال من الخبرة الإنشائية تمتد لأكثر من 65 عاماً منذ 1960، من الأحياء التاريخية في الفاتح إلى مشاريع التحول الحضري الحديثة في إسطنبول.',
+      desc: 'من أوائل من طبّقوا نظام البناء بالشراكة في إسطنبول خلال الستينيات، بخبرة إنشائية تمتد لأكثر من 65 عاماً عبر ثلاثة أجيال من أحياء الفاتح التاريخية إلى مشاريع التحول الحضري الحديثة.',
       historyTitle: 'تاريخ شركتنا',
-      historySub: 'من الأصالة إلى المستقبل · خبرة 3 أجيال',
+      historySub: 'من Beyoğlu İnşaat إلى AB Yapı · إرث 3 أجيال في البناء',
       historyP1:
-        'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو، وتواصل حضورها الراسخ بخبرة تتجاوز 65 عاماً. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
+        'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو تحت اسم Beyoğlu İnşaat، الذي شكّل لعقود رمزاً للثقة في المنطقة، وكان لها دور ريادي كواحدة من أوائل الشركات التي طبّقت نظام البناء بالشراكة في إسطنبول خلال الستينيات. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
       historyP2:
         'وفق قراءة دقيقة لتحولات السوق، وسّعنا استثماراتنا طويلة الأمد نحو قطاعات استراتيجية مثل الصحة والبصريات والزراعة الإقليمية. واليوم، بقيادة الجيل الثالث، تواصل شركة Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) تشييد مبانٍ حديثة مقاومة للزلازل وفق أعلى المعايير الهندسية.',
       historyQuote:
         '«نمزج إرث الثقة الممتد لأكثر من 65 عاماً بالمعايير الهندسية الحديثة لمواصلة تشييد مبانٍ آمنة ومستدامة في إسطنبول.»',
+      historyLineage: '1960 Beyoğlu İnşaat · اليوم AB Yapı',
       focusRegions: 'أحياء الخدمة الرئيسية (الفاتح)',
       missionTitle: 'مهمتنا',
       missionText:
@@ -279,7 +282,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       copyTitle: 'انقر لنسخ العنوان',
       noResults: 'لم يتم العثور على عنوان مشروع مسجل يطابق معايير البحث.',
       portfolioNote:
-        'تم تشييد وتسليم جميع المباني المدرجة بضمان شركة AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) وعائلة أحمد بك أوغلو.',
+        'تم تشييد وتسليم جميع المباني المدرجة بإرث Beyoğlu İnşaat وضمان شركة AB Yapı (Alpaslan Beyoğlu Yapı Ltd. Şti.) وعائلة أحمد بك أوغلو.',
       btnShowMap: 'عرض مواقع المشاريع على الخريطة',
       standardsBadge: 'الشفافية والضمان المؤسسي',
       standardsTitle: 'معايير البناء لدينا بخبرة 3 أجيال',
@@ -390,10 +393,13 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             <p>{activeTrans.historyP1}</p>
             <p>{activeTrans.historyP2}</p>
 
-            <blockquote className="p-5 bg-[#FAF9F6] text-stone-800 rounded-xl border border-stone-200">
+            <blockquote className="p-5 bg-[#FAF9F6] text-stone-800 rounded-xl border border-stone-200 space-y-2">
               <p className="text-sm italic font-medium leading-relaxed">
                 {activeTrans.historyQuote}
               </p>
+              <footer className="text-xs font-mono text-amber-700 font-semibold tabular-nums">
+                {activeTrans.historyLineage}
+              </footer>
             </blockquote>
           </div>
 

@@ -340,10 +340,10 @@ export const Home: React.FC<HomeProps> = ({
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed max-w-xl">
                 {language === 'tr'
-                  ? 'Fatih genelinde arsa payı sahiplerinin %50+1 salt çoğunluk kararından riskli yapı tespitine, Yarısı Bizden başvuru sürecinden noter onaylı şeffaf kat paylaşım sözleşmelerine kadar tüm aşamaları hukuki ve teknik güvenceyle yönetiyoruz.'
+                  ? '1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alan birikimimizle; Fatih genelinde %50+1 salt çoğunluk kararından riskli yapı tespitine, Yarısı Bizden başvuru sürecinden noter onaylı şeffaf kat paylaşım sözleşmelerine kadar tüm aşamaları hukuki ve teknik güvenceyle yönetiyoruz.'
                   : language === 'ar'
-                  ? 'ندير جميع مراحل التحول الحضري في الفاتح بشفافية تامة من قرار الأغلبية 50%+1 إلى فحص المباني وعقود الشراكة الموثقة.'
-                  : 'We manage every stage across Fatih from 50%+1 majority resolutions and licensed risk assessments to transparent notarized land-share agreements.'}
+                  ? 'انطلاقاً من إرثنا كأحد أوائل مطبّقي البناء بنظام الشراكة في إسطنبول منذ الستينيات، ندير جميع مراحل التحول الحضري في الفاتح بشفافية تامة من قرار الأغلبية 50%+1 إلى فحص المباني وعقود الشراكة الموثقة.'
+                  : 'Backed by a legacy among Istanbul’s earliest land-share builders since the 1960s, we manage every stage across Fatih from 50%+1 majority resolutions and licensed risk assessments to transparent notarized land-share agreements.'}
               </p>
             </div>
 
