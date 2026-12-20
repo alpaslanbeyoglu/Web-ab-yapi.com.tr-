@@ -426,7 +426,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
           onClick={handleCompassButtonClick}
           aria-label="Sana En Yakın Projemiz - Konum Pusulası"
           title={labelText}
-          className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#111315] text-amber-400 shadow-[0_12px_28px_rgba(0,0,0,0.45)] border border-stone-700 hover:border-amber-500/80 transition-all duration-150 active:scale-95 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          className="pointer-events-auto group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#1A1C1E] text-amber-400 shadow-[0_12px_28px_rgba(0,0,0,0.45)] border border-stone-700 hover:border-amber-500/80 transition-all duration-150 active:scale-95 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
         >
           <Compass
             className={`w-6 h-6 text-amber-400 transition-transform duration-300 group-hover:rotate-45 ${
@@ -437,7 +437,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
           {/* Location Status Indicator Dot: Green when active, Gray when inactive/denied */}
           <span
             aria-label={isLocationActive ? 'Konum aktif' : 'Konum kapalı'}
-            className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[#111315] transition-colors duration-200 ${
+            className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[#1A1C1E] transition-colors duration-200 ${
               isLocationActive ? 'bg-emerald-500' : 'bg-stone-400'
             }`}
           />
@@ -453,7 +453,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -10 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
-              className="pointer-events-auto bg-[#111315]/95 hover:bg-stone-900 text-stone-100 border border-stone-700/90 px-3.5 min-h-[40px] rounded-full shadow-xl text-xs font-semibold whitespace-nowrap truncate max-w-[calc(100vw-10.75rem)] sm:max-w-[290px] cursor-pointer text-left"
+              className="pointer-events-auto bg-[#1A1C1E]/95 hover:bg-stone-900 text-stone-100 border border-stone-700/90 px-3.5 min-h-[40px] rounded-full shadow-xl text-xs font-semibold whitespace-nowrap truncate max-w-[calc(100vw-10.75rem)] sm:max-w-[290px] cursor-pointer text-left"
             >
               {labelText}
             </motion.button>
@@ -479,7 +479,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-sm bg-[#111315] border border-stone-700/90 text-stone-100 rounded-2xl shadow-2xl p-6 space-y-5"
+              className="w-full max-w-sm bg-[#1A1C1E] border border-stone-700/90 text-stone-100 rounded-2xl shadow-2xl p-6 space-y-5"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
@@ -532,7 +532,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.22 }}
-              className="relative w-full max-w-lg bg-[#111315] border border-stone-700/90 text-stone-100 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="relative w-full max-w-lg bg-[#1A1C1E] border border-stone-700/90 text-stone-100 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
               {/* Modal Header */}
               <div className="p-4 sm:p-5 border-b border-stone-800 flex items-center justify-between gap-3 bg-stone-900/60">

@@ -97,7 +97,7 @@ export const ComfortPackageOptions: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#111315] text-white rounded-2xl p-6 md:p-10 border border-stone-800 space-y-8">
+    <section className="bg-[#1A1C1E] text-white rounded-2xl p-6 md:p-10 border border-stone-800 space-y-8">
       {/* Header */}
       <div className="max-w-3xl space-y-3">
         <p className="text-xs font-semibold text-amber-400">
@@ -146,7 +146,7 @@ export const ComfortPackageOptions: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20 group-hover:bg-amber-500 group-hover:text-[#111315] transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center border border-amber-500/20 group-hover:bg-amber-500 group-hover:text-[#1A1C1E] transition-colors">
                     <IconComponent className="w-4 h-4" />
                   </div>
                   <span className="text-[11px] font-medium text-stone-400">

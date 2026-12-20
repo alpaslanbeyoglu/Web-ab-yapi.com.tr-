@@ -144,8 +144,8 @@ export const Architectural3DViewer: React.FC<Architectural3DViewerProps> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#111315');
-    scene.fog = new THREE.Fog('#111315', 22, 46);
+    scene.background = new THREE.Color('#1A1C1E');
+    scene.fog = new THREE.Fog('#1A1C1E', 22, 46);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(...CAMERA_PRESETS.facade.pos);
@@ -222,7 +222,7 @@ export const Architectural3DViewer: React.FC<Architectural3DViewerProps> = ({
     );
     const rebarAccentMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#d97706',
+        color: '#9A6B2F',
         roughness: 0.35,
         metalness: 0.82,
       })
@@ -288,8 +288,8 @@ export const Architectural3DViewer: React.FC<Architectural3DViewerProps> = ({
     );
     const warmInteriorMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#f59e0b',
-        emissive: '#d97706',
+        color: '#B88746',
+        emissive: '#9A6B2F',
         emissiveIntensity: 0.35,
         roughness: 0.5,
       })
@@ -823,7 +823,7 @@ export const Architectural3DViewer: React.FC<Architectural3DViewerProps> = ({
 
   if (webglError) {
     return (
-      <div className="w-full h-[380px] sm:h-[460px] rounded-2xl bg-[#111315] border border-stone-800 flex flex-col items-center justify-center p-6 text-center text-stone-300 space-y-2">
+      <div className="w-full h-[380px] sm:h-[460px] rounded-2xl bg-[#1A1C1E] border border-stone-800 flex flex-col items-center justify-center p-6 text-center text-stone-300 space-y-2">
         <Box className="w-8 h-8 text-amber-500" aria-hidden="true" />
         <p className="font-semibold text-sm text-white">{labels.fallbackTitle}</p>
         <p className="text-xs text-stone-400 max-w-sm">{labels.fallbackDesc}</p>
@@ -832,7 +832,7 @@ export const Architectural3DViewer: React.FC<Architectural3DViewerProps> = ({
   }
 
   return (
-    <div className="relative w-full h-[400px] sm:h-[480px] lg:h-[520px] rounded-2xl overflow-hidden bg-[#111315] border border-stone-800 select-none">
+    <div className="relative w-full h-[400px] sm:h-[480px] lg:h-[520px] rounded-2xl overflow-hidden bg-[#1A1C1E] border border-stone-800 select-none">
       {/* Isolated WebGL Mount Point (Zero React children inside mountRef) */}
       <div
         ref={mountRef}

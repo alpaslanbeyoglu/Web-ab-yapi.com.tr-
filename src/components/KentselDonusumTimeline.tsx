@@ -950,7 +950,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
             <Scale className="w-3.5 h-3.5 text-teal-800 shrink-0" />
             <span>{ui.badge}</span>
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#111315] font-outfit tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1A1C1E] font-outfit tracking-tight">
             {ui.mainTitle}
           </h2>
           <p className="text-stone-600 text-xs md:text-sm leading-relaxed">
@@ -959,7 +959,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="flex items-center gap-1 p-1 bg-[#FAF9F6] rounded-xl border border-stone-200 self-start lg:self-end shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#F7F5F0] rounded-xl border border-stone-200 self-start lg:self-end shrink-0">
           <button
             onClick={() => {
               setViewMode('stepDetail');
@@ -967,8 +967,8 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
             }}
             className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
               viewMode === 'stepDetail'
-                ? 'bg-[#111315] text-white'
-                : 'text-stone-600 hover:text-[#111315]'
+                ? 'bg-[#1A1C1E] text-white'
+                : 'text-stone-600 hover:text-[#1A1C1E]'
             }`}
           >
             {ui.btnInteractive}
@@ -980,8 +980,8 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
             }}
             className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
               viewMode === 'fullFlow'
-                ? 'bg-[#111315] text-white'
-                : 'text-stone-600 hover:text-[#111315]'
+                ? 'bg-[#1A1C1E] text-white'
+                : 'text-stone-600 hover:text-[#1A1C1E]'
             }`}
           >
             {ui.btnRoadmap}
@@ -993,13 +993,13 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stone-600 font-medium px-1">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-[#111315] tabular-nums">
+            <span className="font-bold text-[#1A1C1E] tabular-nums">
               {ui.stageLabel} {activeStep.stepNumber} / 05:
             </span>
             <span className="text-teal-800 font-semibold">{content.shortTitle}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="tabular-nums font-semibold text-[#111315]">
+            <span className="tabular-nums font-semibold text-[#1A1C1E]">
               %{activeStep.progressPercent} {ui.overallProgress}
             </span>
             <span className="text-stone-300 hidden sm:inline">·</span>
@@ -1029,10 +1029,10 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
                 onClick={() => handleStepSelect(step.id)}
                 className={`relative flex flex-col text-left p-3.5 rounded-xl border transition-colors text-xs cursor-pointer ${
                   isSelected
-                    ? 'bg-[#111315] text-white border-[#111315]'
+                    ? 'bg-[#1A1C1E] text-white border-[#1A1C1E]'
                     : isCompleted
-                    ? 'bg-teal-50/70 border-teal-200 text-[#111315] hover:bg-teal-50'
-                    : 'bg-[#FAF9F6] border-stone-200 text-stone-700 hover:bg-white hover:border-stone-300'
+                    ? 'bg-teal-50/70 border-teal-200 text-[#1A1C1E] hover:bg-teal-50'
+                    : 'bg-[#F7F5F0] border-stone-200 text-stone-700 hover:bg-white hover:border-stone-300'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1 w-full mb-2">
@@ -1098,7 +1098,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
       {viewMode === 'stepDetail' && (
         <div className="space-y-8 pt-2">
           {/* Active Step Header Card */}
-          <div className="bg-[#111315] text-white rounded-2xl p-6 md:p-8 space-y-5 border border-stone-800">
+          <div className="bg-[#1A1C1E] text-white rounded-2xl p-6 md:p-8 space-y-5 border border-stone-800">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="space-y-2 max-w-3xl">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-teal-400 tabular-nums">
@@ -1203,7 +1203,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
                       <Scale className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#111315] text-base font-outfit">
+                      <h4 className="font-bold text-[#1A1C1E] text-base font-outfit">
                         {ui.legalTitle}
                       </h4>
                       <p className="text-xs text-stone-500">{ui.legalSubtitle}</p>
@@ -1259,7 +1259,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
                       <Wrench className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#111315] text-base font-outfit">
+                      <h4 className="font-bold text-[#1A1C1E] text-base font-outfit">
                         {ui.techTitle}
                       </h4>
                       <p className="text-xs text-stone-500">{ui.techSubtitle}</p>
@@ -1303,8 +1303,8 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
 
           {/* Documents & Resident Advice Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-[#FAF9F6] rounded-2xl p-6 border border-stone-200 space-y-3.5">
-              <div className="flex items-center gap-2 font-bold text-[#111315] text-sm font-outfit">
+            <div className="bg-[#F7F5F0] rounded-2xl p-6 border border-stone-200 space-y-3.5">
+              <div className="flex items-center gap-2 font-bold text-[#1A1C1E] text-sm font-outfit">
                 <FileCheck2 className="w-4 h-4 text-teal-800" />
                 <span>{ui.docsTitle}</span>
               </div>
@@ -1340,9 +1340,9 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
           </div>
 
           {/* Action Row for This Step */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl bg-[#FAF9F6] border border-stone-200">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl bg-[#F7F5F0] border border-stone-200">
             <div className="space-y-1">
-              <div className="text-sm font-bold text-[#111315] font-outfit">
+              <div className="text-sm font-bold text-[#1A1C1E] font-outfit">
                 {ui.askQuestionTitle}
               </div>
               <div className="text-xs text-stone-600">{ui.askQuestionDesc}</div>
@@ -1379,13 +1379,13 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
                     className={`absolute -left-[31px] sm:-left-[39px] top-2 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${
                       isSelected
                         ? 'bg-teal-800 text-white border-teal-800'
-                        : 'bg-[#111315] text-teal-400 border-stone-800'
+                        : 'bg-[#1A1C1E] text-teal-400 border-stone-800'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
 
-                  <div className="bg-[#FAF9F6] hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-stone-300 transition-colors space-y-4">
+                  <div className="bg-[#F7F5F0] hover:bg-white p-6 rounded-2xl border border-stone-200 hover:border-stone-300 transition-colors space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-200">
                       <div>
                         <div className="text-xs font-semibold text-teal-800 font-outfit flex flex-wrap items-center gap-2 tabular-nums">
@@ -1403,7 +1403,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
                             %{step.progressPercent} {ui.progressWord}
                           </span>
                         </div>
-                        <h4 className="text-base md:text-lg font-bold text-[#111315] mt-1 font-outfit">
+                        <h4 className="text-base md:text-lg font-bold text-[#1A1C1E] mt-1 font-outfit">
                           {stepContent.title}
                         </h4>
                       </div>
@@ -1463,7 +1463,7 @@ export const KentselDonusumTimeline: React.FC<KentselDonusumTimelineProps> = ({
       )}
 
       {/* Interactive Progress Diagnostic Tool */}
-      <div className="bg-[#111315] text-white rounded-2xl p-6 md:p-8 space-y-6 border border-stone-800">
+      <div className="bg-[#1A1C1E] text-white rounded-2xl p-6 md:p-8 space-y-6 border border-stone-800">
         <div className="space-y-1.5">
           <p className="text-xs font-semibold text-amber-400">{ui.simulatorBadge}</p>
           <h3 className="text-xl md:text-2xl font-bold font-outfit text-white">

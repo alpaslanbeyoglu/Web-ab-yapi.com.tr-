@@ -10,7 +10,7 @@ interface LogoProps {
 /**
  * AB YAPI Official Transparent Brand Logo
  * - Transparent vector emblem (3 architectural towers) + crisp brand typography
- * - Never wrapped in a white box; adapts cleanly to dark (#111315) and light (#FAF9F6) surfaces
+ * - Never wrapped in a white box; adapts cleanly to dark (#1A1C1E) and light (#F7F5F0) surfaces
  */
 export const Logo: React.FC<LogoProps> = ({
   variant = 'full',

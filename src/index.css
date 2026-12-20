@@ -4,18 +4,48 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-outfit: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Architectural Limestone, Deep Charcoal & Matte Bronze Palette */
+  --color-limestone: #F7F5F0;
+  --color-charcoal: #1A1C1E;
+
+  /* Matte Architectural Bronze (unified primary accent) */
+  --color-amber-50: #FAF6F0;
+  --color-amber-100: #F3EADF;
+  --color-amber-200: #E5D4BD;
+  --color-amber-300: #D8BF9B;
+  --color-amber-400: #D0A468;
+  --color-amber-500: #B88746;
+  --color-amber-600: #9A6B2F;
+  --color-amber-700: #825824;
+  --color-amber-800: #6B471C;
+  --color-amber-900: #543715;
+  --color-amber-950: #35220C;
+
+  /* Unify former teal tokens into refined architectural bronze & charcoal-stone */
+  --color-teal-50: #FAF6F0;
+  --color-teal-100: #F2ECE3;
+  --color-teal-200: #E2D8C8;
+  --color-teal-300: #C8B598;
+  --color-teal-400: #D0A468;
+  --color-teal-500: #B88746;
+  --color-teal-600: #9A6B2F;
+  --color-teal-700: #825824;
+  --color-teal-800: #7B5422;
+  --color-teal-900: #2C2926;
+  --color-teal-950: #1A1C1E;
 }
 
 @layer base {
   html {
-    background-color: #FAF9F6;
+    background-color: #F7F5F0;
     color: #1C1917;
     scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF9F6;
+    background-color: #F7F5F0;
     color: #1C1917;
   }
 
@@ -50,14 +80,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F5F4;
+  background: #F1EDE5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D6D3D1;
+  background: #D4CEC2;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F5E66;
+  background: #9A6B2F;
 }
 
 /* Leaflet map custom marker */

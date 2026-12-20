@@ -55,7 +55,7 @@ export const MapView: React.FC<MapViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-10 space-y-6 md:space-y-8">
       {/* Page Title Header */}
-      <div className="bg-[#111315] text-stone-100 p-6 sm:p-8 md:p-12 rounded-2xl border border-stone-800 space-y-3">
+      <div className="bg-[#1A1C1E] text-stone-100 p-6 sm:p-8 md:p-12 rounded-2xl border border-stone-800 space-y-3">
         <div className="text-xs font-medium text-amber-500">
           Fatih Suriçi Proje & Şantiye Veritabanı
         </div>
@@ -99,7 +99,7 @@ export const MapView: React.FC<MapViewProps> = ({
               onClick={() => setViewMode('both')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'both'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -109,7 +109,7 @@ export const MapView: React.FC<MapViewProps> = ({
               onClick={() => setViewMode('map')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 viewMode === 'map'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -120,7 +120,7 @@ export const MapView: React.FC<MapViewProps> = ({
               onClick={() => setViewMode('list')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -228,7 +228,7 @@ export const MapView: React.FC<MapViewProps> = ({
                 <div className="px-4 pb-4">
                   <button
                     onClick={() => handleSelect(project)}
-                    className="w-full min-h-[42px] bg-[#111315] hover:bg-amber-600 text-white text-xs font-semibold rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full min-h-[42px] bg-[#1A1C1E] hover:bg-amber-600 text-white text-xs font-semibold rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Detay</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

@@ -11,7 +11,7 @@ export const TransformationTimelineCalculator: React.FC = () => {
   return (
     <div className="bg-white p-6 md:p-8 rounded-2xl border border-stone-200 space-y-6">
       <div className="space-y-2">
-        <h3 className="text-xl font-bold text-[#111315] font-outfit flex items-center gap-2">
+        <h3 className="text-xl font-bold text-[#1A1C1E] font-outfit flex items-center gap-2">
           <Calendar className="w-5 h-5 text-teal-800" />
           Dönüşüm Takvimi Hesaplayıcı
         </h3>
@@ -29,7 +29,7 @@ export const TransformationTimelineCalculator: React.FC = () => {
               min={1}
               value={floors}
               onChange={(e) => setFloors(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-full bg-[#FAF9F6] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#111315] tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 transition-colors"
+              className="w-full bg-[#F7F5F0] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#1A1C1E] tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 transition-colors"
             />
           </div>
           <div className="space-y-2">
@@ -41,12 +41,12 @@ export const TransformationTimelineCalculator: React.FC = () => {
               min={1}
               value={apartments}
               onChange={(e) => setApartments(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-full bg-[#FAF9F6] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#111315] tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 transition-colors"
+              className="w-full bg-[#F7F5F0] border border-stone-200 rounded-xl px-4 py-3 text-sm font-medium text-[#1A1C1E] tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 transition-colors"
             />
           </div>
         </div>
 
-        <div className="bg-[#111315] rounded-2xl p-6 flex flex-col justify-center items-center text-center space-y-2 border border-stone-800">
+        <div className="bg-[#1A1C1E] rounded-2xl p-6 flex flex-col justify-center items-center text-center space-y-2 border border-stone-800">
           <span className="text-stone-400 text-xs font-medium">Tahmini Süre</span>
           <div className="text-5xl font-bold text-white font-outfit tabular-nums">
             {estimateMonths}

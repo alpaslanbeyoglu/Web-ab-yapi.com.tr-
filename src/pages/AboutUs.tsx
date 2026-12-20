@@ -355,7 +355,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Corporate Header Banner */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 border border-stone-800">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 border border-stone-800">
         <div className="space-y-3 max-w-2xl">
           <div className="text-xs font-medium text-amber-500">
             {activeTrans.badge}
@@ -393,7 +393,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             <p>{activeTrans.historyP1}</p>
             <p>{activeTrans.historyP2}</p>
 
-            <blockquote className="p-5 bg-[#FAF9F6] text-stone-800 rounded-xl border border-stone-200 space-y-2">
+            <blockquote className="p-5 bg-[#F7F5F0] text-stone-800 rounded-xl border border-stone-200 space-y-2">
               <p className="text-sm italic font-medium leading-relaxed">
                 {activeTrans.historyQuote}
               </p>
@@ -436,7 +436,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             </p>
           </div>
 
-          <div className="bg-[#111315] text-stone-100 p-7 rounded-2xl border border-stone-800 space-y-3">
+          <div className="bg-[#1A1C1E] text-stone-100 p-7 rounded-2xl border border-stone-800 space-y-3">
             <h3 className="text-base md:text-lg font-bold text-white font-outfit">
               {activeTrans.qualityTitle}
             </h3>
@@ -589,7 +589,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
 
         {/* Institutional Equity & Multi-Sector Continuity Strip */}
         <Reveal duration={600} yOffset={22}>
-          <div className="bg-[#111315] text-stone-100 rounded-2xl border border-stone-800 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="bg-[#1A1C1E] text-stone-100 rounded-2xl border border-stone-800 p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-500">
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -643,7 +643,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
             </p>
           </div>
 
-          <div className="bg-[#111315] text-white px-5 py-4 rounded-xl text-center shrink-0 border border-stone-800">
+          <div className="bg-[#1A1C1E] text-white px-5 py-4 rounded-xl text-center shrink-0 border border-stone-800">
             <div className="text-2xl md:text-3xl font-bold text-amber-400 font-outfit tabular-nums">
               120+
             </div>
@@ -662,7 +662,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
                 onClick={() => setSelectedNeighborhood(nh)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedNeighborhood === nh
-                    ? 'bg-[#111315] text-white'
+                    ? 'bg-[#1A1C1E] text-white'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200 hover:text-stone-950'
                 }`}
               >
@@ -681,7 +681,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
               placeholder={activeTrans.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-[#FAF9F6] border border-stone-300 rounded-lg text-xs text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:border-teal-800 font-medium"
+              className="w-full pl-9 pr-4 py-2 bg-[#F7F5F0] border border-stone-300 rounded-lg text-xs text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:border-teal-800 font-medium"
             />
           </div>
         </div>
@@ -693,10 +693,10 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
               key={proj.id}
               type="button"
               onClick={() => handleCopyAddress(proj)}
-              className="text-left bg-[#FAF9F6] hover:bg-white border border-stone-200 hover:border-stone-400 rounded-xl p-3.5 transition-colors cursor-pointer group flex items-start gap-2.5 press-feedback"
+              className="text-left bg-[#F7F5F0] hover:bg-white border border-stone-200 hover:border-stone-400 rounded-xl p-3.5 transition-colors cursor-pointer group flex items-start gap-2.5 press-feedback"
               title={activeTrans.copyTitle}
             >
-              <div className="w-7 h-7 rounded-lg bg-stone-200/70 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#111315] group-hover:text-amber-400 transition-colors">
+              <div className="w-7 h-7 rounded-lg bg-stone-200/70 text-amber-700 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#1A1C1E] group-hover:text-amber-400 transition-colors">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0 space-y-0.5">
@@ -717,7 +717,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-10 bg-[#FAF9F6] rounded-xl border border-stone-200 text-stone-500 text-xs">
+          <div className="text-center py-10 bg-[#F7F5F0] rounded-xl border border-stone-200 text-stone-500 text-xs">
             {activeTrans.noResults}
           </div>
         )}
@@ -738,7 +738,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       </section>
 
       {/* Core Engineering & Work Principles */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-8">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-8">
         <div className="max-w-xl space-y-1.5">
           <span className="text-xs font-medium text-amber-500">
             {activeTrans.standardsBadge}

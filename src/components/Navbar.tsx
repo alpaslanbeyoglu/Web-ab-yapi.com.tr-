@@ -53,8 +53,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`sticky top-0 z-50 text-stone-100 border-b transition-[transform,background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isScrolled
-          ? 'bg-[#111315]/88 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.32)] border-stone-800/90'
-          : 'bg-[#111315] border-stone-800/60'
+          ? 'bg-[#1A1C1E]/88 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.32)] border-stone-800/90'
+          : 'bg-[#1A1C1E] border-stone-800/60'
       }`}
       style={{
         transform: isHidden ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Dark Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#111315] border-b border-stone-800 px-4 py-4 space-y-1.5 shadow-2xl animate-fadeIn">
+        <div className="lg:hidden bg-[#1A1C1E] border-b border-stone-800 px-4 py-4 space-y-1.5 shadow-2xl animate-fadeIn">
           {navLinks.map((link) => (
             <button
               key={link.id}

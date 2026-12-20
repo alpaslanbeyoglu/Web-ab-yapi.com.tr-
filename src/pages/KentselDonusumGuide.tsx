@@ -29,7 +29,7 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-12">
       {/* Page Header */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-4">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 space-y-4">
         <div className="text-xs font-medium text-amber-500">
           6306 Sayılı Kanun · Yasal Mevzuat ve Süreç Rehberi
         </div>
@@ -63,7 +63,7 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-6 text-xs md:text-sm text-stone-700">
-          <div className="bg-[#FAF9F6] p-5 rounded-xl border border-stone-200 space-y-2">
+          <div className="bg-[#F7F5F0] p-5 rounded-xl border border-stone-200 space-y-2">
             <h3 className="font-bold text-stone-950 font-outfit text-base">Ödeme Şartları</h3>
             <ul className="list-disc list-inside space-y-1.5 text-stone-600">
               <li>Faiz destekli ve mülk sahibi tarafından geri ödemeli finansman planı.</li>
@@ -71,7 +71,7 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
               <li>Bağımsız bölüm başına güncel üst limitler Bakanlık tarafından belirlenir.</li>
             </ul>
           </div>
-          <div className="bg-[#FAF9F6] p-5 rounded-xl border border-stone-200 space-y-2">
+          <div className="bg-[#F7F5F0] p-5 rounded-xl border border-stone-200 space-y-2">
             <h3 className="font-bold text-stone-950 font-outfit text-base">Vade ve Esneklik</h3>
             <ul className="list-disc list-inside space-y-1.5 text-stone-600">
               <li>10 yıla kadar uzun vadeli geri ödeme seçeneği.</li>
@@ -96,7 +96,7 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   selectedCategory === cat
-                    ? 'bg-[#111315] text-white'
+                    ? 'bg-[#1A1C1E] text-white'
                     : 'text-stone-600 hover:text-stone-950'
                 }`}
               >
@@ -124,7 +124,7 @@ export const KentselDonusumGuide: React.FC<GuideProps> = ({
                 </h3>
 
                 {guide.lawReference && (
-                  <div className="flex items-start gap-1.5 text-[11px] text-amber-800 font-medium bg-[#FAF9F6] p-2.5 rounded-lg border border-stone-200">
+                  <div className="flex items-start gap-1.5 text-[11px] text-amber-800 font-medium bg-[#F7F5F0] p-2.5 rounded-lg border border-stone-200">
                     <Scale className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>Referans: {guide.lawReference}</span>
                   </div>

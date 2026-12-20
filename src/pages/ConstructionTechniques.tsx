@@ -238,7 +238,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
   return (
     <div className="space-y-14 md:space-y-16 pb-16">
       {/* 1. CORPORATE ENGINEERING HEADER */}
-      <section className="bg-[#111315] text-stone-100 border-b border-stone-800">
+      <section className="bg-[#1A1C1E] text-stone-100 border-b border-stone-800">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-14 space-y-6">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-400 font-medium">
             <span className="text-amber-500">Fatih & İstanbul Şantiye Mühendisliği</span>
@@ -520,7 +520,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
         aria-labelledby="cutaway-diagram-heading"
       >
         <Reveal duration={620} yOffset={26}>
-          <div className="bg-[#111315] text-stone-100 rounded-2xl border border-stone-800 p-6 md:p-8 space-y-6">
+          <div className="bg-[#1A1C1E] text-stone-100 rounded-2xl border border-stone-800 p-6 md:p-8 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-800 pb-4">
               <div className="space-y-1">
                 <span className="text-xs font-medium text-amber-500">
@@ -700,7 +700,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
           <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#111315] text-stone-100 text-xs font-semibold">
+                <tr className="bg-[#1A1C1E] text-stone-100 text-xs font-semibold">
                   <th className="py-4 px-5">Uygulama Yöntemi</th>
                   <th className="py-4 px-5">Uygun Zemin & Parsel</th>
                   <th className="py-4 px-5">Bitişik Nizam Güvenliği</th>
@@ -838,7 +838,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
                     onClick={() => setFaqCategory(cat)}
                     className={`px-3.5 min-h-[40px] rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 press-feedback ${
                       faqCategory === cat
-                        ? 'bg-[#111315] text-white'
+                        ? 'bg-[#1A1C1E] text-white'
                         : 'bg-stone-100 text-stone-700 hover:bg-stone-200 hover:text-stone-950'
                     }`}
                   >
@@ -987,7 +987,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
                   onClick={() => setPhaseFilter(group)}
                   className={`px-3.5 min-h-[38px] rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 press-feedback ${
                     phaseFilter === group
-                      ? 'bg-[#111315] text-white'
+                      ? 'bg-[#1A1C1E] text-white'
                       : 'bg-stone-100 text-stone-700 hover:bg-stone-200 hover:text-stone-950'
                   }`}
                 >
@@ -1077,7 +1077,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
           <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#111315] text-stone-100 text-xs font-semibold">
+                <tr className="bg-[#1A1C1E] text-stone-100 text-xs font-semibold">
                   <th className="py-4 px-5">Malzeme / Sistem</th>
                   <th className="py-4 px-5">Isı, Ses &amp; Nem Performansı</th>
                   <th className="py-4 px-5">Yapısal Ağırlık &amp; Deprem Etkisi</th>
@@ -1201,7 +1201,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
                     onClick={() => setGlossaryCategory(cat)}
                     className={`px-3.5 min-h-[38px] rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 press-feedback ${
                       glossaryCategory === cat
-                        ? 'bg-[#111315] text-white'
+                        ? 'bg-[#1A1C1E] text-white'
                         : 'bg-stone-100 text-stone-700 hover:bg-stone-200 hover:text-stone-950'
                     }`}
                   >
@@ -1220,7 +1220,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
                 {filteredGlossary.map((item) => (
                   <article
                     key={item.id}
-                    className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 sm:p-5 flex flex-col justify-between space-y-2.5"
+                    className="rounded-xl border border-stone-200 bg-[#F7F5F0] p-4 sm:p-5 flex flex-col justify-between space-y-2.5"
                   >
                     <div className="space-y-1.5">
                       <span className="text-[11px] font-medium text-teal-800">
@@ -1263,7 +1263,7 @@ export const ConstructionTechniques: React.FC<ConstructionTechniquesProps> = ({
 
       {/* 9. ENGINEER SITE INSPECTION CTA */}
       <Reveal as="section" duration={620} yOffset={26} className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="bg-[#111315] text-stone-100 rounded-2xl p-7 md:p-10 border border-stone-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="bg-[#1A1C1E] text-stone-100 rounded-2xl p-7 md:p-10 border border-stone-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-500">
               <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />

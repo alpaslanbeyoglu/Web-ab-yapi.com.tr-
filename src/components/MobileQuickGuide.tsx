@@ -57,7 +57,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
   const inquiryText = `Merhaba AB Yapı,\n\nMobil siteden ${grossSqM} m² dairem için hesaplama yaptım.\nTahmini ödeme farkı: ₺${netOutOfPocket.toLocaleString('tr-TR')}.\nÜcretsiz yerinde inceleme ve detaylı bilgi rica ediyorum.`;
 
   return (
-    <div className="block md:hidden bg-[#111315] text-white rounded-2xl p-5 border border-stone-800 space-y-5">
+    <div className="block md:hidden bg-[#1A1C1E] text-white rounded-2xl p-5 border border-stone-800 space-y-5">
       {/* Mobile Header */}
       <div className="text-center space-y-1.5 border-b border-stone-800 pb-4">
         <p className="text-xs font-semibold text-amber-400">
@@ -165,7 +165,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
                 step="1000"
                 value={unitCost}
                 onChange={(e) => setUnitCost(Number(e.target.value))}
-                className="w-full bg-[#111315] border border-stone-700 rounded-xl p-2.5 text-xs font-semibold text-amber-300 tabular-nums"
+                className="w-full bg-[#1A1C1E] border border-stone-700 rounded-xl p-2.5 text-xs font-semibold text-amber-300 tabular-nums"
               />
               <p className="text-[11px] text-stone-400 mt-1.5 leading-relaxed">
                 Öntanımlı birim maliyet <strong className="text-stone-200">$800 USD / m²</strong> karşılığı{' '}
@@ -176,7 +176,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               </p>
             </div>
 
-            <div className="p-3 bg-[#111315] rounded-xl space-y-1.5 border border-stone-800">
+            <div className="p-3 bg-[#1A1C1E] rounded-xl space-y-1.5 border border-stone-800">
               <div className="flex justify-between text-stone-400">
                 <span>Toplam Maliyet:</span>
                 <span className="font-semibold text-white tabular-nums">
@@ -219,7 +219,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
           </div>
 
           <div className="space-y-2">
-            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#1A1C1E] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-teal-300 block tabular-nums">
@@ -231,7 +231,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#1A1C1E] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white block tabular-nums">
@@ -243,7 +243,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#1A1C1E] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-amber-300 block">Taşınma ve Kira Destekleri</strong>
@@ -253,7 +253,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               </div>
             </div>
 
-            <div className="p-3 bg-[#111315] rounded-xl border border-stone-800 flex items-start gap-2.5">
+            <div className="p-3 bg-[#1A1C1E] rounded-xl border border-stone-800 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-stone-300 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white block">%1 KDV ve Harç / Damga Vergisi Muafiyeti</strong>
@@ -279,13 +279,13 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
           </p>
 
           <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="bg-[#111315] p-3 rounded-xl border border-stone-800">
+            <div className="bg-[#1A1C1E] p-3 rounded-xl border border-stone-800">
               <div className="text-lg font-bold text-amber-400 font-outfit tabular-nums">
                 65+ Yıl
               </div>
               <div className="text-[11px] text-stone-400">Köklü Tecrübe</div>
             </div>
-            <div className="bg-[#111315] p-3 rounded-xl border border-stone-800">
+            <div className="bg-[#1A1C1E] p-3 rounded-xl border border-stone-800">
               <div className="text-lg font-bold text-teal-400 font-outfit tabular-nums">
                 120+
               </div>
@@ -346,7 +346,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
 
             <button
               onClick={() => setActiveTab('contact')}
-              className="w-full bg-[#111315] hover:bg-stone-800 text-teal-300 font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-teal-700/40 transition-colors cursor-pointer"
+              className="w-full bg-[#1A1C1E] hover:bg-stone-800 text-teal-300 font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-teal-700/40 transition-colors cursor-pointer"
             >
               <span>Ücretsiz Yerinde Teknik İnceleme İste</span>
               <ArrowRight className="w-4 h-4" />

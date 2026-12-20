@@ -210,7 +210,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
       {/* Header Banner */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
         <div className="max-w-3xl space-y-3">
           <div className="text-xs font-medium text-amber-500">
             {activeTrans.badge}
@@ -325,7 +325,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           </div>
         </div>
 
-        <div className="p-4 bg-[#FAF9F6] rounded-xl border border-stone-200 text-xs text-stone-700 space-y-1">
+        <div className="p-4 bg-[#F7F5F0] rounded-xl border border-stone-200 text-xs text-stone-700 space-y-1">
           <div className="font-semibold text-stone-900 flex items-center gap-1.5">
             <Info className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
             <span>{activeTrans.noteTitle}</span>
@@ -360,7 +360,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
               placeholder={activeTrans.searchPlaceholder}
               value={searchDistrict}
               onChange={(e) => setSearchDistrict(e.target.value)}
-              className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg pl-10 pr-9 py-2.5 text-xs font-medium text-stone-900 focus:outline-hidden focus:border-teal-800 transition-colors"
+              className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg pl-10 pr-9 py-2.5 text-xs font-medium text-stone-900 focus:outline-hidden focus:border-teal-800 transition-colors"
             />
             {searchDistrict && (
               <button
@@ -382,7 +382,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
               onClick={() => setSideFilter('all')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'all'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -392,7 +392,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
               onClick={() => setSideFilter('europe')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'europe'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -402,7 +402,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
               onClick={() => setSideFilter('asia')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 sideFilter === 'asia'
-                  ? 'bg-[#111315] text-white'
+                  ? 'bg-[#1A1C1E] text-white'
                   : 'text-stone-600 hover:text-stone-950'
               }`}
             >
@@ -428,7 +428,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
         {/* Data Table */}
         <div className="overflow-x-auto rounded-xl border border-stone-200">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#FAF9F6] text-stone-700 font-semibold border-b border-stone-200 select-none">
+            <thead className="bg-[#F7F5F0] text-stone-700 font-semibold border-b border-stone-200 select-none">
               <tr>
                 <th
                   onClick={() => toggleSort('name')}
@@ -475,7 +475,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
                 const isEurope = EUROPEAN_DISTRICTS.has(d.district);
 
                 return (
-                  <tr key={idx} className="hover:bg-[#FAF9F6] transition-colors">
+                  <tr key={idx} className="hover:bg-[#F7F5F0] transition-colors">
                     <td className="p-3.5 font-semibold text-stone-950 text-sm">
                       <div className="flex items-center gap-2">
                         <span>{language === 'ar' && d.district === 'Fatih' ? 'الفاتح' : d.district}</span>
@@ -513,7 +513,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
                     <td className="p-3.5 text-right">
                       <button
                         onClick={() => setActiveTab('contact')}
-                        className="bg-stone-100 hover:bg-[#111315] hover:text-white text-stone-800 font-semibold px-3 py-1.5 rounded-lg transition-colors text-[11px] cursor-pointer whitespace-nowrap"
+                        className="bg-stone-100 hover:bg-[#1A1C1E] hover:text-white text-stone-800 font-semibold px-3 py-1.5 rounded-lg transition-colors text-[11px] cursor-pointer whitespace-nowrap"
                       >
                         {activeTrans.btnAction}
                       </button>
@@ -525,7 +525,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ stats, setActiveTab }) =
           </table>
 
           {filteredAndSortedDistricts.length === 0 && (
-            <div className="text-center py-12 bg-[#FAF9F6] text-stone-500 space-y-3">
+            <div className="text-center py-12 bg-[#F7F5F0] text-stone-500 space-y-3">
               <Search className="w-8 h-8 text-stone-300 mx-auto" aria-hidden="true" />
               <p className="text-xs font-semibold">{activeTrans.noResults}</p>
               <button

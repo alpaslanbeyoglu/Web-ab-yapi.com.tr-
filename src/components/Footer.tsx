@@ -163,7 +163,7 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
   return (
     <>
-      <footer className="bg-[#111315] text-stone-300 border-t border-stone-800 pt-14 pb-24 sm:pb-28 relative z-20">
+      <footer className="bg-[#1A1C1E] text-stone-300 border-t border-stone-800 pt-14 pb-24 sm:pb-28 relative z-20">
         <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Brand Column */}
@@ -380,7 +380,7 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
       {activeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
           <div className="bg-stone-900 border border-stone-800 text-stone-100 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#111315]">
+            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#1A1C1E]">
               <div className="flex items-center gap-2.5">
                 <FileText className="w-4 h-4 text-amber-500" aria-hidden="true" />
                 <h3 className="font-semibold text-base text-white">
@@ -400,7 +400,7 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
               {policyContents[activeModal].content}
             </div>
 
-            <div className="p-4 bg-[#111315] border-t border-stone-800 flex justify-end">
+            <div className="p-4 bg-[#1A1C1E] border-t border-stone-800 flex justify-end">
               <button
                 onClick={() => setActiveModal(null)}
                 className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"

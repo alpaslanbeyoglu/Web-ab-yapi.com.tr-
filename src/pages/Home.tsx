@@ -75,7 +75,7 @@ export const Home: React.FC<HomeProps> = ({
       {/* 1. MOBILE-FIRST ARCHITECTURAL SPLIT HERO WITH SUBTLE GPU PARALLAX */}
       <section
         ref={heroSectionRef}
-        className="bg-[#111315] text-stone-100 border-b border-stone-800 overflow-x-clip"
+        className="bg-[#1A1C1E] text-stone-100 border-b border-stone-800 overflow-x-clip"
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-6 lg:gap-0">
@@ -181,7 +181,7 @@ export const Home: React.FC<HomeProps> = ({
                 {/* Soft dark gradient overlay for crisp text readability */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#111315]/90 via-[#111315]/35 to-[#111315]/15 pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1A1C1E]/90 via-[#1A1C1E]/35 to-[#1A1C1E]/15 pointer-events-none"
                 />
                 <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-100">
                   <span className="font-medium drop-shadow-xs">
@@ -475,7 +475,7 @@ export const Home: React.FC<HomeProps> = ({
                 onClick={() => handleSelectStructuralLayer('foundation')}
                 className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
                   activeLayerFocus === 'foundation'
-                    ? 'bg-[#111315] text-stone-100 border-stone-800'
+                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
                     : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
                 }`}
               >
@@ -503,7 +503,7 @@ export const Home: React.FC<HomeProps> = ({
                 onClick={() => handleSelectStructuralLayer('core')}
                 className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
                   activeLayerFocus === 'core'
-                    ? 'bg-[#111315] text-stone-100 border-stone-800'
+                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
                     : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
                 }`}
               >
@@ -531,7 +531,7 @@ export const Home: React.FC<HomeProps> = ({
                 onClick={() => handleSelectStructuralLayer('facade')}
                 className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
                   activeLayerFocus === 'facade'
-                    ? 'bg-[#111315] text-stone-100 border-stone-800'
+                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
                     : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
                 }`}
               >
@@ -639,7 +639,7 @@ export const Home: React.FC<HomeProps> = ({
 
       {/* 6. QUIET EDITORIAL CONSULTATION CTA */}
       <Reveal as="section" duration={640} yOffset={28} className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="bg-[#111315] text-stone-100 rounded-2xl p-8 md:p-10 border border-stone-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-[#1A1C1E] text-stone-100 rounded-2xl p-8 md:p-10 border border-stone-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <span className="text-xs font-medium text-amber-500">
               {language === 'tr'

@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#111315] text-white flex flex-col items-center justify-center p-6 text-center">
+        <div className="min-h-screen bg-[#1A1C1E] text-white flex flex-col items-center justify-center p-6 text-center">
           <div className="max-w-md bg-stone-900 border border-stone-800 rounded-2xl p-8">
             <div className="w-14 h-14 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center mx-auto mb-4 border border-red-500/20">
               <AlertTriangle className="w-7 h-7" />
@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Uygulama yüklenirken beklenmeyen bir hata oluştu. Lütfen tarayıcı önbelleğinizi temizleyip yeniden deneyin.
             </p>
             {this.state.error && (
-              <div className="bg-[#111315] p-3 rounded-lg text-xs font-mono text-red-300 mb-6 text-left overflow-auto max-h-32 border border-stone-800">
+              <div className="bg-[#1A1C1E] p-3 rounded-lg text-xs font-mono text-red-300 mb-6 text-left overflow-auto max-h-32 border border-stone-800">
                 {this.state.error.toString()}
               </div>
             )}

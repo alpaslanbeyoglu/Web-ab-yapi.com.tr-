@@ -98,7 +98,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
           aria-labelledby="pwa-install-modal-title"
         >
           <div className="bg-stone-900 border border-stone-800 text-stone-100 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#111315]">
+            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#1A1C1E]">
               <div className="flex items-center gap-2.5">
                 <Smartphone className="w-4 h-4 text-amber-500" aria-hidden="true" />
                 <h3 id="pwa-install-modal-title" className="font-semibold text-sm text-white">
@@ -117,7 +117,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
             <div className="p-5 space-y-4 text-xs text-stone-300 leading-relaxed">
               <p className="text-stone-400">{copy.subtitle}</p>
               {isIOS ? (
-                <div className="space-y-3 bg-[#111315] border border-stone-800 rounded-xl p-4">
+                <div className="space-y-3 bg-[#1A1C1E] border border-stone-800 rounded-xl p-4">
                   <div className="flex items-start gap-2.5">
                     <Share className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{copy.iosStep1}</span>
@@ -128,14 +128,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'f
                   </div>
                 </div>
               ) : (
-                <div className="bg-[#111315] border border-stone-800 rounded-xl p-4 flex items-start gap-2.5">
+                <div className="bg-[#1A1C1E] border border-stone-800 rounded-xl p-4 flex items-start gap-2.5">
                   <Download className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{copy.genericStep}</span>
                 </div>
               )}
             </div>
 
-            <div className="p-4 bg-[#111315] border-t border-stone-800 flex justify-end">
+            <div className="p-4 bg-[#1A1C1E] border-t border-stone-800 flex justify-end">
               <button
                 onClick={() => setShowInstructions(false)}
                 className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"

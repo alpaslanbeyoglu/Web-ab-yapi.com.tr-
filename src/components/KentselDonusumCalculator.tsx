@@ -130,7 +130,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
                 id="calc-district"
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 focus:outline-hidden focus:border-teal-800 transition-colors"
+                className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 focus:outline-hidden focus:border-teal-800 transition-colors"
               >
                 <option value="Fatih">Fatih</option>
                 <option value="Zeytinburnu">Zeytinburnu</option>
@@ -149,7 +149,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
                 type="number"
                 value={constructionYear}
                 onChange={(e) => setConstructionYear(Number(e.target.value))}
-                className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
+                className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
               />
             </div>
 
@@ -162,7 +162,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
                 type="number"
                 value={apartmentCount}
                 onChange={(e) => setApartmentCount(Number(e.target.value))}
-                className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
+                className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
               />
             </div>
 
@@ -175,7 +175,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
                 type="number"
                 value={grossSqM}
                 onChange={(e) => setGrossSqM(Number(e.target.value))}
-                className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
+                className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-stone-900 tabular-nums focus:outline-hidden focus:border-teal-800"
               />
             </div>
 
@@ -188,7 +188,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
                 type="number"
                 value={unitCostPerSqM}
                 onChange={(e) => setUnitCostPerSqM(Number(e.target.value))}
-                className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-teal-900 tabular-nums focus:outline-hidden focus:border-teal-800"
+                className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg px-3.5 py-2.5 text-sm font-semibold text-teal-900 tabular-nums focus:outline-hidden focus:border-teal-800"
               />
             </div>
           </div>
@@ -206,7 +206,7 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
         </div>
 
         {/* Right: Obsidian Architectural Summary Sheet */}
-        <div className="lg:col-span-5 bg-[#111315] text-stone-100 p-6 md:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 bg-[#1A1C1E] text-stone-100 p-6 md:p-8 lg:p-10 flex flex-col justify-between space-y-6">
           <div className="space-y-5">
             <div className="border-b border-stone-800 pb-3">
               <span className="text-xs text-amber-500 font-medium">Bireysel Daire Özeti</span>

@@ -157,7 +157,7 @@ export const ScrollProgressBar: React.FC = () => {
     >
       <div
         ref={barRef}
-        className="h-full w-full bg-gradient-to-r from-amber-500 via-amber-400 to-orange-500 origin-left"
+        className="h-full w-full bg-gradient-to-r from-[#825824] via-[#B88746] to-[#D0A468] origin-left"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

@@ -260,7 +260,7 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
           <p className="text-xs font-semibold text-teal-800">
             Kentsel Dönüşüm Soru ve Cevap Rehberi
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#111315] font-outfit tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#1A1C1E] font-outfit tracking-tight">
             Sıkça Sorulan Sorular ve Yasal Cevapları
           </h2>
           <p className="text-stone-600 text-xs md:text-sm max-w-2xl leading-relaxed">
@@ -277,7 +277,7 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
           </button>
           <button
             onClick={() => toggleAll(false)}
-            className="text-xs font-semibold text-stone-600 hover:text-[#111315] bg-stone-100 hover:bg-stone-200 px-3.5 py-2 rounded-lg transition-colors cursor-pointer"
+            className="text-xs font-semibold text-stone-600 hover:text-[#1A1C1E] bg-stone-100 hover:bg-stone-200 px-3.5 py-2 rounded-lg transition-colors cursor-pointer"
           >
             Kapat
           </button>
@@ -292,7 +292,7 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Sorularda, kanun maddelerinde veya konularda ara (ör: %50+1, kira desteği, C30/C40 beton, noter)..."
-          className="w-full pl-10 pr-10 py-3 bg-[#FAF9F6] border border-stone-200 rounded-xl text-xs md:text-sm text-[#111315] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 focus:bg-white transition-colors"
+          className="w-full pl-10 pr-10 py-3 bg-[#F7F5F0] border border-stone-200 rounded-xl text-xs md:text-sm text-[#1A1C1E] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-800 focus:bg-white transition-colors"
         />
         {searchQuery && (
           <button
@@ -318,8 +318,8 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
                 onClick={() => handleCategoryChange(cat)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#111315] text-white'
-                    : 'bg-[#FAF9F6] hover:bg-stone-100 text-stone-700 border border-stone-200'
+                    ? 'bg-[#1A1C1E] text-white'
+                    : 'bg-[#F7F5F0] hover:bg-stone-100 text-stone-700 border border-stone-200'
                 }`}
               >
                 <span>{cat}</span>
@@ -339,9 +339,9 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
       {/* Accordion FAQ Items List */}
       <div className="space-y-3">
         {filteredFaqs.length === 0 ? (
-          <div className="bg-[#FAF9F6] border border-dashed border-stone-300 rounded-xl p-8 text-center space-y-3">
+          <div className="bg-[#F7F5F0] border border-dashed border-stone-300 rounded-xl p-8 text-center space-y-3">
             <HelpCircle className="w-9 h-9 text-stone-300 mx-auto" />
-            <div className="text-sm font-bold text-[#111315] font-outfit">
+            <div className="text-sm font-bold text-[#1A1C1E] font-outfit">
               Aramanızla eşleşen soru bulunamadı.
             </div>
             <p className="text-xs text-stone-500 max-w-md mx-auto">
@@ -398,7 +398,7 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
                         </>
                       )}
                     </div>
-                    <h3 className="font-bold text-[#111315] text-sm md:text-base leading-snug font-outfit">
+                    <h3 className="font-bold text-[#1A1C1E] text-sm md:text-base leading-snug font-outfit">
                       {item.question}
                     </h3>
                   </div>
@@ -425,8 +425,8 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
                     <p className="leading-relaxed text-stone-700">{item.answer}</p>
 
                     {item.highlightPoints && (
-                      <div className="bg-[#FAF9F6] p-3.5 rounded-xl border border-stone-200 space-y-2">
-                        <div className="text-xs font-semibold text-[#111315]">
+                      <div className="bg-[#F7F5F0] p-3.5 rounded-xl border border-stone-200 space-y-2">
+                        <div className="text-xs font-semibold text-[#1A1C1E]">
                           Öne Çıkan Noktalar
                         </div>
                         <ul className="space-y-1.5 text-xs text-stone-600">
@@ -455,7 +455,7 @@ export const KentselDonusumFAQ: React.FC<KentselDonusumFAQProps> = ({
       </div>
 
       {/* Bottom Consultation Banner */}
-      <div className="bg-[#111315] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-stone-800">
+      <div className="bg-[#1A1C1E] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-stone-800">
         <div className="space-y-2">
           <p className="text-xs font-semibold text-amber-400">
             Binanıza Özel Teknik Danışmanlık

@@ -122,7 +122,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
       {/* Header Banner */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
         <div className="space-y-3 max-w-2xl">
           <div className="text-xs font-medium text-amber-500">
             {activeTrans.badge}
@@ -253,7 +253,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
             </div>
 
             {submitted ? (
-              <div className="p-6 bg-[#FAF9F6] rounded-xl border border-stone-200 text-center space-y-3">
+              <div className="p-6 bg-[#F7F5F0] rounded-xl border border-stone-200 text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-teal-800 mx-auto" aria-hidden="true" />
                 <h3 className="font-bold text-stone-950 text-lg font-outfit">{activeTrans.successTitle}</h3>
                 <p className="text-xs text-stone-600 max-w-md mx-auto leading-relaxed">
@@ -277,7 +277,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                       placeholder="Ahmet Yılmaz"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
+                      className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                   <div>
@@ -288,7 +288,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                       placeholder="0532 123 45 67"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
+                      className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                 </div>
@@ -301,7 +301,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                       placeholder="ornek@domain.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
+                      className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                   <div>
@@ -309,7 +309,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                     <select
                       value={formData.district}
                       onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
+                      className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                     >
                       <option value="Fatih">Fatih</option>
                       <option value="Zeytinburnu">Zeytinburnu</option>
@@ -332,7 +332,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                       type="number"
                       value={formData.apartmentCount}
                       onChange={(e) => setFormData({ ...formData, apartmentCount: Number(e.target.value) })}
-                      className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
+                      className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium tabular-nums focus:outline-hidden focus:border-teal-800"
                     />
                   </div>
                 </div>
@@ -344,7 +344,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                     placeholder={activeTrans.placeholderMessage}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-[#FAF9F6] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
+                    className="w-full bg-[#F7F5F0] border border-stone-300 rounded-lg p-3 text-stone-900 font-medium focus:outline-hidden focus:border-teal-800"
                   />
                 </div>
 

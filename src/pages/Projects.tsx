@@ -58,7 +58,7 @@ export const Projects: React.FC<ProjectsProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-8">
       {/* Architectural Header */}
-      <div className="bg-[#111315] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
         <div className="max-w-2xl space-y-3">
           <div className="text-xs font-medium text-amber-500">
             Fatih Suriçi · 1960’tan Bugüne 65+ Yıllık Yapı Birikimi
@@ -114,7 +114,7 @@ export const Projects: React.FC<ProjectsProps> = ({
               value={districtFilter}
               onChange={(e) => setDistrictFilter(e.target.value)}
               aria-label="İlçe Filtrele"
-              className="bg-[#FAF9F6] border border-stone-300 rounded-lg px-3 py-2 text-xs font-medium text-stone-800 focus:outline-hidden focus:border-teal-800"
+              className="bg-[#F7F5F0] border border-stone-300 rounded-lg px-3 py-2 text-xs font-medium text-stone-800 focus:outline-hidden focus:border-teal-800"
             >
               {districts.map((d) => (
                 <option key={d} value={d}>{d}</option>
@@ -131,7 +131,7 @@ export const Projects: React.FC<ProjectsProps> = ({
             placeholder="Sokak veya mahalle ara..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-[#FAF9F6] border border-stone-300 rounded-lg text-xs text-stone-900 focus:outline-hidden focus:border-teal-800 font-medium"
+            className="w-full pl-9 pr-4 py-2 bg-[#F7F5F0] border border-stone-300 rounded-lg text-xs text-stone-900 focus:outline-hidden focus:border-teal-800 font-medium"
           />
         </div>
       </div>
@@ -247,7 +247,7 @@ export const Projects: React.FC<ProjectsProps> = ({
       <Reveal duration={600} yOffset={24}>
         <section
           aria-labelledby="projects-engineering-bridge"
-          className="bg-[#111315] text-stone-100 rounded-2xl border border-stone-800 p-7 md:p-9 space-y-6"
+          className="bg-[#1A1C1E] text-stone-100 rounded-2xl border border-stone-800 p-7 md:p-9 space-y-6"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

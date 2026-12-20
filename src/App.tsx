@@ -229,7 +229,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-stone-900 antialiased font-sans">
+      <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-stone-900 antialiased font-sans">
         {/* Top Reading Progress Bar (scaleX GPU-composited) */}
         <ScrollProgressBar />
 

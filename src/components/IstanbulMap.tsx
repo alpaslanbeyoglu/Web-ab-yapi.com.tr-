@@ -173,10 +173,10 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
           <div style="
             width: ${size}px;
             height: ${size}px;
-            background: ${isSelected ? 'linear-gradient(135deg, #d97706, #b45309)' : 'linear-gradient(135deg, #2563eb, #1d4ed8)'};
+            background: ${isSelected ? 'linear-gradient(135deg, #B88746, #825824)' : 'linear-gradient(135deg, #2D3136, #1A1C1E)'};
             border: 2.5px solid white;
             border-radius: 50%;
-            box-shadow: ${isSelected ? '0 4px 14px rgba(217, 119, 6, 0.75)' : '0 3px 10px rgba(37, 99, 235, 0.6)'};
+            box-shadow: ${isSelected ? '0 4px 14px rgba(154, 107, 47, 0.7)' : '0 3px 10px rgba(26, 28, 30, 0.5)'};
             display: flex;
             align-items: center;
             justify-content: center;
@@ -198,14 +198,14 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
           <div style="
             width: 34px;
             height: 34px;
-            background: #111315;
-            border: 2.5px solid #f59e0b;
+            background: #1A1C1E;
+            border: 2.5px solid #B88746;
             border-radius: 50%;
             box-shadow: 0 4px 14px rgba(245, 158, 11, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fbbf24;
+            color: #D0A468;
           ">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
@@ -232,7 +232,7 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
 
     officeMarker.bindPopup(`
       <div style="font-family: system-ui; width: 200px; text-align: left; padding: 4px;">
-        <div style="font-size: 10px; font-weight: 800; color: #d97706; text-transform: uppercase;">OFİSİMİZ</div>
+        <div style="font-size: 10px; font-weight: 800; color: #9A6B2F; text-transform: uppercase;">OFİSİMİZ</div>
         <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 2px;">AB Yapı Kocamustafapaşa Ofisi</div>
         <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Kocamustafapaşa Cad. Çınar Sk. No: 2B, Fatih / İstanbul</div>
       </div>
@@ -278,7 +278,7 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
     const unitsLabel = getUnitsLabel(floatingCardProject);
 
     return (
-      <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[350px] z-[500] bg-[#111315]/95 text-stone-100 rounded-2xl border border-stone-700/90 shadow-2xl p-3.5 animate-fadeIn">
+      <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[350px] z-[500] bg-[#1A1C1E]/95 text-stone-100 rounded-2xl border border-stone-700/90 shadow-2xl p-3.5 animate-fadeIn">
         <div className="flex items-start gap-3">
           <img
             src={floatingCardProject.featuredImage}
@@ -344,7 +344,7 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
     return (
       <div className="relative w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border border-stone-700 bg-stone-900">
         <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-10" />
-        <div className="absolute top-2.5 left-2.5 z-[400] bg-[#111315]/90 text-stone-200 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-stone-700/80 pointer-events-none">
+        <div className="absolute top-2.5 left-2.5 z-[400] bg-[#1A1C1E]/90 text-stone-200 text-[11px] font-medium px-2.5 py-1 rounded-lg border border-stone-700/80 pointer-events-none">
           Yapıya dokunarak kartı açın ({filteredProjects.length} proje)
         </div>
         {renderFloatingCard()}
@@ -355,7 +355,7 @@ export const IstanbulMap: React.FC<IstanbulMapProps> = ({
   return (
     <div className="bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
       {/* Map Control Bar & Color Legend */}
-      <div className="p-4 sm:p-5 bg-[#111315] text-white flex flex-wrap items-center justify-between gap-4 border-b border-stone-800">
+      <div className="p-4 sm:p-5 bg-[#1A1C1E] text-white flex flex-wrap items-center justify-between gap-4 border-b border-stone-800">
         <div>
           <h3 className="font-bold text-base sm:text-lg flex items-center gap-2 font-outfit">
             <MapPin className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
