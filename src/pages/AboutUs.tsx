@@ -57,7 +57,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       historyP1:
         '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla temelleri atılan inşaat serüvenimiz, 65 yılı aşan köklü geçmişiyle sektördeki istikrarlı yürüyüşünü sürdürmektedir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
       historyP2:
-        '2010’lu yıllarda piyasa dinamiklerini doğru okuyarak yatırımlarımızı sağlık-optik ve tarım gibi stratejik alanlara genişlettik. Bugün bu çok yönlü kurumsal birikimle, üçüncü kuşak yönetim anlayışımız altında Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) markamızla çağın mühendislik standartlarına uygun, depreme dayanıklı ve yüksek nitelikli yapılar üretmeye devam ediyoruz.',
+        'Piyasa dinamiklerini doğru okuyarak yatırımlarımızı sağlık-optik ve tarım gibi stratejik alanlara genişlettik. Bugün bu çok yönlü kurumsal birikimle, üçüncü kuşak yönetim anlayışımız altında Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) markamızla çağın mühendislik standartlarına uygun, depreme dayanıklı ve yüksek nitelikli yapılar üretmeye devam ediyoruz.',
       historyQuote:
         '“Geçmişten aldığımız güven mirasını, modern mühendislik standartlarıyla harmanlayarak İstanbul’a kalıcı ve güvenli yapılar kazandırmaya devam ediyoruz.”',
       focusRegions: 'Odak Hizmet Mahallelerimiz (Fatih)',
@@ -104,8 +104,6 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         'İnşaat, sağlık-optik ve tarım alanlarındaki dengeli yatırım yapımız; kentsel dönüşüm projelerimizde öz kaynak bağımsızlığı, şeffaf sözleşme yönetimi ve zamanında teslim taahhüdümüzün temel dayanağıdır.',
       sectorStat1Value: '65+ Yıl',
       sectorStat1Label: '1960’tan Beri İnşaat Kökeni',
-      sectorStat2Value: '10 Yıl',
-      sectorStat2Label: 'Göktürk Optik Faaliyeti',
       sectorStat3Value: '3 Sektör',
       sectorStat3Label: 'İnşaat · Sağlık · Tarım',
       sectorItems: [
@@ -127,9 +125,9 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'Sağlık ve Optik Perakende',
           title: 'Optichouse Optik Mağazası',
           location: 'Göktürk · İstanbul',
-          tenure: '10 Yıldır Kesintisiz Faaliyet',
+          tenure: '20+ Yıllık Sektör Deneyimi',
           description:
-            'İstanbul Göktürk’te 10 yıldır aralıksız faaliyet gösteren optik mağazamız ile göz sağlığı ve seçkin perakende alanında yüksek hizmet standartları ve kurumsal süreklilik sağlıyoruz.',
+            'Optik sektöründeki 20 yılı aşan deneyimimizi İstanbul Göktürk’teki Optichouse mağazamızla birleştirerek göz sağlığı ve seçkin perakende alanında yüksek hizmet standartları ve kurumsal süreklilik sağlıyoruz.',
           image: optichouseSectorImg,
           imageAlt: 'İstanbul Göktürk Optichouse optik mağazası mimari iç mekan görünümü',
           url: 'https://optichouse.com.tr',
@@ -158,7 +156,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       historyP1:
         'Founded in 1960 through the vision of Emin Ahmetbeyoğlu, our construction legacy has maintained over 65 years of steady growth in Istanbul. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
       historyP2:
-        'Reading evolving market dynamics in the 2010s, we expanded our long-term investments into strategic sectors including healthcare-optical retail and regional agriculture. Today, under third-generation management, Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) delivers earthquake-resistant, code-compliant buildings backed by multidisciplinary institutional strength.',
+        'Reading evolving market dynamics, we expanded our long-term investments into strategic sectors including healthcare-optical retail and regional agriculture. Today, under third-generation management, Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) delivers earthquake-resistant, code-compliant buildings backed by multidisciplinary institutional strength.',
       historyQuote:
         '“Blending over 65 years of inherited trust with contemporary engineering standards, we continue to deliver durable and safe structures across Istanbul.”',
       focusRegions: 'Core Service Neighborhoods (Fatih)',
@@ -205,8 +203,6 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         'Our balanced presence across construction, optical retail, and agriculture underpins equity independence, transparent contracting, and reliable on-time delivery across every building project.',
       sectorStat1Value: '65+ Years',
       sectorStat1Label: 'Construction Heritage Since 1960',
-      sectorStat2Value: '10 Years',
-      sectorStat2Label: 'Göktürk Optical Operations',
       sectorStat3Value: '3 Sectors',
       sectorStat3Label: 'Construction · Health · Agriculture',
       sectorItems: [
@@ -228,9 +224,9 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'Healthcare & Optical Retail',
           title: 'Optichouse Optical Store',
           location: 'Göktürk · Istanbul',
-          tenure: '10 Years of Continuous Operation',
+          tenure: '20+ Years of Sector Experience',
           description:
-            'Operating continuously in Göktürk, Istanbul for 10 years, our optical store delivers high service standards, clinical precision, and institutional continuity in optical retail.',
+            'Combining over 20 years of optical sector experience at our Optichouse store in Göktürk, Istanbul, we deliver high service standards, clinical precision, and institutional continuity in optical retail.',
           image: optichouseSectorImg,
           imageAlt: 'Optichouse optical store architectural interior in Göktürk Istanbul',
           url: 'https://optichouse.com.tr',
@@ -259,7 +255,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       historyP1:
         'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو، وتواصل حضورها الراسخ بخبرة تتجاوز 65 عاماً. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
       historyP2:
-        'في العقد الثاني من الألفية، ووفق قراءة دقيقة لتحولات السوق، وسّعنا استثماراتنا طويلة الأمد نحو قطاعات استراتيجية مثل الصحة والبصريات والزراعة الإقليمية. واليوم، بقيادة الجيل الثالث، تواصل شركة Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) تشييد مبانٍ حديثة مقاومة للزلازل وفق أعلى المعايير الهندسية.',
+        'وفق قراءة دقيقة لتحولات السوق، وسّعنا استثماراتنا طويلة الأمد نحو قطاعات استراتيجية مثل الصحة والبصريات والزراعة الإقليمية. واليوم، بقيادة الجيل الثالث، تواصل شركة Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) تشييد مبانٍ حديثة مقاومة للزلازل وفق أعلى المعايير الهندسية.',
       historyQuote:
         '«نمزج إرث الثقة الممتد لأكثر من 65 عاماً بالمعايير الهندسية الحديثة لمواصلة تشييد مبانٍ آمنة ومستدامة في إسطنبول.»',
       focusRegions: 'أحياء الخدمة الرئيسية (الفاتح)',
@@ -306,8 +302,6 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
         'يشكل حضورنا المتوازن في قطاعات البناء والبصريات والزراعة ركيزة أساسية للاستقلال المالي، والشفافية التعاقدية، والالتزام بالتسليم في المواعيد المحددة.',
       sectorStat1Value: '+65 عاماً',
       sectorStat1Label: 'خبرة إنشائية منذ 1960',
-      sectorStat2Value: '10 سنوات',
-      sectorStat2Label: 'نشاط البصريات في غوكتورك',
       sectorStat3Value: '3 قطاعات',
       sectorStat3Label: 'البناء · الصحة · الزراعة',
       sectorItems: [
@@ -329,9 +323,9 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'الصحة وتجارة البصريات',
           title: 'متجر أوبتيك هاوس (Optichouse) للبصريات',
           location: 'غوكتورك · إسطنبول',
-          tenure: '10 سنوات من النشاط المستمر',
+          tenure: '+20 عاماً من الخبرة القطاعية',
           description:
-            'متجرنا للبصريات الذي يعمل دون انقطاع منذ 10 سنوات في منطقة غوكتورك بإسطنبول، مقدماً أعلى معايير الخدمة والاستمرارية المؤسسية في قطاع العناية بالبصر.',
+            'بخبرة تتجاوز 20 عاماً في قطاع البصريات عبر متجر أوبتيك هاوس (Optichouse) في غوكتورك بإسطنبول، نقدم أعلى معايير الخدمة والدقة والاستمرارية المؤسسية في مجال العناية بالبصر.',
           image: optichouseSectorImg,
           imageAlt: 'التصميم الداخلي لمتجر أوبتيك هاوس للبصريات في غوكتورك إسطنبول',
           url: 'https://optichouse.com.tr',
@@ -600,21 +594,13 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
               </p>
             </div>
 
-            <div className="grid grid-cols-3 divide-x divide-stone-800 border-t lg:border-t-0 lg:border-l border-stone-800 pt-4 lg:pt-0 lg:pl-6 shrink-0">
+            <div className="grid grid-cols-2 divide-x divide-stone-800 border-t lg:border-t-0 lg:border-l border-stone-800 pt-4 lg:pt-0 lg:pl-6 shrink-0">
               <div className="pr-4 sm:pr-6">
                 <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
                   {activeTrans.sectorStat1Value}
                 </div>
                 <div className="text-[11px] text-stone-400 mt-0.5">
                   {activeTrans.sectorStat1Label}
-                </div>
-              </div>
-              <div className="px-4 sm:px-6">
-                <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
-                  {activeTrans.sectorStat2Value}
-                </div>
-                <div className="text-[11px] text-stone-400 mt-0.5">
-                  {activeTrans.sectorStat2Label}
                 </div>
               </div>
               <div className="pl-4 sm:pl-6">
