@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Project, IstanbulConstructionStats, CompanyInfo } from '../types';
 import { KentselDonusumCalculator } from '../components/KentselDonusumCalculator';
 import { Architectural3DViewer, CameraPreset } from '../components/Architectural3DViewer';
+import { FatihNeighborhoodShowcase } from '../components/FatihNeighborhoodShowcase';
 import { Reveal, CountUpNumber } from '../components/ScrollReveal';
 import { useHeroParallax } from '../hooks/useScrollMotion';
 import { useLanguage } from '../context/LanguageContext';
@@ -33,9 +34,7 @@ export const Home: React.FC<HomeProps> = ({
   projects,
   companyInfo,
   setActiveTab,
-  onSelectProject,
 }) => {
-  const featuredProjects = projects.slice(0, 3);
   const { t, language } = useLanguage();
   const [materialImgError, setMaterialImgError] = useState(false);
 
@@ -557,7 +556,7 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
-      {/* 4. FEATURED FATIH PROJECTS (Staggered 90ms Cards + Tactile Scale 0.97 + Slow Image Zoom) */}
+      {/* 4. INTERACTIVE FATIH NEIGHBORHOOD SHOWCASE (Live Mini Map + Neighborhood Reference Directory) */}
       <section
         className="max-w-7xl mx-auto px-4 md:px-8 space-y-6"
         aria-labelledby="home-projects-heading"
@@ -567,10 +566,10 @@ export const Home: React.FC<HomeProps> = ({
             <div className="space-y-1">
               <span className="text-xs font-medium text-teal-800">
                 {language === 'tr'
-                  ? 'Fatih Suriçi Referans Yapılar'
+                  ? 'Fatih Suriçi · 7 Mahalle · 1960’tan Bugüne'
                   : language === 'ar'
-                  ? 'مشاريع مرجعية في الفاتح التاريخي'
-                  : 'Historic Fatih Reference Buildings'}
+                  ? 'الفاتح التاريخي · 7 أحياء · منذ 1960'
+                  : 'Historic Fatih · 7 Neighborhoods · Since 1960'}
               </span>
               <h2 id="home-projects-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
                 {t('home.projectsSubtitle')}
@@ -589,44 +588,20 @@ export const Home: React.FC<HomeProps> = ({
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredProjects.map((project, idx) => (
-            <Reveal key={project.id} delay={idx * 90} duration={600} yOffset={28}>
-              <article
-                onClick={() => onSelectProject(project)}
-                className="h-full bg-white rounded-2xl border border-stone-200 overflow-hidden hover:border-stone-400 cursor-pointer flex flex-col justify-between group press-feedback"
-              >
-                <div className="aspect-16/10 bg-stone-100 overflow-hidden border-b border-stone-200">
-                  <img
-                    src={project.featuredImage}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover card-image-zoom"
-                  />
-                </div>
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-stone-500">
-                    <span>{project.district}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.neighborhood}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-teal-800 font-medium">
-                      {project.status === 'completed' ? t('home.completed') : t('home.ongoing')}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-stone-950 font-outfit">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs text-stone-600 line-clamp-2">
-                    {project.address}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal duration={620} yOffset={24}>
+          <FatihNeighborhoodShowcase
+            projects={projects}
+            language={language}
+            onViewAllProjects={() => {
+              setActiveTab('projects');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenFullMap={() => {
+              setActiveTab('map');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        </Reveal>
       </section>
 
       {/* 5. INTERACTIVE COST SIMULATOR */}

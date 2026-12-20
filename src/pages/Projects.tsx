@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Project } from '../types';
 import { Reveal } from '../components/ScrollReveal';
+import { isCustomProjectPhoto } from '../components/FatihNeighborhoodShowcase';
 import {
   MapPin,
   Navigation,
@@ -21,224 +22,441 @@ interface ProjectsProps {
   setActiveTab?: (tab: string) => void;
 }
 
+function shortNeighborhood(name: string): string {
+  return name.replace(/\s*Mah\.?$/i, '').trim();
+}
+
 export const Projects: React.FC<ProjectsProps> = ({
   projects,
   setActiveTab,
 }) => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'ongoing' | 'completed'>('all');
-  const [districtFilter, setDistrictFilter] = useState<string>('Tümü');
+  const [neighborhoodFilter, setNeighborhoodFilter] = useState<string>('Tümü');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const districts = ['Tümü', ...Array.from(new Set(projects.map((p) => p.district)))];
+  const hasOngoing = useMemo(() => projects.some((p) => p.status === 'ongoing'), [projects]);
 
-  const filteredProjects = projects.filter((p) => {
-    const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
-    const matchesDistrict = districtFilter === 'Tümü' || p.district === districtFilter;
-    const matchesSearch =
-      searchQuery === '' ||
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (p.neighborhood && p.neighborhood.toLowerCase().includes(searchQuery.toLowerCase()));
+  const neighborhoodCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const p of projects) {
+      const key = p.neighborhood || p.district;
+      map.set(key, (map.get(key) || 0) + 1);
+    }
+    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+  }, [projects]);
 
-    return matchesStatus && matchesDistrict && matchesSearch;
-  });
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
+    return projects.filter((p) => {
+      const matchesStatus = statusFilter === 'all' || p.status === statusFilter;
+      const matchesNeighborhood =
+        neighborhoodFilter === 'Tümü' || (p.neighborhood || p.district) === neighborhoodFilter;
+      const matchesSearch =
+        q === '' ||
+        p.title.toLocaleLowerCase('tr-TR').includes(q) ||
+        p.address.toLocaleLowerCase('tr-TR').includes(q) ||
+        (p.neighborhood && p.neighborhood.toLocaleLowerCase('tr-TR').includes(q));
+
+      return matchesStatus && matchesNeighborhood && matchesSearch;
+    });
+  }, [projects, statusFilter, neighborhoodFilter, searchQuery]);
+
+  // Separate projects that have real uploaded photography vs. architectural dossier entries
+  const photoFeaturedProjects = useMemo(
+    () => filteredProjects.filter((p) => isCustomProjectPhoto(p.featuredImage)),
+    [filteredProjects]
+  );
+
+  // Group archive projects by neighborhood for clear scannability
+  const groupedArchive = useMemo(() => {
+    const archiveItems = filteredProjects.filter((p) => !isCustomProjectPhoto(p.featuredImage));
+    const groups = new Map<string, Project[]>();
+    for (const p of archiveItems) {
+      const key = p.neighborhood || p.district;
+      const list = groups.get(key) || [];
+      list.push(p);
+      groups.set(key, list);
+    }
+    return Array.from(groups.entries()).sort((a, b) => b[1].length - a[1].length);
+  }, [filteredProjects]);
 
   const handleCopy = (proj: Project) => {
     navigator.clipboard.writeText(proj.address);
     setCopiedId(proj.id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const openGoogleMaps = (proj: Project) => {
-    const url = `https://www.google.com/maps/dir/?api=1&destination=${proj.lat},${proj.lng}`;
-    window.open(url, '_blank');
+    window.setTimeout(() => setCopiedId(null), 2000);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-8">
-      {/* Architectural Header */}
-      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
+      {/* Architectural Archive Header */}
+      <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
           <div className="text-xs font-medium text-amber-500">
             Fatih Suriçi · 1960’tan Bugüne 65+ Yıllık Yapı Birikimi
           </div>
           <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
-            AB Yapı Proje ve Lokasyon Rehberi
+            Fatih Referans Yapı Arşivi
           </h1>
           <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
-            Fatih bölgesinde inşa edip teslim ettiğimiz yapılarımızın kesin sokak adresleri ve coğrafi koordinatları.
+            Fatih’in köklü mahallelerinde inşa edip teslim ettiğimiz kayıtlı yapılarımızın mahalle bazlı arşivi, kesin sokak adresleri ve coğrafi konumları.
           </p>
+        </div>
+
+        <div className="grid grid-cols-3 divide-x divide-stone-800 border-t lg:border-t-0 lg:border-l border-stone-800 pt-4 lg:pt-0 lg:pl-6 shrink-0">
+          <div className="pr-4 sm:pr-5">
+            <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
+              120+
+            </div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Konut ve İş Yeri</div>
+          </div>
+          <div className="px-4 sm:px-5">
+            <div className="text-lg sm:text-xl font-bold font-outfit text-amber-400 tabular-nums">
+              {neighborhoodCounts.length} Mahalle
+            </div>
+            <div className="text-[11px] text-stone-400 mt-0.5">Fatih Suriçi</div>
+          </div>
+          <div className="pl-4 sm:pl-5">
+            <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
+              65+ Yıl
+            </div>
+            <div className="text-[11px] text-stone-400 mt-0.5">1960’tan Beri</div>
+          </div>
         </div>
       </div>
 
-      {/* Filter & District Controls */}
-      <div className="bg-white p-4 md:p-5 rounded-2xl border border-stone-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Segmented Status Filter */}
-          <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs font-medium">
+      {/* Filter & Search Bar */}
+      <div className="bg-white p-4 md:p-5 rounded-2xl border border-stone-200 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          {/* Neighborhood Filter Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
             <button
-              onClick={() => setStatusFilter('all')}
-              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                statusFilter === 'all'
-                  ? 'bg-stone-950 text-white font-semibold'
-                  : 'text-stone-600 hover:text-stone-950'
+              type="button"
+              onClick={() => setNeighborhoodFilter('Tümü')}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 press-feedback ${
+                neighborhoodFilter === 'Tümü'
+                  ? 'bg-[#1A1C1E] text-white'
+                  : 'bg-[#F7F5F0] text-stone-700 hover:bg-stone-200 hover:text-stone-950'
               }`}
             >
               Tümü ({projects.length})
             </button>
-            <button
-              onClick={() => setStatusFilter('completed')}
-              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                statusFilter === 'completed'
-                  ? 'bg-teal-800 text-white font-semibold'
-                  : 'text-stone-600 hover:text-stone-950'
-              }`}
-            >
-              Tamamlanan ({projects.filter((p) => p.status === 'completed').length})
-            </button>
-            <button
-              onClick={() => setStatusFilter('ongoing')}
-              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                statusFilter === 'ongoing'
-                  ? 'bg-amber-600 text-white font-semibold'
-                  : 'text-stone-600 hover:text-stone-950'
-              }`}
-            >
-              Devam Eden ({projects.filter((p) => p.status === 'ongoing').length})
-            </button>
+
+            {neighborhoodCounts.map(([nh, count]) => {
+              const isActive = neighborhoodFilter === nh;
+              return (
+                <button
+                  key={nh}
+                  type="button"
+                  onClick={() => setNeighborhoodFilter(nh)}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 press-feedback ${
+                    isActive
+                      ? 'bg-[#1A1C1E] text-white'
+                      : 'bg-[#F7F5F0] text-stone-700 hover:bg-stone-200 hover:text-stone-950'
+                  }`}
+                >
+                  <span>{shortNeighborhood(nh)}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      isActive ? 'text-amber-400' : 'text-stone-400'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {districts.length > 2 && (
-            <select
-              value={districtFilter}
-              onChange={(e) => setDistrictFilter(e.target.value)}
-              aria-label="İlçe Filtrele"
-              className="bg-[#F7F5F0] border border-stone-300 rounded-lg px-3 py-2 text-xs font-medium text-stone-800 focus:outline-hidden focus:border-teal-800"
-            >
-              {districts.map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
-            </select>
-          )}
-        </div>
+          {/* Search Input & Optional Status Filter */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            {hasOngoing && (
+              <div className="flex items-center gap-1 bg-[#F7F5F0] p-1 rounded-lg text-xs font-medium shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('all')}
+                  className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    statusFilter === 'all'
+                      ? 'bg-[#1A1C1E] text-white font-semibold'
+                      : 'text-stone-600 hover:text-stone-950'
+                  }`}
+                >
+                  Tümü
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('completed')}
+                  className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    statusFilter === 'completed'
+                      ? 'bg-amber-700 text-white font-semibold'
+                      : 'text-stone-600 hover:text-stone-950'
+                  }`}
+                >
+                  Tamamlanan
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter('ongoing')}
+                  className={`px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    statusFilter === 'ongoing'
+                      ? 'bg-amber-600 text-white font-semibold'
+                      : 'text-stone-600 hover:text-stone-950'
+                  }`}
+                >
+                  Devam Eden
+                </button>
+              </div>
+            )}
 
-        {/* Search Input */}
-        <div className="relative w-full lg:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Sokak veya mahalle ara..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-[#F7F5F0] border border-stone-300 rounded-lg text-xs text-stone-900 focus:outline-hidden focus:border-teal-800 font-medium"
-          />
+            <div className="relative w-full sm:w-64">
+              <Search
+                className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                placeholder="Sokak veya mahalle ara..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 bg-[#F7F5F0] border border-stone-300 rounded-lg text-xs text-stone-900 placeholder:text-stone-400 focus:outline-hidden focus:border-amber-700 font-medium"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Projects Grid */}
+      {/* Empty State */}
       {filteredProjects.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center text-sm text-stone-500">
-          Arama kriterlerinize uygun proje bulunamadı.
+        <div className="bg-white rounded-2xl border border-stone-200 p-12 text-center space-y-3">
+          <p className="text-sm text-stone-600 font-medium">
+            Arama kriterlerinize uygun kayıtlı yapı bulunamadı.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setNeighborhoodFilter('Tümü');
+              setStatusFilter('all');
+              setSearchQuery('');
+            }}
+            className="text-xs font-semibold text-amber-700 hover:text-amber-600 cursor-pointer"
+          >
+            Filtreleri Sıfırla
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, idx) => (
-            <Reveal key={project.id} delay={(idx % 3) * 90} duration={580} yOffset={28}>
-              <article
-                className="h-full bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between group press-feedback"
-              >
-                <div className="relative aspect-16/10 overflow-hidden bg-stone-100 border-b border-stone-200">
-                  <img
-                    src={project.featuredImage}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover card-image-zoom"
-                  />
-                </div>
-
-              <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
-                <div className="space-y-2">
-                  {/* Unboxed Metadata Line */}
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
-                    <span className="font-medium text-stone-700">{project.district}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.neighborhood}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className={project.status === 'completed' ? 'text-teal-800 font-semibold' : 'text-amber-700 font-semibold'}>
-                      {project.status === 'completed' ? 'Teslim Edildi' : 'Devam Eden Şantiye'}
-                    </span>
-                  </div>
-
-                  <h2 className="font-bold text-stone-950 text-lg font-outfit leading-snug">
-                    {project.title}
+        <div className="space-y-10">
+          {/* 1. Real Uploaded Photography Showcase (Automatically appears when real photos exist) */}
+          {photoFeaturedProjects.length > 0 && (
+            <section className="space-y-4">
+              <div className="flex items-end justify-between border-b border-stone-200 pb-3">
+                <div>
+                  <span className="text-xs font-medium text-amber-700">Fotoğraflı Referanslar</span>
+                  <h2 className="text-xl font-bold text-stone-950 font-outfit tracking-tight">
+                    Görsel Vitrin Yapılarımız
                   </h2>
-
-                  <div className="pt-1 text-xs text-stone-600 space-y-1.5">
-                    <div className="flex items-start gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{project.address}</span>
-                    </div>
-                    <div className="text-[11px] text-stone-400 font-mono tabular-nums pl-5.5">
-                      {project.lat.toFixed(5)}, {project.lng.toFixed(5)}
-                    </div>
-                    <div className="pt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-stone-500">
-                      <span className="font-medium text-teal-800">Radye Temel</span>
-                      <span aria-hidden="true">·</span>
-                      <span>C30/C35+ Beton</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Bohçalama Yalıtım</span>
-                      <span aria-hidden="true">·</span>
-                      <span>TBDY 2018</span>
-                    </div>
-                  </div>
                 </div>
-
-                {/* Actions */}
-                <div className="space-y-2 pt-3 border-t border-stone-100">
-                  <button
-                    onClick={() => openGoogleMaps(project)}
-                    className="w-full bg-stone-950 hover:bg-teal-900 text-white font-semibold py-2.5 px-4 rounded-lg text-xs flex items-center justify-center gap-2 cursor-pointer press-feedback"
-                  >
-                    <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Google Haritalar&apos;da Yol Tarifi Al</span>
-                    <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleCopy(project)}
-                      className="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 cursor-pointer press-feedback"
-                    >
-                      {copiedId === project.id ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                          <span className="text-emerald-800">Kopyalandı</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
-                          <span>Adresi Kopyala</span>
-                        </>
-                      )}
-                    </button>
-
-                    {setActiveTab && (
-                      <button
-                        onClick={() => setActiveTab('map')}
-                        className="bg-stone-100 hover:bg-stone-900 hover:text-white text-stone-800 font-medium py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1 cursor-pointer press-feedback"
-                      >
-                        <MapPin className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
-                        <span>Haritada Gör</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
+                <span className="text-xs font-mono text-stone-500 tabular-nums">
+                  {String(photoFeaturedProjects.length).padStart(2, '0')} Yapı
+                </span>
               </div>
-              </article>
-            </Reveal>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {photoFeaturedProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={(idx % 3) * 80} duration={560} yOffset={24}>
+                    <article className="h-full bg-white rounded-2xl border border-stone-200 hover:border-stone-400 overflow-hidden flex flex-col justify-between group">
+                      <div className="relative aspect-16/10 overflow-hidden bg-stone-100 border-b border-stone-200">
+                        <img
+                          src={project.featuredImage}
+                          alt={project.title}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover card-image-zoom"
+                        />
+                      </div>
+
+                      <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
+                            <span className="font-medium text-stone-700">{project.neighborhood}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-amber-700 font-semibold">
+                              {project.status === 'completed' ? 'Teslim Edildi' : 'Devam Eden Şantiye'}
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-stone-950 text-lg font-outfit leading-snug">
+                            {project.title}
+                          </h3>
+                          <div className="flex items-start gap-2 text-xs text-stone-600">
+                            <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{project.address}</span>
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                          <a
+                            href={`https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-[#1A1C1E] hover:bg-amber-700 text-white font-semibold py-2 px-3.5 rounded-lg text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap press-feedback"
+                          >
+                            <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Yol Tarifi</span>
+                            <ExternalLink className="w-3 h-3 opacity-80 shrink-0" aria-hidden="true" />
+                          </a>
+
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(project)}
+                              className="bg-[#F7F5F0] hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap press-feedback"
+                            >
+                              {copiedId === project.id ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
+                                  <span className="text-amber-800">Kopyalandı</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
+                                  <span>Kopyala</span>
+                                </>
+                              )}
+                            </button>
+
+                            {setActiveTab && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab('map')}
+                                title="Haritada Gör"
+                                aria-label={`${project.title} haritada gör`}
+                                className="bg-[#F7F5F0] hover:bg-[#1A1C1E] hover:text-white text-stone-700 p-2 rounded-lg transition-colors cursor-pointer press-feedback"
+                              >
+                                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* 2. Neighborhood-Grouped Typographic Architectural Dossier Archive */}
+          {groupedArchive.map(([neighborhoodName, groupProjects]) => (
+            <section
+              key={neighborhoodName}
+              aria-label={neighborhoodName}
+              className="space-y-4"
+            >
+              <div className="flex items-end justify-between gap-4 border-b border-stone-200 pb-3">
+                <div className="space-y-0.5">
+                  <span className="text-xs font-medium text-amber-700">
+                    Fatih · Referans Yapı Bölgesi
+                  </span>
+                  <h2 className="text-xl md:text-2xl font-bold text-stone-950 font-outfit tracking-tight">
+                    {neighborhoodName}
+                  </h2>
+                </div>
+
+                <span className="text-xs font-mono font-semibold text-stone-500 tabular-nums whitespace-nowrap shrink-0">
+                  {String(groupProjects.length).padStart(2, '0')} Kayıtlı Yapı
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {groupProjects.map((project, idx) => (
+                  <Reveal key={project.id} delay={(idx % 3) * 60} duration={500} yOffset={20}>
+                    <article className="h-full bg-white rounded-2xl border border-stone-200 hover:border-stone-400 p-5 flex flex-col justify-between gap-4 transition-colors group">
+                      <div className="space-y-2.5">
+                        {/* Architectural Index + Unboxed Status + Coordinates */}
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono font-semibold text-amber-700 tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="text-stone-300" aria-hidden="true">·</span>
+                            <span className="font-medium text-stone-600">
+                              {project.status === 'completed' ? 'Teslim Edildi' : 'Devam Ediyor'}
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-mono text-stone-400 tabular-nums">
+                            {project.lat.toFixed(4)}, {project.lng.toFixed(4)}
+                          </span>
+                        </div>
+
+                        {/* Building Street & Number */}
+                        <h3 className="text-lg font-bold text-stone-950 font-outfit leading-snug group-hover:text-amber-800 transition-colors">
+                          {project.title}
+                        </h3>
+
+                        {/* Exact Full Address */}
+                        <div className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed">
+                          <MapPin className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{project.address}</span>
+                        </div>
+
+                        {/* Specific Project Note / Feature */}
+                        {project.features && project.features.length > 0 && (
+                          <div className="text-[11px] text-stone-500 pt-0.5">
+                            {project.features.slice(0, 2).join(' · ')}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Clean Action Row */}
+                      <div className="pt-3.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                        <a
+                          href={`https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-[#1A1C1E] hover:bg-amber-700 text-white font-semibold py-2 px-3.5 rounded-lg text-xs inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 press-feedback"
+                        >
+                          <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Yol Tarifi Al</span>
+                          <ExternalLink className="w-3 h-3 opacity-75 shrink-0" aria-hidden="true" />
+                        </a>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(project)}
+                            className="bg-[#F7F5F0] hover:bg-stone-200 text-stone-800 font-medium py-2 px-3 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap press-feedback"
+                          >
+                            {copiedId === project.id ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
+                                <span className="text-amber-800">Kopyalandı</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5 text-stone-500 shrink-0" aria-hidden="true" />
+                                <span>Kopyala</span>
+                              </>
+                            )}
+                          </button>
+
+                          {setActiveTab && (
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab('map')}
+                              title="Haritada Gör"
+                              aria-label={`${project.title} haritada gör`}
+                              className="bg-[#F7F5F0] hover:bg-[#1A1C1E] hover:text-white text-stone-700 p-2 rounded-lg transition-colors cursor-pointer press-feedback"
+                            >
+                              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       )}
