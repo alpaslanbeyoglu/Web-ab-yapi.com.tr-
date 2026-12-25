@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Project, IstanbulConstructionStats, CompanyInfo } from '../types';
 import { KentselDonusumCalculator } from '../components/KentselDonusumCalculator';
-import { Architectural3DViewer, CameraPreset } from '../components/Architectural3DViewer';
+import { StructuralComparisonSection } from '../components/StructuralComparisonSection';
 import { FatihNeighborhoodShowcase } from '../components/FatihNeighborhoodShowcase';
 import { Reveal, CountUpNumber } from '../components/ScrollReveal';
 import { useHeroParallax } from '../hooks/useScrollMotion';
@@ -12,11 +12,16 @@ import {
   MapPin,
   ArrowRight,
   ArrowUpRight,
-  Layers,
-  ShieldCheck,
-  Compass,
   PhoneCall,
+  MessageSquare,
 } from 'lucide-react';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
+import {
+  getDefaultWhatsAppMessage,
+  getLineRoleLabels,
+  getTelHref,
+  getWhatsAppUrl,
+} from '../utils/contactLinks';
 
 // Hero proje fotoğrafını değiştirmek için yalnızca bu değişkeni güncelleyin:
 const HERO_PROJECT_IMAGE: string = heroFatihProjectPhoto;
@@ -44,30 +49,9 @@ export const Home: React.FC<HomeProps> = ({
   const heroContentRef = useRef<HTMLDivElement | null>(null);
   useHeroParallax(heroSectionRef, heroImageRef, heroContentRef);
 
-  const telHref = `tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`;
-
-  // 3D Architectural Viewer linked focus state
-  const [activeLayerFocus, setActiveLayerFocus] = useState<'foundation' | 'core' | 'facade'>('facade');
-  const [viewerPreset, setViewerPreset] = useState<CameraPreset>('facade');
-  const [viewerExploded, setViewerExploded] = useState<boolean>(false);
-  const [viewerXray, setViewerXray] = useState<boolean>(false);
-
-  const handleSelectStructuralLayer = (layer: 'foundation' | 'core' | 'facade') => {
-    setActiveLayerFocus(layer);
-    if (layer === 'foundation') {
-      setViewerPreset('foundation');
-      setViewerExploded(true);
-      setViewerXray(false);
-    } else if (layer === 'core') {
-      setViewerPreset('facade');
-      setViewerExploded(true);
-      setViewerXray(true);
-    } else {
-      setViewerPreset('facade');
-      setViewerExploded(false);
-      setViewerXray(false);
-    }
-  };
+  const telHref = getTelHref(companyInfo.phone);
+  const whatsappUrl = getWhatsAppUrl(companyInfo.whatsapp, getDefaultWhatsAppMessage(language));
+  const lineLabels = getLineRoleLabels(language);
 
   return (
     <div className="space-y-16 md:space-y-20 pb-16">
@@ -159,6 +143,7 @@ export const Home: React.FC<HomeProps> = ({
               <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <a
                   href={telHref}
+                  onClick={() => trackPhoneClick('hero_primary_call')}
                   className="inline-flex items-center gap-2.5 min-h-[48px] px-1 text-sm font-medium text-stone-300 hover:text-amber-400 press-feedback"
                 >
                   <span className="w-9 h-9 rounded-lg bg-stone-800/90 border border-stone-700 flex items-center justify-center text-amber-400 shrink-0">
@@ -173,10 +158,14 @@ export const Home: React.FC<HomeProps> = ({
                   <>
                     <span className="text-stone-600 hidden sm:inline" aria-hidden="true">·</span>
                     <a
-                      href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`}
-                      className="inline-flex items-center min-h-[44px] px-1 text-sm tabular-nums text-amber-400 hover:text-amber-300 font-semibold press-feedback"
+                      href={getTelHref(companyInfo.secondaryPhone)}
+                      onClick={() => trackPhoneClick('hero_secondary_call')}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 text-sm tabular-nums text-amber-400 hover:text-amber-300 font-semibold press-feedback"
                     >
-                      {companyInfo.secondaryPhone}
+                      <span>{companyInfo.secondaryPhone}</span>
+                      <span className="text-[11px] font-medium text-stone-400">
+                        ({lineLabels.callOnly})
+                      </span>
                     </a>
                   </>
                 )}
@@ -441,138 +430,8 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
-      {/* 3. INTERACTIVE 3D ARCHITECTURAL & STRUCTURAL VIEWER (Three.js) */}
-      <section
-        className="max-w-7xl mx-auto px-4 md:px-8 space-y-6"
-        aria-labelledby="home-3d-heading"
-      >
-        <Reveal duration={600} yOffset={26}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
-            <div className="space-y-1 max-w-2xl">
-              <span className="text-xs font-medium text-teal-800">
-                {language === 'tr'
-                  ? 'İnteraktif 3B Statik & Mimari İnceleme'
-                  : language === 'ar'
-                  ? 'معاينة هندسية ثلاثية الأبعاد تفاعلية'
-                  : 'Interactive 3D Structural & Architectural Inspection'}
-              </span>
-              <h2 id="home-3d-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
-                {language === 'tr'
-                  ? 'Depreme Dayanıklı Taşıyıcı Sistemi 3 Boyutlu İnceleyin'
-                  : language === 'ar'
-                  ? 'استكشف الهيكل الإنشائي المقاوم للزلازل ثلاثي الأبعاد'
-                  : 'Inspect the Seismic Structural System in 3D'}
-              </h2>
-            </div>
-
-            <p className="text-xs text-stone-600 max-w-sm">
-              {language === 'tr'
-                ? 'Radye temel, perde beton çekirdek ve cephe katmanlarını parmak veya fare hareketiyle döndürün, kesiti açarak inceleyin.'
-                : language === 'ar'
-                ? 'قم بتدوير النموذج باللمس أو الماوس وافتح الطبقات لفحص الأساس الحصيري وجدران القص.'
-                : 'Orbit with touch or mouse and explode structural layers to inspect the raft foundation, shear core, and facade.'}
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <Reveal delay={0} duration={640} yOffset={28} className="lg:col-span-8">
-            <Architectural3DViewer
-              externalPreset={viewerPreset}
-              externalExploded={viewerExploded}
-              externalXray={viewerXray}
-              language={language}
-            />
-          </Reveal>
-
-          {/* Clickable 3D Layer Controls (Staggered 90ms + Tactile press-feedback) */}
-          <div className="lg:col-span-4 flex flex-col justify-between gap-3">
-            <Reveal delay={90} duration={560} yOffset={24} className="flex-1 flex">
-              <button
-                onClick={() => handleSelectStructuralLayer('foundation')}
-                className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
-                  activeLayerFocus === 'foundation'
-                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
-                    : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500 tabular-nums">
-                    {language === 'tr' ? '01 · Zemin & Temel' : language === 'ar' ? '01 · التربة والأساس' : '01 · Soil & Foundation'}
-                  </span>
-                  <Layers className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
-                </div>
-                <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'foundation' ? 'text-white' : 'text-stone-950'}`}>
-                  {language === 'tr' ? 'Radye Jeneral Temel Sistemi' : language === 'ar' ? 'نظام الأساس الحصيري' : 'Raft Foundation System'}
-                </h3>
-                <p className={`text-xs leading-relaxed ${activeLayerFocus === 'foundation' ? 'text-stone-300' : 'text-stone-600'}`}>
-                  {language === 'tr'
-                    ? 'Zemin etüdüne uygun donatılı radye temel plakası ile deprem yükleri tabana dengeli aktarılır.'
-                    : language === 'ar'
-                    ? 'توزيع متوازن لأحمال الزلازل عبر صفيحة الأساس الحصيري المسلحة.'
-                    : 'Reinforced continuous mat foundation engineered to distribute seismic loads uniformly.'}
-                </p>
-              </button>
-            </Reveal>
-
-            <Reveal delay={180} duration={560} yOffset={24} className="flex-1 flex">
-              <button
-                onClick={() => handleSelectStructuralLayer('core')}
-                className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
-                  activeLayerFocus === 'core'
-                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
-                    : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500 tabular-nums">
-                    {language === 'tr' ? '02 · Statik Çekirdek' : language === 'ar' ? '02 · النواة الإنشائية' : '02 · Structural Core'}
-                  </span>
-                  <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
-                </div>
-                <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'core' ? 'text-white' : 'text-stone-950'}`}>
-                  {language === 'tr' ? 'C30+ Beton & Perde Çekirdek' : language === 'ar' ? 'خرسانة C30+ وجدران القص' : 'C30+ Concrete & Shear Core'}
-                </h3>
-                <p className={`text-xs leading-relaxed ${activeLayerFocus === 'core' ? 'text-stone-300' : 'text-stone-600'}`}>
-                  {language === 'tr'
-                    ? 'Statik projeye göre C30 ve üzeri hazır beton sınıfı, sürekli perde duvarlar ve sıklaştırılmış etriye düzeni.'
-                    : language === 'ar'
-                    ? 'خرسانة C30 وما فوق وجدران قص متصلة وفق الكود التركي للزلازل.'
-                    : 'Project-specified C30+ ready-mix concrete paired with continuous shear walls and ductile frames.'}
-                </p>
-              </button>
-            </Reveal>
-
-            <Reveal delay={270} duration={560} yOffset={24} className="flex-1 flex">
-              <button
-                onClick={() => handleSelectStructuralLayer('facade')}
-                className={`w-full text-left p-5 rounded-2xl border cursor-pointer flex-1 flex flex-col justify-center space-y-1.5 press-feedback ${
-                  activeLayerFocus === 'facade'
-                    ? 'bg-[#1A1C1E] text-stone-100 border-stone-800'
-                    : 'bg-white text-stone-900 border-stone-200 hover:border-stone-400'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-amber-500 tabular-nums">
-                    {language === 'tr' ? '03 · Cephe & Yalıtım' : language === 'ar' ? '03 · الواجهة والعزل' : '03 · Facade & Insulation'}
-                  </span>
-                  <Compass className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
-                </div>
-                <h3 className={`text-base font-bold font-outfit ${activeLayerFocus === 'facade' ? 'text-white' : 'text-stone-950'}`}>
-                  {language === 'tr' ? 'Doğal Taş & Isı Kontrollü Cephe' : language === 'ar' ? 'واجهة حجرية وعزل حراري' : 'Stone Cladding & Insulated Envelope'}
-                </h3>
-                <p className={`text-xs leading-relaxed ${activeLayerFocus === 'facade' ? 'text-stone-300' : 'text-stone-600'}`}>
-                  {language === 'tr'
-                    ? 'Fatih dokusuyla uyumlu küfeki/traverten cephe kaplaması, ısıcamlı doğrama ve cam balkon korkulukları.'
-                    : language === 'ar'
-                    ? 'إكساء حجري متناسق مع طراز الفاتح وزجاج مزدوج عازل للحرارة.'
-                    : 'Fatih-compatible natural stone facade panels, thermally broken bronze frames, and safety glass balconies.'}
-                </p>
-              </button>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* 3. INTERACTIVE 3D OLD VS NEW STRUCTURAL COMPARISON */}
+      <StructuralComparisonSection language={language} />
 
       {/* 4. INTERACTIVE FATIH NEIGHBORHOOD SHOWCASE (Live Mini Map + Neighborhood Reference Directory) */}
       <section
@@ -653,7 +512,7 @@ export const Home: React.FC<HomeProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <button
               onClick={() => {
                 setActiveTab('contact');
@@ -666,10 +525,22 @@ export const Home: React.FC<HomeProps> = ({
             </button>
 
             <a
-              href={telHref}
-              className="min-h-[48px] border-2 border-amber-500/80 text-amber-400 hover:bg-amber-500/15 font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('home_cta_whatsapp')}
+              className="min-h-[48px] bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
             >
-              <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href={telHref}
+              onClick={() => trackPhoneClick('home_cta_call')}
+              className="min-h-[48px] border-2 border-stone-600 hover:border-amber-500/80 text-stone-100 hover:text-amber-400 font-semibold px-5 py-3 rounded-xl text-xs md:text-sm inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 press-feedback"
+            >
+              <PhoneCall className="w-4 h-4 shrink-0 text-amber-400" aria-hidden="true" />
               <span>{t('nav.callNow')}</span>
             </a>
           </div>

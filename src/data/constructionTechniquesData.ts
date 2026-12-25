@@ -610,7 +610,7 @@ export const CONSTRUCTION_PHASES: ConstructionPhase[] = [
     step: '10',
     phaseGroup: 'İnce İşler & Teslim',
     title: 'Dış Cephe Mantolama & Doğramalar',
-    summary: 'TS 825 uyumlu taşyünü/karbonlu ısı yalıtımı, tarihi dokuya uygun cephe kaplaması ve Low-E ısıcamlı doğrama montajı.',
+    summary: 'TS 825 uyumlu ısı yalıtımı; projeye ve sözleşme tercihine göre dış cephe kaplaması ve ısıcamlı doğrama uygulamaları.',
     controlPoint: 'Dübel sayısı, denizlik damlalık profili ve pencere kenarı ısı köprüsü izolasyonu.',
   },
   {

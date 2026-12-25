@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Info,
+  MessageSquare,
   ArrowUpRight,
 } from 'lucide-react';
 import { trackWhatsAppClick, trackCalculatorUse } from '../utils/analytics';
@@ -285,10 +286,11 @@ export const KentselDonusumCalculator: React.FC<CalculatorProps> = ({
             }}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 px-4 rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 px-4 rounded-lg text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer press-feedback"
           >
-            <span>Resmi Ön İnceleme & Teklif Talep Et</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>WhatsApp’tan Ön İnceleme &amp; Teklif İste</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>

@@ -4,6 +4,8 @@ import { PWAInstallButton } from './PWAInstallButton';
 import { Menu, X, PhoneCall, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useScrollHeaderState } from '../hooks/useScrollMotion';
+import { trackPhoneClick } from '../utils/analytics';
+import { getTelHref } from '../utils/contactLinks';
 
 interface NavbarProps {
   activeTab: string;
@@ -31,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.clearTimeout(timer);
   }, [isHidden]);
 
-  const telHref = `tel:${phoneNumber.replace(/[^+\d]/g, '')}`;
+  const telHref = getTelHref(phoneNumber);
 
   const navLinks = [
     { id: 'home', label: t('nav.home') },
@@ -41,6 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'map', label: t('nav.map') },
     { id: 'stats', label: t('nav.stats') },
     { id: 'about', label: t('nav.about') },
+    { id: 'contact', label: t('nav.contact') },
   ];
 
   const handleNavClick = (id: string) => {
@@ -72,14 +75,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Clean Typographic Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6" aria-label="Ana Navigasyon">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-5" aria-label="Ana Navigasyon">
           {navLinks.map((link) => {
             const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => handleNavClick(link.id)}
-                className={`relative py-2 text-[13px] xl:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-500 rounded-sm press-feedback ${
+                className={`relative py-2 text-[12px] xl:text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-500 rounded-sm press-feedback ${
                   isActive
                     ? 'text-white font-semibold'
                     : 'text-stone-400 hover:text-stone-100'
@@ -101,6 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={telHref}
+            onClick={() => trackPhoneClick('navbar_call')}
             className="inline-flex items-center justify-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 sm:px-4 min-h-[40px] sm:min-h-[44px] rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400 press-feedback"
             aria-label={`${t('nav.callNow')} ${phoneNumber}`}
           >
@@ -140,6 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="pt-2 space-y-2 border-t border-stone-800">
             <a
               href={telHref}
+              onClick={() => trackPhoneClick('mobile_drawer_call')}
               className="w-full px-4 min-h-[48px] rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer flex items-center justify-between press-feedback"
             >
               <span className="inline-flex items-center gap-2">

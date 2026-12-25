@@ -3,7 +3,15 @@ import { Logo } from './Logo';
 import { PWAInstallButton } from './PWAInstallButton';
 import { CompanyInfo } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck, X, FileText, Lock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck, X, FileText, Lock, Navigation } from 'lucide-react';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
+import {
+  getFooterWhatsAppMessage,
+  getLineRoleLabels,
+  getOfficeDirectionsUrl,
+  getTelHref,
+  getWhatsAppUrl,
+} from '../utils/contactLinks';
 
 interface FooterProps {
   companyInfo: CompanyInfo;
@@ -11,9 +19,11 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => {
-  const formattedWhatsapp = companyInfo.whatsapp.replace(/[^0-9]/g, '');
   const [activeModal, setActiveModal] = useState<'privacy' | 'kvkk' | 'cookies' | null>(null);
   const { language, setLanguage } = useLanguage();
+  const lineLabels = getLineRoleLabels(language);
+  const directionsUrl = getOfficeDirectionsUrl(companyInfo);
+  const whatsappUrl = getWhatsAppUrl(companyInfo.whatsapp, getFooterWhatsAppMessage(language));
 
   const footerTranslations = {
     tr: {
@@ -290,17 +300,37 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
               <div className="space-y-2.5 text-xs text-stone-400">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{companyInfo.address}, {companyInfo.district} / {companyInfo.city}</span>
+                  <div className="space-y-1">
+                    <div>{companyInfo.address}, {companyInfo.district} / {companyInfo.city}</div>
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-medium transition-colors"
+                    >
+                      <Navigation className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{lineLabels.directions}</span>
+                    </a>
+                  </div>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Phone className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex flex-col gap-1">
-                    <a href={`tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`} className="hover:text-stone-100 font-medium tabular-nums">
+                    <a
+                      href={getTelHref(companyInfo.phone)}
+                      onClick={() => trackPhoneClick('footer_primary_call')}
+                      className="hover:text-stone-100 font-medium tabular-nums"
+                    >
                       {companyInfo.phone}
                     </a>
                     {companyInfo.secondaryPhone && (
-                      <a href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`} className="hover:text-stone-100 font-medium tabular-nums">
-                        {companyInfo.secondaryPhone}
+                      <a
+                        href={getTelHref(companyInfo.secondaryPhone)}
+                        onClick={() => trackPhoneClick('footer_secondary_call')}
+                        className="hover:text-stone-100 font-medium tabular-nums inline-flex flex-wrap items-center gap-x-1.5"
+                      >
+                        <span>{companyInfo.secondaryPhone}</span>
+                        <span className="text-[11px] text-stone-500">({lineLabels.callOnly})</span>
                       </a>
                     )}
                   </div>
@@ -319,10 +349,11 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <a
-                  href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.`}
+                  href={whatsappUrl}
+                  onClick={() => trackWhatsAppClick('footer_whatsapp')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-teal-800 hover:bg-teal-700 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
                 >
                   <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{activeTrans.btnWhatsapp}</span>

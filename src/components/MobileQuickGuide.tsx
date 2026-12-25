@@ -11,6 +11,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import { CompanyInfo, Project } from '../types';
+import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 
 interface MobileQuickGuideProps {
   companyInfo: CompanyInfo;
@@ -330,6 +331,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
               href={`https://wa.me/${formattedWhatsapp}?text=Merhaba%2C%20AB%20Yap%C4%B1%27dan%20binam%C4%B1z%20i%C3%A7in%20dan%C4%B1%C5%9Fmanl%C4%B1k%20ve%20bilgi%20almak%20istiyorum.`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('mobile_quick_guide_whatsapp')}
               className="w-full bg-teal-700 hover:bg-teal-600 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
@@ -338,6 +340,7 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
 
             <a
               href={`tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`}
+              onClick={() => trackPhoneClick('mobile_quick_guide_primary_call')}
               className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4 text-teal-400" />
@@ -347,10 +350,11 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
             {companyInfo.secondaryPhone && (
               <a
                 href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`}
+                onClick={() => trackPhoneClick('mobile_quick_guide_secondary_call')}
                 className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors tabular-nums"
               >
                 <Phone className="w-4 h-4 text-teal-400" />
-                <span>Telefon 2: {companyInfo.secondaryPhone}</span>
+                <span>Telefon 2 (Arama): {companyInfo.secondaryPhone}</span>
               </a>
             )}
 

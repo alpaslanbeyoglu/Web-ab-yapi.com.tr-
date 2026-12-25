@@ -1,19 +1,33 @@
 import React from 'react';
 import { trackWhatsAppClick } from '../utils/analytics';
+import { useLanguage } from '../context/LanguageContext';
+import { getDefaultWhatsAppMessage, getWhatsAppUrl } from '../utils/contactLinks';
 
 // WhatsApp telefon numarasını değiştirmek için yalnızca bu değişkeni güncelleyin (ülke kodu ile, boşluksuz):
 const WHATSAPP_PHONE_NUMBER = '905510102200';
-
-const WHATSAPP_DEFAULT_MESSAGE =
-  'Merhaba AB Yapı, kentsel dönüşüm ve ücretsiz bina ön inceleme hakkında bilgi almak istiyorum.';
 
 interface WhatsAppButtonProps {
   whatsappNumber?: string;
 }
 
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ whatsappNumber }) => {
-  const digits = (whatsappNumber || WHATSAPP_PHONE_NUMBER).replace(/[^0-9]/g, '') || WHATSAPP_PHONE_NUMBER;
-  const whatsappUrl = `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`;
+  const { language } = useLanguage();
+  const message = getDefaultWhatsAppMessage(language);
+  const whatsappUrl = getWhatsAppUrl(whatsappNumber || WHATSAPP_PHONE_NUMBER, message);
+
+  const label =
+    language === 'ar'
+      ? 'راسل AB Yapı عبر واتساب'
+      : language === 'en'
+      ? 'Message AB Yapı on WhatsApp'
+      : "WhatsApp ile AB Yapı'ya Yazın";
+
+  const title =
+    language === 'ar'
+      ? 'محادثة عبر واتساب'
+      : language === 'en'
+      ? 'Chat on WhatsApp'
+      : 'WhatsApp ile Yazışın';
 
   return (
     <div className="fixed bottom-5 right-4 sm:right-6 z-50 select-none">
@@ -22,8 +36,8 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({ whatsappNumber }
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick('floating_whatsapp_direct', 'direct_chat')}
-        aria-label="WhatsApp ile AB Yapı'ya Yazın"
-        title="WhatsApp ile Yazışın"
+        aria-label={label}
+        title={title}
         className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] active:scale-95 text-white min-w-[56px] min-h-[56px] sm:px-5 rounded-full shadow-[0_10px_28px_rgba(37,211,102,0.42)] border border-white/20 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
       >
         {/* Official WhatsApp SVG Icon */}
