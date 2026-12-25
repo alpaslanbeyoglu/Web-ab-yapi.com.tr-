@@ -78,6 +78,7 @@ export interface CompanyInfo {
   slogan: string;
   domain: string;
   phone: string;
+  secondaryPhone?: string;
   whatsapp: string;
   email: string;
   address: string;

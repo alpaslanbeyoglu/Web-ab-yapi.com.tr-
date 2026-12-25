@@ -7,6 +7,7 @@ export const INITIAL_COMPANY_INFO: CompanyInfo = {
   slogan: 'GÜVENE YÜKSELEN YAPILAR',
   domain: 'ab-yapi.com.tr',
   phone: '+90 (551) 010 22 00',
+  secondaryPhone: '+90 (535) 747 13 33',
   whatsapp: '+90 (551) 010 22 00',
   email: 'ab.taahhut@gmail.com',
   address: 'Kocamustafapaşa Cad. Çınar Sk. No:2B',

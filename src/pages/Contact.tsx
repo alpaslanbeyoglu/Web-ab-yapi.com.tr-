@@ -169,13 +169,24 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                 </div>
                 <div>
                   <div className="font-semibold text-stone-900">{activeTrans.phoneLabel}</div>
-                  <a
-                    href={`tel:${companyInfo.phone}`}
-                    onClick={() => trackPhoneClick('contact_page_phone')}
-                    className="text-teal-800 font-bold text-base hover:underline tabular-nums"
-                  >
-                    {companyInfo.phone}
-                  </a>
+                  <div className="flex flex-col gap-0.5 mt-0.5">
+                    <a
+                      href={`tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`}
+                      onClick={() => trackPhoneClick('contact_page_phone')}
+                      className="text-teal-800 font-bold text-base hover:underline tabular-nums"
+                    >
+                      {companyInfo.phone}
+                    </a>
+                    {companyInfo.secondaryPhone && (
+                      <a
+                        href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`}
+                        onClick={() => trackPhoneClick('contact_page_secondary_phone')}
+                        className="text-teal-800 font-bold text-base hover:underline tabular-nums"
+                      >
+                        {companyInfo.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
 

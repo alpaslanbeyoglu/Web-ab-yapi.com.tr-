@@ -18,6 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
   const footerTranslations = {
     tr: {
       desc: 'AB Yapı; Fatih ve İstanbul genelinde 6306 Sayılı Kanun kapsamında kentsel dönüşüm, kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmetleri sunan kurumsal yapı firmasıdır.',
+      lineage: 'AB Yapı, bir Beyoğlu İnşaat kuruluşudur.',
       badge: '6306 Sayılı Kanun & TBDY 2018 Uyumlu Müteahhitlik',
       titleQuick: 'Hızlı Erişim',
       titleService: 'Mevzuat & Hizmet',
@@ -44,6 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
     },
     en: {
       desc: 'AB Yapı is a corporate construction company offering urban transformation, land-share construction, and turnkey contracting under Law No. 6306 in Fatih and Istanbul.',
+      lineage: 'AB Yapı is a Beyoğlu İnşaat company.',
       badge: 'Law No. 6306 & TBDY 2018 Compliant Contracting',
       titleQuick: 'Quick Access',
       titleService: 'Legislation & Service',
@@ -70,6 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
     },
     ar: {
       desc: 'شركة AB Yapı هي شركة إنشاءات مؤسسية تقدم خدمات التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 في الفاتح وإسطنبول.',
+      lineage: 'AB Yapı هي إحدى شركات Beyoğlu İnşaat.',
       badge: 'مقاولات متوافقة مع القانون رقم 6306 ومعايير الزلازل TBDY 2018',
       titleQuick: 'وصول سريع',
       titleService: 'التشريعات والخدمات',
@@ -171,6 +174,9 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
               <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
               <p className="text-xs text-stone-400 leading-relaxed max-w-sm mt-3">
                 {activeTrans.desc}
+              </p>
+              <p className="text-xs font-medium text-amber-400">
+                {activeTrans.lineage}
               </p>
               <div className="pt-1 flex items-center gap-2 text-xs text-stone-200 font-medium">
                 <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
@@ -286,11 +292,18 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
                   <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{companyInfo.address}, {companyInfo.district} / {companyInfo.city}</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />
-                  <a href={`tel:${companyInfo.phone}`} className="hover:text-stone-100 font-medium tabular-nums">
-                    {companyInfo.phone}
-                  </a>
+                <div className="flex items-start gap-2.5">
+                  <Phone className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="flex flex-col gap-1">
+                    <a href={`tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`} className="hover:text-stone-100 font-medium tabular-nums">
+                      {companyInfo.phone}
+                    </a>
+                    {companyInfo.secondaryPhone && (
+                      <a href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`} className="hover:text-stone-100 font-medium tabular-nums">
+                        {companyInfo.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-amber-500 shrink-0" aria-hidden="true" />

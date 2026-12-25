@@ -32,7 +32,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.badge': 'Fatih Kentsel Dönüşüm & İnşaat',
     'hero.title': 'AB Yapı - Fatih Kentsel Dönüşüm ve Güvenli Yapı Çözümleri',
     'hero.desc': '6306 Sayılı Kanun kapsamında Fatih’te kat karşılığı inşaat ve anahtar teslim müteahhitlik hizmeti veriyoruz.',
-    'hero.highlight': 'Kendi mahallenizde tamamladığımız yapıları inceleyin.',
+    'hero.highlight': '1965’ten beri 120’den fazla ev ve iş yerini hızlı ve zamanında teslim ettik. Söz verdiğimiz gibi.',
     'hero.btnProjects': 'Projelerimiz',
     'hero.btnMap': 'İnteraktif Proje Haritası',
 
@@ -89,7 +89,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.badge': 'Fatih Urban Transformation & Construction',
     'hero.title': 'AB Yapı - Fatih Urban Transformation & Safe Building Solutions',
     'hero.desc': 'Under Law No. 6306, we provide land-share construction and turnkey contracting across Fatih.',
-    'hero.highlight': 'See the buildings we have completed in your neighborhood.',
+    'hero.highlight': 'Since 1965, we have delivered over 120 homes and commercial spaces quickly and on time. As promised.',
     'hero.btnProjects': 'Our Projects',
     'hero.btnMap': 'Interactive Project Map',
 
@@ -146,7 +146,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.badge': 'الفاتح للتحول الحضري والبناء',
     'hero.title': 'AB Yapı - التحول الحضري في الفاتح وحلول البناء الآمنة',
     'hero.desc': 'نقدم خدمات البناء بنظام الشراكة والمقاولات تسليم المفتاح في الفاتح وفق القانون رقم 6306.',
-    'hero.highlight': 'شاهد المشاريع التي أنجزناها في حيّك.',
+    'hero.highlight': 'منذ عام 1965، سلّمنا أكثر من 120 منزلاً ومكان عمل بسرعة وفي الموعد المحدد. كما وعدنا.',
     'hero.btnProjects': 'مشاريعنا',
     'hero.btnMap': 'خريطة تفاعلية للمشاريع',
 

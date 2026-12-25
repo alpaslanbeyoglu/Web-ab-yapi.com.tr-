@@ -1594,6 +1594,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
               <div>
                 <label className="block text-xs font-bold text-slate-600 mb-1">
+                  İkinci Telefon Numarası
+                </label>
+                <input
+                  type="text"
+                  value={companyForm.secondaryPhone || ''}
+                  onChange={(e) => setCompanyForm({ ...companyForm, secondaryPhone: e.target.value })}
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">
                   WhatsApp Numarası
                 </label>
                 <input

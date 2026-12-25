@@ -49,22 +49,23 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
 
   const pageTranslations = {
     tr: {
-      badge: 'Kurumsal Profil · 1960’tan Bugüne',
-      title: '65 Yılı Aşan Köklü Güven Mirası',
-      desc: '1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alan, 65 yılı aşan tecrübesiyle Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık yapı birikimi.',
+      badge: 'Kurumsal Profil · 1965’ten Bugüne',
+      title: '60 Yılı Aşan Köklü Güven Mirası',
+      desc: '1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alan, 60 yılı aşan tecrübesiyle Fatih’in tarihi dokusundan modern kentsel dönüşüm projelerine uzanan üç kuşaklık yapı birikimi.',
+      lineageLabel: 'AB Yapı, bir Beyoğlu İnşaat kuruluşudur.',
       historyTitle: 'Şirket Tarihçemiz',
       historySub: 'Beyoğlu İnşaat’tan AB Yapı’ya · 3 Kuşaklık Yapı Kültürü',
       historyP1:
-        '1960 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla ve uzun yıllar bölgede güvenin simgesi olan Beyoğlu İnşaat çatısı altında temelleri atılan inşaat serüvenimiz, 1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alarak sektörde öncü bir rol üstlenmiştir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
+        '1965 yılında kurucumuz Emin Ahmetbeyoğlu’nun vizyonuyla ve uzun yıllar bölgede güvenin simgesi olan Beyoğlu İnşaat çatısı altında temelleri atılan inşaat serüvenimiz, 1960’lı yıllarda İstanbul’da kat karşılığı inşaat modelinin ilk uygulayıcıları arasında yer alarak sektörde öncü bir rol üstlenmiştir. İkinci kuşak temsilcilerimiz Faruk Ahmetbeyoğlu ve aile büyüklerimizin öncülüğünde; Laleli, Kocamustafapaşa, Silivrikapı, Samatya ve Yedikule başta olmak üzere İstanbul Fatih’in köklü mahallelerinde onlarca nitelikli projeye imza atarak kentin dokusuna kalıcı değerler kattık.',
       historyP2:
         'Piyasa dinamiklerini doğru okuyarak yatırımlarımızı sağlık-optik ve tarım gibi stratejik alanlara genişlettik. Bugün bu çok yönlü kurumsal birikimle, üçüncü kuşak yönetim anlayışımız altında Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) markamızla çağın mühendislik standartlarına uygun, depreme dayanıklı ve yüksek nitelikli yapılar üretmeye devam ediyoruz.',
       historyQuote:
-        '“Geçmişten aldığımız güven mirasını, modern mühendislik standartlarıyla harmanlayarak İstanbul’a kalıcı ve güvenli yapılar kazandırmaya devam ediyoruz.”',
-      historyLineage: '1960 Beyoğlu İnşaat · Bugün AB Yapı',
+        '“1965’ten beri 120’den fazla ev ve iş yerini hızlı ve zamanında teslim ettik. Söz verdiğimiz gibi.”',
+      historyLineage: '1965 Beyoğlu İnşaat · Bugün AB Yapı',
       focusRegions: 'Odak Hizmet Mahallelerimiz (Fatih)',
       missionTitle: 'Misyonumuz',
       missionText:
-        'Köklerimizden aldığımız 65 yılı aşan tecrübeyi modern yapı standartlarıyla birleştirerek; insan odaklı, yapısal güvenliği merkeze alan ve yaşam kalitesini daima yukarı taşıyan projeler üretmektir.',
+        'Köklerimizden aldığımız 60 yılı aşan tecrübeyi modern yapı standartlarıyla birleştirerek; insan odaklı, yapısal güvenliği merkeze alan ve yaşam kalitesini daima yukarı taşıyan projeler üretmektir.',
       visionTitle: 'Vizyonumuz',
       visionText:
         'Geleneksel yapı kültürümüzü güncel deprem mühendisliği ilkeleriyle buluşturarak, hak sahiplerimiz için sağlam, depreme dayanıklı ve huzurlu yaşam alanları inşa eden güvenilir ve köklü bir marka olmaktır.',
@@ -72,10 +73,10 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       qualityText:
         'Tüm projelerimiz, yürürlükteki en güncel deprem ve inşaat yönetmeliklerine tam uyumlu olarak 1. sınıf malzeme ve işçilik standartlarında inşa edilir.',
       qualityCheck: 'TBDY 2018 Deprem Yönetmeliği’ne %100 Statik Uyum',
-      portfolioBadge: '65 Yılı Aşan Yapı Mirasımız',
+      portfolioBadge: '60 Yılı Aşan Yapı Mirasımız',
       portfolioTitle: 'Fatih’te Tamamlanan Kayıtlı Referans Yapılarımız',
       portfolioDesc:
-        '1960’tan bu yana Emin ve Faruk Ahmetbeyoğlu öncülüğünde İstanbul Fatih’in Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer ve Sümbül Efendi mahallelerinde tamamlanan kayıtlı yapı adreslerimizden örnekler.',
+        '1965’ten bu yana Emin ve Faruk Ahmetbeyoğlu öncülüğünde İstanbul Fatih’in Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer ve Sümbül Efendi mahallelerinde tamamlanan kayıtlı yapı adreslerimizden örnekler.',
       portfolioCount: 'Konut ve İş Yeri',
       searchPlaceholder: 'Sokak veya mahalle ara...',
       copySuccess: 'Kopyalandı',
@@ -99,12 +100,12 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       sectorKicker: 'Çok Sektörlü Kurumsal Yapı · Öz Kaynak Gücü',
       sectorTitle: 'Faaliyet Alanlarımız ve Sektörel Yatırımlar',
       sectorDesc:
-        'AB Yapı; 1960’tan bu yana 65 yılı aşan inşaat ve kentsel dönüşüm birikimini, sağlık-optik ve tarım alanlarındaki uzun vadeli yatırımlarıyla destekleyerek istikrarlı bir kurumsal yapı sunar.',
+        'AB Yapı; 1965’ten bu yana 60 yılı aşan inşaat ve kentsel dönüşüm birikimini, sağlık-optik ve tarım alanlarındaki uzun vadeli yatırımlarıyla destekleyerek istikrarlı bir kurumsal yapı sunar.',
       sectorAssuranceTitle: 'Çok Sektörlü Sermaye Yapısı ve Mali Süreklilik',
       sectorAssuranceDesc:
         'İnşaat, sağlık-optik ve tarım alanlarındaki dengeli yatırım yapımız; kentsel dönüşüm projelerimizde öz kaynak bağımsızlığı, şeffaf sözleşme yönetimi ve zamanında teslim taahhüdümüzün temel dayanağıdır.',
-      sectorStat1Value: '65+ Yıl',
-      sectorStat1Label: '1960’tan Beri İnşaat Kökeni',
+      sectorStat1Value: '60+ Yıl',
+      sectorStat1Label: '1965’ten Beri İnşaat Kökeni',
       sectorStat3Value: '3 Sektör',
       sectorStat3Label: 'İnşaat · Sağlık · Tarım',
       sectorItems: [
@@ -114,7 +115,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'İnşaat ve Kentsel Dönüşüm',
           title: 'AB Yapı — Kentsel Dönüşüm ve Müteahhitlik',
           location: 'Fatih · İstanbul',
-          tenure: '1960’tan Beri · 65+ Yıl',
+          tenure: '1965’ten Beri · 60+ Yıl',
           description:
             '6306 Sayılı Kanun kapsamında kentsel dönüşüm, kat karşılığı inşaat ve anahtar teslim müteahhitlik alanlarında TBDY 2018 standartlarına tam uyumlu, yüksek dayanımlı yapılar üretiyoruz.',
           image: constructionSectorImg,
@@ -149,22 +150,23 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       ],
     },
     en: {
-      badge: 'Corporate Profile · Since 1960',
-      title: 'Over 65 Years of Trusted Heritage',
-      desc: 'Among Istanbul’s earliest practitioners of the land-share construction model in the 1960s—three generations of building expertise spanning over 65 years from Fatih’s historic fabric to modern urban transformation.',
+      badge: 'Corporate Profile · Since 1965',
+      title: 'Over 60 Years of Trusted Heritage',
+      desc: 'Among Istanbul’s earliest practitioners of the land-share construction model in the 1960s—three generations of building expertise spanning over 60 years from Fatih’s historic fabric to modern urban transformation.',
+      lineageLabel: 'AB Yapı is a Beyoğlu İnşaat company.',
       historyTitle: 'Corporate History',
       historySub: 'From Beyoğlu İnşaat to AB Yapı · 3 Generations of Construction',
       historyP1:
-        'Founded in 1960 through the vision of Emin Ahmetbeyoğlu under the name Beyoğlu İnşaat—a longstanding symbol of trust across the district—our construction legacy took a pioneering role as one of the earliest practitioners of the land-share construction model in Istanbul during the 1960s. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
+        'Founded in 1965 through the vision of Emin Ahmetbeyoğlu under the name Beyoğlu İnşaat—a longstanding symbol of trust across the district—our construction legacy took a pioneering role as one of the earliest practitioners of the land-share construction model in Istanbul during the 1960s. Under the leadership of our second-generation representatives Faruk Ahmetbeyoğlu and family elders, we have added lasting value across Fatih’s established neighborhoods—including Laleli, Kocamustafapaşa, Silivrikapı, Samatya, and Yedikule.',
       historyP2:
         'Reading evolving market dynamics, we expanded our long-term investments into strategic sectors including healthcare-optical retail and regional agriculture. Today, under third-generation management, Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) delivers earthquake-resistant, code-compliant buildings backed by multidisciplinary institutional strength.',
       historyQuote:
-        '“Blending over 65 years of inherited trust with contemporary engineering standards, we continue to deliver durable and safe structures across Istanbul.”',
-      historyLineage: '1960 Beyoğlu İnşaat · Today AB Yapı',
+        '“Since 1965, we have delivered over 120 homes and commercial spaces quickly and on time. As promised.”',
+      historyLineage: '1965 Beyoğlu İnşaat · Today AB Yapı',
       focusRegions: 'Core Service Neighborhoods (Fatih)',
       missionTitle: 'Our Mission',
       missionText:
-        'To unite over 65 years of construction heritage with modern engineering standards, producing human-centered, structurally resilient projects that elevate urban living.',
+        'To unite over 60 years of construction heritage with modern engineering standards, producing human-centered, structurally resilient projects that elevate urban living.',
       visionTitle: 'Our Vision',
       visionText:
         'To stand as a reliable, deeply rooted construction brand delivering high-quality, earthquake-resistant, and serene living spaces for property owners.',
@@ -172,10 +174,10 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       qualityText:
         'Every project is engineered and built to first-class material and workmanship standards in full compliance with current seismic and building regulations.',
       qualityCheck: '100% Static Compliance with TBDY 2018 Earthquake Code',
-      portfolioBadge: 'Over 65 Years of Building Heritage',
+      portfolioBadge: 'Over 60 Years of Building Heritage',
       portfolioTitle: 'Registered Reference Buildings Completed in Fatih',
       portfolioDesc:
-        'Selected registered building addresses delivered since 1960 under the leadership of Emin and Faruk Ahmetbeyoğlu across Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer, and Sümbül Efendi.',
+        'Selected registered building addresses delivered since 1965 under the leadership of Emin and Faruk Ahmetbeyoğlu across Cerrahpaşa, Kocamustafapaşa, Silivrikapı, Aksaray, Haseki Sultan, Seyyid Ömer, and Sümbül Efendi.',
       portfolioCount: 'Residences & Shops',
       searchPlaceholder: 'Search street or neighborhood...',
       copySuccess: 'Copied',
@@ -199,12 +201,12 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       sectorKicker: 'Multi-Sector Institutional Structure · Equity Strength',
       sectorTitle: 'Areas of Operation & Sectoral Investments',
       sectorDesc:
-        'AB Yapı reinforces over 65 years of construction and urban transformation experience since 1960 with long-term investments in healthcare-optical retail and regional agriculture.',
+        'AB Yapı reinforces over 60 years of construction and urban transformation experience since 1965 with long-term investments in healthcare-optical retail and regional agriculture.',
       sectorAssuranceTitle: 'Multi-Sector Capital Structure & Financial Continuity',
       sectorAssuranceDesc:
         'Our balanced presence across construction, optical retail, and agriculture underpins equity independence, transparent contracting, and reliable on-time delivery across every building project.',
-      sectorStat1Value: '65+ Years',
-      sectorStat1Label: 'Construction Heritage Since 1960',
+      sectorStat1Value: '60+ Years',
+      sectorStat1Label: 'Construction Heritage Since 1965',
       sectorStat3Value: '3 Sectors',
       sectorStat3Label: 'Construction · Health · Agriculture',
       sectorItems: [
@@ -214,7 +216,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'Construction & Urban Transformation',
           title: 'AB Yapı — Urban Transformation & Contracting',
           location: 'Fatih · Istanbul',
-          tenure: 'Since 1960 · 65+ Years',
+          tenure: 'Since 1965 · 60+ Years',
           description:
             'Delivering earthquake-resistant residential and commercial buildings under Law No. 6306 through land-share development and turnkey contracting in full compliance with TBDY 2018.',
           image: constructionSectorImg,
@@ -249,22 +251,23 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       ],
     },
     ar: {
-      badge: 'الملف المؤسسي · منذ عام 1960',
-      title: 'أكثر من 65 عاماً من إرث الثقة',
-      desc: 'من أوائل من طبّقوا نظام البناء بالشراكة في إسطنبول خلال الستينيات، بخبرة إنشائية تمتد لأكثر من 65 عاماً عبر ثلاثة أجيال من أحياء الفاتح التاريخية إلى مشاريع التحول الحضري الحديثة.',
+      badge: 'الملف المؤسسي · منذ عام 1965',
+      title: 'أكثر من 60 عاماً من إرث الثقة',
+      desc: 'من أوائل من طبّقوا نظام البناء بالشراكة في إسطنبول خلال الستينيات، بخبرة إنشائية تمتد لأكثر من 60 عاماً عبر ثلاثة أجيال من أحياء الفاتح التاريخية إلى مشاريع التحول الحضري الحديثة.',
+      lineageLabel: 'AB Yapı هي إحدى شركات Beyoğlu İnşaat.',
       historyTitle: 'تاريخ شركتنا',
       historySub: 'من Beyoğlu İnşaat إلى AB Yapı · إرث 3 أجيال في البناء',
       historyP1:
-        'تأسست مسيرتنا في قطاع البناء عام 1960 برؤية مؤسسنا أمين أحمد بك أوغلو تحت اسم Beyoğlu İnşaat، الذي شكّل لعقود رمزاً للثقة في المنطقة، وكان لها دور ريادي كواحدة من أوائل الشركات التي طبّقت نظام البناء بالشراكة في إسطنبول خلال الستينيات. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
+        'تأسست مسيرتنا في قطاع البناء عام 1965 برؤية مؤسسنا أمين أحمد بك أوغلو تحت اسم Beyoğlu İnşaat، الذي شكّل لعقود رمزاً للثقة في المنطقة، وكان لها دور ريادي كواحدة من أوائل الشركات التي طبّقت نظام البناء بالشراكة في إسطنبول خلال الستينيات. وتحت قيادة ممثلي الجيل الثاني فاروق أحمد بك أوغلو وكبار العائلة، نفذنا عشرات المشاريع النوعية في الأحياء العريقة بمنطقة الفاتح في إسطنبول مثل لاليلي، كوجامصطفى باشا، سيليفريكابي، ساماتيا، ويديكولي.',
       historyP2:
         'وفق قراءة دقيقة لتحولات السوق، وسّعنا استثماراتنا طويلة الأمد نحو قطاعات استراتيجية مثل الصحة والبصريات والزراعة الإقليمية. واليوم، بقيادة الجيل الثالث، تواصل شركة Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) تشييد مبانٍ حديثة مقاومة للزلازل وفق أعلى المعايير الهندسية.',
       historyQuote:
-        '«نمزج إرث الثقة الممتد لأكثر من 65 عاماً بالمعايير الهندسية الحديثة لمواصلة تشييد مبانٍ آمنة ومستدامة في إسطنبول.»',
-      historyLineage: '1960 Beyoğlu İnşaat · اليوم AB Yapı',
+        '«منذ عام 1965، سلّمنا أكثر من 120 منزلاً ومكان عمل بسرعة وفي الموعد المحدد. كما وعدنا.»',
+      historyLineage: '1965 Beyoğlu İnşaat · اليوم AB Yapı',
       focusRegions: 'أحياء الخدمة الرئيسية (الفاتح)',
       missionTitle: 'مهمتنا',
       missionText:
-        'الجمع بين خبرة تتجاوز 65 عاماً ومعايير البناء الحديثة لتقديم مشاريع تتمحور حول الإنسان، وتضع السلامة الإنشائية في الصدارة، وترتقي بجودة الحياة.',
+        'الجمع بين خبرة تتجاوز 60 عاماً ومعايير البناء الحديثة لتقديم مشاريع تتمحور حول الإنسان، وتضع السلامة الإنشائية في الصدارة، وترتقي بجودة الحياة.',
       visionTitle: 'رؤيتنا',
       visionText:
         'ترسيخ مكانة AB Yapı كعلامة إنشائية عريقة وموثوقة تبني مساحات معيشية عالية الجودة ومقاومة للزلازل ومستقرة لأصحاب الحقوق.',
@@ -272,10 +275,10 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       qualityText:
         'تُنفذ جميع مشاريعنا وفق معايير الدرجة الأولى للمواد والتنفيذ وبامتثال كامل لأحدث لوائح الزلازل والبناء المعتمدة.',
       qualityCheck: 'امتثال إنشائي بنسبة 100% لكود الزلازل التركي TBDY 2018',
-      portfolioBadge: 'أكثر من 65 عاماً من الإرث العمراني',
+      portfolioBadge: 'أكثر من 60 عاماً من الإرث العمراني',
       portfolioTitle: 'مشاريعنا المرجعية المسجلة والمنجزة في الفاتح',
       portfolioDesc:
-        'نماذج من العناوين المسجلة للمباني المنجزة منذ عام 1960 تحت قيادة أمين وفاروق أحمد بك أوغلو في أحياء الفاتح بإسطنبول (جراح باشا، كوجامصطفى باشا، سيليفريكابي، أكساراي، هاسكي سلطان، سيد عمر، سنبل أفندي).',
+        'نماذج من العناوين المسجلة للمباني المنجزة منذ عام 1965 تحت قيادة أمين وفاروق أحمد بك أوغلو في أحياء الفاتح بإسطنبول (جراح باشا، كوجامصطفى باشا، سيليفريكابي، أكساراي، هاسكي سلطان، سيد عمر، سنبل أفندي).',
       portfolioCount: 'وحدة سكنية وتجارية',
       searchPlaceholder: 'ابحث باسم الشارع أو الحي...',
       copySuccess: 'تم النسخ',
@@ -299,12 +302,12 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
       sectorKicker: 'هيكل مؤسسي متعدد القطاعات · متانة رأس المال',
       sectorTitle: 'مجالات نشاطنا والاستثمارات القطاعية',
       sectorDesc:
-        'تعزز شركة AB Yapı خبرتها الإنشائية الممتدة لأكثر من 65 عاماً منذ 1960 عبر استثمارات طويلة الأمد في قطاع الصحة والبصريات والإنتاج الزراعي الإقليمي.',
+        'تعزز شركة AB Yapı خبرتها الإنشائية الممتدة لأكثر من 60 عاماً منذ 1965 عبر استثمارات طويلة الأمد في قطاع الصحة والبصريات والإنتاج الزراعي الإقليمي.',
       sectorAssuranceTitle: 'تنوع رأس المال والاستمرارية المالية',
       sectorAssuranceDesc:
         'يشكل حضورنا المتوازن في قطاعات البناء والبصريات والزراعة ركيزة أساسية للاستقلال المالي، والشفافية التعاقدية، والالتزام بالتسليم في المواعيد المحددة.',
-      sectorStat1Value: '+65 عاماً',
-      sectorStat1Label: 'خبرة إنشائية منذ 1960',
+      sectorStat1Value: '+60 عاماً',
+      sectorStat1Label: 'خبرة إنشائية منذ 1965',
       sectorStat3Value: '3 قطاعات',
       sectorStat3Label: 'البناء · الصحة · الزراعة',
       sectorItems: [
@@ -314,7 +317,7 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           sector: 'البناء والتحول الحضري',
           title: 'AB Yapı — التحول الحضري والمقاولات',
           location: 'الفاتح · إسطنبول',
-          tenure: 'منذ 1960 · +65 عاماً',
+          tenure: 'منذ 1965 · +60 عاماً',
           description:
             'تنفيذ مشاريع التحول الحضري والبناء بنظام الشراكة والمقاولات تسليم المفتاح وفق القانون رقم 6306 ومعايير الزلازل TBDY 2018.',
           image: constructionSectorImg,
@@ -372,6 +375,9 @@ export const AboutUs: React.FC<AboutProps> = ({ companyInfo, setActiveTab }) => 
           <Logo variant="light" size="lg" logoUrl={companyInfo.logoUrl} />
           <div className="text-[11px] text-stone-400 font-medium tracking-wide pt-1">
             {companyInfo.fullName}
+          </div>
+          <div className="text-[11px] text-amber-400 font-medium">
+            {activeTrans.lineageLabel}
           </div>
         </div>
       </div>

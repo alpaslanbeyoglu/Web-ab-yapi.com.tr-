@@ -94,11 +94,11 @@ export const Home: React.FC<HomeProps> = ({
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">
                   {language === 'tr' ? (
-                    <CountUpNumber target={65} suffix="+ Yıllık Tecrübe (1960)" duration={1500} />
+                    <CountUpNumber target={60} suffix="+ Yıllık Tecrübe (1965)" duration={1500} />
                   ) : language === 'ar' ? (
-                    <CountUpNumber target={65} prefix="+" suffix=" عاماً من الخبرة (1960)" duration={1500} />
+                    <CountUpNumber target={60} prefix="+" suffix=" عاماً من الخبرة (1965)" duration={1500} />
                   ) : (
-                    <CountUpNumber target={65} suffix="+ Years Heritage (Since 1960)" duration={1500} />
+                    <CountUpNumber target={60} suffix="+ Years Heritage (Since 1965)" duration={1500} />
                   )}
                 </span>
               </div>
@@ -114,6 +114,13 @@ export const Home: React.FC<HomeProps> = ({
                 </p>
                 <p className="text-sm font-semibold text-amber-400 leading-snug">
                   {t('hero.highlight')}
+                </p>
+                <p className="text-xs text-stone-400 font-medium">
+                  {language === 'tr'
+                    ? 'AB Yapı, bir Beyoğlu İnşaat kuruluşudur.'
+                    : language === 'ar'
+                    ? 'AB Yapı هي إحدى شركات Beyoğlu İnşaat.'
+                    : 'AB Yapı is a Beyoğlu İnşaat company.'}
                 </p>
               </div>
 
@@ -149,7 +156,7 @@ export const Home: React.FC<HomeProps> = ({
               </div>
 
               {/* Direct Call Strip inside Hero for 1-Tap Mobile Calling */}
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <a
                   href={telHref}
                   className="inline-flex items-center gap-2.5 min-h-[48px] px-1 text-sm font-medium text-stone-300 hover:text-amber-400 press-feedback"
@@ -162,6 +169,17 @@ export const Home: React.FC<HomeProps> = ({
                     <span className="tabular-nums text-amber-400 font-semibold">{companyInfo.phone}</span>
                   </span>
                 </a>
+                {companyInfo.secondaryPhone && (
+                  <>
+                    <span className="text-stone-600 hidden sm:inline" aria-hidden="true">·</span>
+                    <a
+                      href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`}
+                      className="inline-flex items-center min-h-[44px] px-1 text-sm tabular-nums text-amber-400 hover:text-amber-300 font-semibold press-feedback"
+                    >
+                      {companyInfo.secondaryPhone}
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
@@ -234,11 +252,11 @@ export const Home: React.FC<HomeProps> = ({
             <div className="py-4 sm:py-5 pr-3 lg:px-6">
               <div className="text-base sm:text-lg md:text-xl font-bold text-white font-outfit tabular-nums">
                 {language === 'tr' ? (
-                  <CountUpNumber target={65} suffix="+ Yıl (1960)" duration={1500} />
+                  <CountUpNumber target={60} suffix="+ Yıl (1965)" duration={1500} />
                 ) : language === 'ar' ? (
-                  <CountUpNumber target={65} prefix="+" suffix=" عاماً (1960)" duration={1500} />
+                  <CountUpNumber target={60} prefix="+" suffix=" عاماً (1965)" duration={1500} />
                 ) : (
-                  <CountUpNumber target={65} suffix="+ Years (1960)" duration={1500} />
+                  <CountUpNumber target={60} suffix="+ Years (1965)" duration={1500} />
                 )}
               </div>
               <p className="text-xs text-stone-400 mt-1">
@@ -566,10 +584,10 @@ export const Home: React.FC<HomeProps> = ({
             <div className="space-y-1">
               <span className="text-xs font-medium text-teal-800">
                 {language === 'tr'
-                  ? 'Fatih Suriçi · 7 Mahalle · 1960’tan Bugüne'
+                  ? 'Fatih Suriçi · 7 Mahalle · 1965’ten Bugüne'
                   : language === 'ar'
-                  ? 'الفاتح التاريخي · 7 أحياء · منذ 1960'
-                  : 'Historic Fatih · 7 Neighborhoods · Since 1960'}
+                  ? 'الفاتح التاريخي · 7 أحياء · منذ 1965'
+                  : 'Historic Fatih · 7 Neighborhoods · Since 1965'}
               </span>
               <h2 id="home-projects-heading" className="text-2xl md:text-3xl font-bold text-stone-950 font-outfit tracking-tight">
                 {t('home.projectsSubtitle')}

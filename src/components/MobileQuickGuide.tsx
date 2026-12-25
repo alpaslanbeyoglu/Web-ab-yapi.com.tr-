@@ -275,13 +275,13 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
           </div>
 
           <p className="text-stone-300 leading-relaxed text-[11px]">
-            1960&apos;tan bu yana 65 yılı aşan köklü tecrübesiyle AB Yapı, İstanbul Fatih ve tarihi yarımada çevresinde kentsel dönüşüm ve mühendislik uygulamalarında güvenilir çözüm ortağınızdır.
+            1965&apos;ten bu yana 60 yılı aşan köklü tecrübesiyle AB Yapı, İstanbul Fatih ve tarihi yarımada çevresinde kentsel dönüşüm ve mühendislik uygulamalarında güvenilir çözüm ortağınızdır.
           </p>
 
           <div className="grid grid-cols-2 gap-2 text-center">
             <div className="bg-[#1A1C1E] p-3 rounded-xl border border-stone-800">
               <div className="text-lg font-bold text-amber-400 font-outfit tabular-nums">
-                65+ Yıl
+                60+ Yıl
               </div>
               <div className="text-[11px] text-stone-400">Köklü Tecrübe</div>
             </div>
@@ -337,12 +337,22 @@ export const MobileQuickGuide: React.FC<MobileQuickGuideProps> = ({
             </a>
 
             <a
-              href={`tel:${companyInfo.phone}`}
+              href={`tel:${companyInfo.phone.replace(/[^+\d]/g, '')}`}
               className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4 text-teal-400" />
               <span>Telefon: {companyInfo.phone}</span>
             </a>
+
+            {companyInfo.secondaryPhone && (
+              <a
+                href={`tel:${companyInfo.secondaryPhone.replace(/[^+\d]/g, '')}`}
+                className="w-full bg-stone-800 hover:bg-stone-700 text-white font-semibold p-3 rounded-xl flex items-center justify-center gap-2 text-xs border border-stone-700 transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-teal-400" />
+                <span>Telefon 2: {companyInfo.secondaryPhone}</span>
+              </a>
+            )}
 
             <button
               onClick={() => setActiveTab('contact')}

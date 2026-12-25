@@ -93,13 +93,13 @@ export const Projects: React.FC<ProjectsProps> = ({
       <div className="bg-[#1A1C1E] text-stone-100 p-8 md:p-12 rounded-2xl border border-stone-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
           <div className="text-xs font-medium text-amber-500">
-            Fatih Suriçi · 1960’tan Bugüne 65+ Yıllık Yapı Birikimi
+            Fatih Suriçi · 1965’ten Bugüne 60+ Yıllık Yapı Birikimi
           </div>
           <h1 className="text-3xl md:text-4xl font-bold font-outfit tracking-tight text-white">
             Fatih Referans Yapı Arşivi
           </h1>
           <p className="text-stone-300 text-xs md:text-sm leading-relaxed">
-            Fatih’in köklü mahallelerinde inşa edip teslim ettiğimiz kayıtlı yapılarımızın mahalle bazlı arşivi, kesin sokak adresleri ve coğrafi konumları.
+            1965’ten beri 120’den fazla ev ve iş yerini hızlı ve zamanında teslim ettik. Söz verdiğimiz gibi. Fatih’in köklü mahallelerindeki kayıtlı yapılarımızın mahalle bazlı arşivi ve coğrafi konumları.
           </p>
         </div>
 
@@ -118,9 +118,9 @@ export const Projects: React.FC<ProjectsProps> = ({
           </div>
           <div className="pl-4 sm:pl-5">
             <div className="text-lg sm:text-xl font-bold font-outfit text-white tabular-nums">
-              65+ Yıl
+              60+ Yıl
             </div>
-            <div className="text-[11px] text-stone-400 mt-0.5">1960’tan Beri</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">1965’ten Beri</div>
           </div>
         </div>
       </div>

@@ -80,7 +80,7 @@ const TAB_METADATA: Record<string, { path: string; title: string; description: s
     path: '/hakkimizda',
     title: 'AB Yapı | Hakkımızda ve Faaliyet Alanlarımız',
     description:
-      '1960’tan bugüne 65 yılı aşan tecrübesiyle Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) kurumsal kimliği, faaliyet alanları ve mühendislik standartları.',
+      '1965’ten bugüne 60 yılı aşan tecrübesiyle Alpaslan Beyoğlu Yapı Ltd. Şti. (AB Yapı) kurumsal kimliği, faaliyet alanları ve mühendislik standartları.',
   },
   contact: {
     path: '/iletisim',
