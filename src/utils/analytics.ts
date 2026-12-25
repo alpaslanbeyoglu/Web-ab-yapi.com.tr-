@@ -1,17 +1,13 @@
+import { hasAnalyticsConsent } from './consent';
+
 // Google Analytics 4 (GA4) helper for AB Yapı
 export const GA_MEASUREMENT_ID = 'G-2S754T5TQW';
 
-declare global {
-  interface Window {
-    dataLayer?: any[];
-    gtag?: (...args: any[]) => void;
-  }
-}
-
 /**
- * Tracks a page / screen view when the user changes tabs or routes in the SPA
+ * Tracks a page / screen view only when the user has granted analytics cookie consent
  */
 export const trackPageView = (pagePath: string, pageTitle: string) => {
+  if (!hasAnalyticsConsent()) return;
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('event', 'page_view', {
       page_title: pageTitle,
@@ -23,14 +19,14 @@ export const trackPageView = (pagePath: string, pageTitle: string) => {
 };
 
 /**
- * Generic custom event tracker for Google Analytics 4
+ * Generic custom event tracker for Google Analytics 4 (gated by analytics consent)
  */
 export const trackEvent = (
   action: string,
   params?: Record<string, string | number | boolean | undefined | null>
 ) => {
+  if (!hasAnalyticsConsent()) return;
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    // Filter out undefined values
     const cleanParams: Record<string, string | number | boolean> = {};
     if (params) {
       Object.entries(params).forEach(([key, val]) => {

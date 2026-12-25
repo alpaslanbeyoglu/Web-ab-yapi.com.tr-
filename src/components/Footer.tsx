@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Logo } from './Logo';
 import { PWAInstallButton } from './PWAInstallButton';
 import { CompanyInfo } from '../types';
 import { useLanguage } from '../context/LanguageContext';
-import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck, X, FileText, Lock, Navigation } from 'lucide-react';
+import { useConsent } from '../context/ConsentContext';
+import { MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck, Lock, Navigation, Cookie } from 'lucide-react';
 import { trackPhoneClick, trackWhatsAppClick } from '../utils/analytics';
 import {
   getFooterWhatsAppMessage,
@@ -19,8 +20,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => {
-  const [activeModal, setActiveModal] = useState<'privacy' | 'kvkk' | 'cookies' | null>(null);
   const { language, setLanguage } = useLanguage();
+  const { openPreferences } = useConsent();
   const lineLabels = getLineRoleLabels(language);
   const directionsUrl = getOfficeDirectionsUrl(companyInfo);
   const whatsappUrl = getWhatsAppUrl(companyInfo.whatsapp, getFooterWhatsAppMessage(language));
@@ -48,6 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       privacyTitle: 'Gizlilik Politikası',
       kvkkTitle: 'KVKK Aydınlatma Metni',
       cookiesTitle: 'Çerez Politikası',
+      cookiePrefsTitle: 'Çerez Tercihleri',
       btnClose: 'Anladım & Kapat',
       adminPanel: 'Yönetici Paneli',
       adminPanelTitle: 'Yönetici Paneli Girişi',
@@ -75,6 +77,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       privacyTitle: 'Privacy Policy',
       kvkkTitle: 'KVKK Clarification Text',
       cookiesTitle: 'Cookie Policy',
+      cookiePrefsTitle: 'Cookie Preferences',
       btnClose: 'Understood & Close',
       adminPanel: 'Admin Panel',
       adminPanelTitle: 'Admin Panel Login',
@@ -102,6 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
       privacyTitle: 'سياسة الخصوصية',
       kvkkTitle: 'نص قانون حماية البيانات الشخصية',
       cookiesTitle: 'سياسة ملفات الارتباط',
+      cookiePrefsTitle: 'تفضيلات ملفات الارتباط',
       btnClose: 'موافق وإغلاق',
       adminPanel: 'لوحة التحكم',
       adminPanelTitle: 'دخول لوحة التحكم',
@@ -110,69 +114,6 @@ export const Footer: React.FC<FooterProps> = ({ companyInfo, setActiveTab }) => 
   };
 
   const activeTrans = footerTranslations[language] || footerTranslations['tr'];
-
-  const policyContents = {
-    privacy: {
-      title: activeTrans.privacyTitle,
-      content: language === 'ar' ? `نحن في شركة AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) نولي أهمية قصوى لخصوصية زوارنا وعملائنا.
-
-1. البيانات التي يتم جمعها: يتم معالجة نماذج الاتصال، المكالمات الهاتفية، وطلبات الواتساب التي تشاركها عبر موقعنا الإلكتروني فقط لأغراض التحول الحضري والاستشارات الإنشائية.
-2. أطراف ثالثة: لا يتم مشاركة معلوماتك أو بيعها لأي جهة خارجية أو منظمات إعلانية تحت أي ظرف من الظروف.
-3. الأمان: موقعنا محمي ببروتوكولات تشفير SSL/TLS ومعايير أمان الويب الحديثة.` : language === 'en' ? `As AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}), we attach great importance to the privacy of our visitors and customers.
-
-1. Collected Data: Contact forms, telephone and WhatsApp requests shared on our website are only processed for urban transformation and construction consultancy.
-2. Third Parties: Under no circumstances will your information be shared with or sold to third parties or advertising organizations.
-3. Security: Our website is protected by SSL/TLS encryption protocols and up-to-date web security standards.` : `AB Yapı (${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} - ${companyInfo.domain}) olarak ziyaretçilerimizin ve müşterilerimizin gizliliğine azami önem vermekteyiz.
-
-1. Toplanan Veriler: Web sitemiz üzerinden paylaştığınız iletişim formları, telefon ve WhatsApp talepleri yalnızca kentsel dönüşüm ve inşaat danışmanlığı amacıyla işlenir.
-2. Üçüncü Taraflar: Bilgileriniz hiçbir koşulda üçüncü şahıs veya reklam kuruluşlarıyla paylaşılmaz ya da satılmaz.
-3. Güvenlik: Web sitemiz SSL/TLS şifreleme protokolleri ve güncel web güvenlik standartları ile korunmaktadır.`,
-    },
-    kvkk: {
-      title: activeTrans.kvkkTitle,
-      content: language === 'ar' ? `الإفصاح بموجب قانون حماية البيانات الشخصية رقم 6698 (KVKK):
-
-مسؤول البيانات: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (الفاتح / إسطنبول)
-
-يتم معالجة بياناتك الشخصية (الاسم، اللقب، الهاتف، العنوان، معلومات المبنى) من أجل الرد على طلبات الفحص المبدئي للمبنى بموجب قانون التحول الحضري رقم 6306، وتسيير عمليات تحديد الحقوق والاتصال المباشر معك.
-
-حقوقك: بموجب المادة 11 من القانون، يمكنك التقدم بطلب لشركتنا في أي وقت لطلب حذف بياناتك أو تصحيحها أو معرفة الغرض من معالجتها.` : language === 'en' ? `Information under Personal Data Protection Law No. 6698 (KVKK):
-
-Data Controller: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (Fatih / Istanbul)
-
-Your personal data (name, surname, telephone, address, building info) is processed to respond to your preliminary building inspection requests under Urban Transformation Law No. 6306, manage right ownership processes, and communicate directly with you.
-
-Your Rights: In accordance with Article 11 of the Law, you can apply to our company at any time to request the deletion or correction of your data, or to learn the purpose of processing.` : `6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Kapsamında Bilgilendirme:
-
-Veri Sorumlusu: ${companyInfo.fullName || 'Alpaslan Beyoğlu Yapı Ltd. Şti.'} (Fatih / İstanbul)
-
-Kişisel verileriniz (ad, soyad, telefon, adres, bina bilgisi); 6306 Sayılı Kentsel Dönüşüm Kanunu kapsamındaki bina ön inceleme taleplerinizi yanıtlamak, hak sahipliği tespit süreçlerini yürütmek ve sizinle doğrudan kurumsal iletişim kurmak amacıyla işlenmektedir.
-
-Haklarınız: Kanun'un 11. maddesi uyarınca dilediğiniz zaman şirketimize başvurarak verilerinizin silinmesini, düzeltilmesini veya işlenme amacını öğrenmeyi talep edebilirsiniz.`,
-    },
-    cookies: {
-      title: activeTrans.cookiesTitle,
-      content: language === 'ar' ? `يتم استخدام ملفات الارتباط (Cookies) الأساسية على موقعنا الإلكتروني من أجل تحسين تجربة المستخدم وتحسين أداء الصفحة.
-
-1. ملفات الارتباط الإلزامية: مطلوبة للتشغيل الآمن والصحيح للموقع.
-2. ملفات الارتباط التحليلية: تُستخدم لقياس حركة الزوار بشكل مجهول وتحليل أكثر المشاريع تصفحًا.
-3. ملفات الارتباط التفضيلية: تتيح لنا تذكر تفضيلات اللغة والمظهر الخاصة بك.
-
-يمكنك تغيير تفضيلات ملفات الارتباط الخاصة بك أو حذفها في أي وقت من إعدادات المتصفح الخاص بك.` : language === 'en' ? `Basic cookies are used on our website to improve the user experience and optimize page performance.
-
-1. Essential Cookies: Required for the safe and correct operation of the website.
-2. Analytical Cookies: Used to anonymously measure visitor traffic and the most viewed projects.
-3. Preference Cookies: Allow us to remember your language and theme preferences.
-
-You can change or delete your cookie preferences at any time from your browser settings.` : `Web sitemizde kullanıcı deneyimini iyileştirmek ve sayfa performansını optimize etmek amacıyla temel düzeyde çerezler kullanılmaktadır.
-
-1. Zorunlu Çerezler: Sayfanın güvenli ve doğru çalışması için gereklidir.
-2. Analitik Çerezler: Ziyaretçi trafiğini ve en çok incelenen projeleri anonim olarak ölçümlemek amacıyla kullanılır.
-3. Tercih Çerezleri: Dil ve tema tercihlerinizi hatırlamamızı sağlar.
-
-Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştirebilir veya silebilirsiniz.`,
-    },
-  };
 
   return (
     <>
@@ -387,22 +328,38 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
 
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-medium">
               <button
-                onClick={() => setActiveModal('privacy')}
+                onClick={() => {
+                  setActiveTab('privacy');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.privacyTitle}
               </button>
               <button
-                onClick={() => setActiveModal('kvkk')}
+                onClick={() => {
+                  setActiveTab('kvkk');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.kvkkTitle}
               </button>
               <button
-                onClick={() => setActiveModal('cookies')}
+                onClick={() => {
+                  setActiveTab('cookies');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className="text-stone-400 hover:text-stone-100 transition-colors cursor-pointer py-1"
               >
                 {activeTrans.cookiesTitle}
+              </button>
+              <button
+                onClick={openPreferences}
+                className="text-amber-400 hover:text-amber-300 transition-colors cursor-pointer py-1 inline-flex items-center gap-1"
+              >
+                <Cookie className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>{activeTrans.cookiePrefsTitle}</span>
               </button>
               <button
                 onClick={() => {
@@ -419,42 +376,6 @@ Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştire
           </div>
         </div>
       </footer>
-
-      {/* Interactive Policy Modal */}
-      {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-stone-900 border border-stone-800 text-stone-100 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[85vh]">
-            <div className="p-5 border-b border-stone-800 flex items-center justify-between bg-[#1A1C1E]">
-              <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4 text-amber-500" aria-hidden="true" />
-                <h3 className="font-semibold text-base text-white">
-                  {policyContents[activeModal].title}
-                </h3>
-              </div>
-              <button
-                onClick={() => setActiveModal(null)}
-                className="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Kapat"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-6 overflow-y-auto space-y-4 text-xs text-stone-300 leading-relaxed whitespace-pre-line">
-              {policyContents[activeModal].content}
-            </div>
-
-            <div className="p-4 bg-[#1A1C1E] border-t border-stone-800 flex justify-end">
-              <button
-                onClick={() => setActiveModal(null)}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer"
-              >
-                {activeTrans.btnClose}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };

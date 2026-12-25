@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Project, CompanyInfo } from '../types';
 import { IstanbulMap } from './IstanbulMap';
+import { useConsent } from '../context/ConsentContext';
 
 interface LiveCompassRadarProps {
   projects: Project[];
@@ -133,6 +134,7 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
   setActiveTab,
   onOpenMapWithNeighborhood,
 }) => {
+  const { openPolicyModal } = useConsent();
   const [permissionStatus, setPermissionStatus] = useState<PermissionStatus>('idle');
   const [showPrePrompt, setShowPrePrompt] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
@@ -490,8 +492,15 @@ export const LiveCompassRadar: React.FC<LiveCompassRadarProps> = ({
                     Sana En Yakın Projemiz
                   </h3>
                   <p className="text-sm text-stone-300 leading-relaxed">
-                    Sana en yakın projemizi göstermek için konumuna ihtiyacımız var.
+                    Sana en yakın projemizi göstermek için konumuna ihtiyacımız var. Konum bilginiz yalnızca cihazınızda hesaplanır, sunucuya kaydedilmez.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => openPolicyModal('kvkk')}
+                    className="text-xs font-medium text-amber-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer"
+                  >
+                    KVKK Aydınlatma Metni
+                  </button>
                 </div>
               </div>
 

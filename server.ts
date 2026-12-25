@@ -44,7 +44,7 @@ Kurumsal Bilgiler:
 - Slogan: Güvene Yükselen Yapılar
 - Adres: Kocamustafapaşa Cad. Çınar Sk. No:2B Fatih / İstanbul
 - Telefon & WhatsApp: +90 (551) 010 22 00
-- E-posta: info@ab-yapi.com.tr
+- E-posta: ab.taahhut@gmail.com
 - Uzmanlık: İstanbul genelinde tarihi yarımada Fatih/Suriçi başta olmak üzere Kadıköy, Üsküdar, Beşiktaş, Bakırköy, Maltepe, Ataşehir, Zeytinburnu bölgelerinde yüksek standartlı kentsel dönüşüm, konut ve ticari yapılar.
 
 Önemli Konular ve Bilgiler:

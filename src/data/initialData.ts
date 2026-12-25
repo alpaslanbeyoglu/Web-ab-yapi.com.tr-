@@ -520,31 +520,4 @@ AB Yapı olarak, binanızın teknik ön incelemesini ücretsiz gerçekleştiriyo
   }
 ];
 
-export const INITIAL_INQUIRIES: CustomerInquiry[] = [
-  {
-    id: 'inq-1',
-    name: 'Ahmet Yılmaz',
-    phone: '+90 533 123 45 67',
-    email: 'ahmet.yilmaz@gmail.com',
-    district: 'Fatih',
-    buildingAge: 40,
-    apartmentCount: 12,
-    subject: 'Fatih Cerrahpaşa Bina Yenileme Teklifi',
-    message: '12 daireli apartmanımızın hak sahipleri olarak AB Yapı ile görüşmek istiyoruz. Karot testi öncesi bilgi alabilir miyiz?',
-    status: 'Yeni',
-    createdAt: '2026-09-22 14:30',
-  },
-  {
-    id: 'inq-2',
-    name: 'Sibel Demir',
-    phone: '+90 532 987 65 43',
-    email: 'sibel.demir@outlook.com',
-    district: 'Fatih',
-    buildingAge: 35,
-    apartmentCount: 8,
-    subject: 'Kira yardımı ve mimari kat planı',
-    message: 'Fatih Silivrikapı\'daki binamız için kat paylaşımı ve teslim süreleri hakkında randevu rica ediyorum.',
-    status: 'İnceleniyor',
-    createdAt: '2026-09-21 11:15',
-  }
-];
+export const INITIAL_INQUIRIES: CustomerInquiry[] = [];

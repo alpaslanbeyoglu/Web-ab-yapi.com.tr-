@@ -37,6 +37,8 @@ import { ConstructionTechniques } from './pages/ConstructionTechniques';
 import { AboutUs } from './pages/AboutUs';
 import { Contact } from './pages/Contact';
 import { AdminPage } from './pages/AdminPage';
+import { LegalPage } from './pages/LegalPage';
+import { CookieConsent } from './components/CookieConsent';
 import { trackPageView, trackInquirySubmit } from './utils/analytics';
 
 const TAB_METADATA: Record<string, { path: string; title: string; description: string }> = {
@@ -93,6 +95,21 @@ const TAB_METADATA: Record<string, { path: string; title: string; description: s
     title: 'AB Yapı | Yönetici Paneli & İçerik Yönetimi',
     description: 'AB Yapı içerik ve proje yönetim paneli.',
   },
+  kvkk: {
+    path: '/kvkk',
+    title: 'AB Yapı | KVKK Aydınlatma Metni',
+    description: '6698 Sayılı Kişisel Verilerin Korunması Kanunu kapsamında AB Yapı aydınlatma metni ve ilgili kişi hakları.',
+  },
+  privacy: {
+    path: '/gizlilik-politikasi',
+    title: 'AB Yapı | Gizlilik Politikası',
+    description: 'AB Yapı web sitesi gizlilik politikası, üçüncü taraf servisler ve iletişim formu veri akışı bilgilendirmesi.',
+  },
+  cookies: {
+    path: '/cerez-politikasi',
+    title: 'AB Yapı | Çerez Politikası',
+    description: 'AB Yapı çerez kategorileri, Google Consent Mode v2 uygulaması ve çerez tercihleri yönetimi.',
+  },
 };
 
 export default function App() {
@@ -108,6 +125,9 @@ export default function App() {
         '/hakkimizda': 'about',
         '/iletisim': 'contact',
         '/admin': 'admin',
+        '/kvkk': 'kvkk',
+        '/gizlilik-politikasi': 'privacy',
+        '/cerez-politikasi': 'cookies',
         'insaat-teknikleri': 'techniques',
         'projelerimiz': 'projects',
         'kentsel-donusum-rehberi': 'guide',
@@ -116,6 +136,11 @@ export default function App() {
         'hakkimizda': 'about',
         'iletisim': 'contact',
         'admin': 'admin',
+        'kvkk': 'kvkk',
+        'gizlilik-politikasi': 'privacy',
+        'cerez-politikasi': 'cookies',
+        'privacy': 'privacy',
+        'cookies': 'cookies',
         'home': 'home',
         'techniques': 'techniques',
         'stats': 'stats',
@@ -298,6 +323,19 @@ export default function App() {
           <AboutUs companyInfo={companyInfo} setActiveTab={setActiveTab} />
         ) : activeTab === 'contact' ? (
           <Contact companyInfo={companyInfo} onAddInquiry={handleAddInquiry} />
+        ) : activeTab === 'kvkk' || activeTab === 'privacy' || activeTab === 'cookies' ? (
+          <LegalPage
+            docKey={activeTab}
+            companyInfo={companyInfo}
+            onSelectDoc={(doc) => {
+              setActiveTab(doc);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBackHome={() => {
+              setActiveTab('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         ) : (
           <Home
             stats={stats}
@@ -334,6 +372,15 @@ export default function App() {
 
       {/* Corporate Footer */}
       <Footer companyInfo={companyInfo} setActiveTab={setActiveTab} />
+
+      {/* KVKK Cookie Consent Banner, Preferences Modal & Inline Policy Viewer */}
+      <CookieConsent
+        companyInfo={companyInfo}
+        onNavigateLegal={(doc) => {
+          setActiveTab(doc);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
       </div>
     </MotionConfig>
   );

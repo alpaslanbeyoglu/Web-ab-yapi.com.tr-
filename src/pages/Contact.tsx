@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CompanyInfo, CustomerInquiry } from '../types';
 import { Logo } from '../components/Logo';
 import { useLanguage } from '../context/LanguageContext';
+import { useConsent } from '../context/ConsentContext';
 import {
   MapPin,
   Phone,
@@ -29,6 +30,7 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) => {
   const { language } = useLanguage();
+  const { openPolicyModal } = useConsent();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -43,6 +45,7 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
 
   const [submittedData, setSubmittedData] = useState<typeof formData | null>(null);
   const [formError, setFormError] = useState<string>('');
+  const [isMapLoaded, setIsMapLoaded] = useState<boolean>(false);
 
   const lineLabels = getLineRoleLabels(language);
   const directionsUrl = getOfficeDirectionsUrl(companyInfo);
@@ -87,6 +90,13 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
         'Binanızın durumu veya kentsel dönüşüm hakkında belirtmek istediğiniz detaylar...',
       btnSubmit: 'Talebi Hazırla ve Gönderim Seçeneklerini Aç',
       mapLabel: 'AB Yapı Merkez Ofis Konumu',
+      kvkkNoticePrefix: 'Bu formdaki bilgileriniz yalnızca talebinizi hazırlamak ve yanıtlamak amacıyla işlenir. Detaylar için ',
+      kvkkLinkLabel: 'KVKK Aydınlatma Metni',
+      kvkkNoticeSuffix: ' sayfamızı inceleyebilirsiniz.',
+      handoffNote: 'WhatsApp veya E-Posta seçeneğini tıkladığınızda özetiniz ilgili üçüncü taraf platform üzerinden iletilir.',
+      mapLoadTitle: 'Harita Gizlilik Bildirimi',
+      mapLoadDesc: 'Haritayı yüklediğinizde Google Haritalar sunucularıyla bağlantı kurulur ve IP bilginiz işlenebilir.',
+      mapLoadBtn: 'Haritayı Yükle (Google Haritalar)',
     },
     en: {
       badge: 'Head Office & Contact',
@@ -122,6 +132,13 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
         'Details regarding your building condition or urban transformation goals...',
       btnSubmit: 'Prepare Request & Send Options',
       mapLabel: 'AB Yapı Head Office Location',
+      kvkkNoticePrefix: 'Information entered here is processed solely to prepare and answer your request. See our ',
+      kvkkLinkLabel: 'KVKK Clarification Text',
+      kvkkNoticeSuffix: ' for details.',
+      handoffNote: 'Choosing WhatsApp or Email transfers your summary via the respective third-party platform.',
+      mapLoadTitle: 'Map Privacy Notice',
+      mapLoadDesc: 'Loading the embedded map connects to Google Maps servers, which may process your IP address.',
+      mapLoadBtn: 'Load Map (Google Maps)',
     },
     ar: {
       badge: 'المكتب الرئيسي والتواصل',
@@ -157,6 +174,13 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
         'التفاصيل التي تود ذكرها حول حالة المبنى أو التحول الحضري...',
       btnSubmit: 'تجهيز الطلب وعرض خيارات الإرسال',
       mapLabel: 'موقع المكتب الرئيسي لشركة AB Yapı',
+      kvkkNoticePrefix: 'تُعالج البيانات المدخلة هنا فقط لتجهيز طلبك والرد عليه. لمزيد من التفاصيل راجع ',
+      kvkkLinkLabel: 'نص KVKK',
+      kvkkNoticeSuffix: '.',
+      handoffNote: 'عند اختيار واتساب أو البريد الإلكتروني يتم إرسال الملخص عبر تلك المنصة الخارجية.',
+      mapLoadTitle: 'تنبيه خصوصية الخريطة',
+      mapLoadDesc: 'عند تحميل الخريطة المضمنة يتم الاتصال بخوادم خرائط Google.',
+      mapLoadBtn: 'تحميل الخريطة (Google Maps)',
     },
   };
 
@@ -431,6 +455,10 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                   </a>
                 </div>
 
+                <p className="text-[11px] text-stone-500 max-w-md mx-auto leading-relaxed">
+                  {activeTrans.handoffNote}
+                </p>
+
                 <button
                   type="button"
                   onClick={() => {
@@ -557,6 +585,18 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                   />
                 </div>
 
+                <p className="text-[11px] text-stone-600 leading-relaxed pt-1">
+                  {activeTrans.kvkkNoticePrefix}
+                  <button
+                    type="button"
+                    onClick={() => openPolicyModal('kvkk')}
+                    className="font-semibold text-amber-700 hover:text-amber-600 underline underline-offset-2 cursor-pointer"
+                  >
+                    {activeTrans.kvkkLinkLabel}
+                  </button>
+                  {activeTrans.kvkkNoticeSuffix}
+                </p>
+
                 <button
                   type="submit"
                   className="w-full min-h-[48px] bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm transition-colors cursor-pointer press-feedback"
@@ -587,12 +627,33 @@ export const Contact: React.FC<ContactProps> = ({ companyInfo, onAddInquiry }) =
                 <span>{lineLabels.directions}</span>
               </a>
             </div>
-            <iframe
-              title="AB Yapı Merkez Konum"
-              src={companyInfo.mapEmbedUrl}
-              className="w-full h-56 rounded-xl border border-stone-200"
-              loading="lazy"
-            />
+            {isMapLoaded ? (
+              <iframe
+                title="AB Yapı Merkez Konum"
+                src={companyInfo.mapEmbedUrl}
+                className="w-full h-56 rounded-xl border border-stone-200"
+                loading="lazy"
+              />
+            ) : (
+              <div className="w-full h-56 rounded-xl border border-stone-200 bg-[#F7F5F0] p-6 flex flex-col items-center justify-center text-center gap-3">
+                <MapPin className="w-7 h-7 text-amber-700" aria-hidden="true" />
+                <div className="space-y-1 max-w-sm">
+                  <div className="text-xs font-semibold text-stone-900">
+                    {activeTrans.mapLoadTitle}
+                  </div>
+                  <p className="text-[11px] text-stone-600 leading-relaxed">
+                    {activeTrans.mapLoadDesc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMapLoaded(true)}
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-[#1A1C1E] hover:bg-stone-800 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {activeTrans.mapLoadBtn}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
